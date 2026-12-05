@@ -1,4 +1,5 @@
-export function userFrom(e){const u=e.user||e;const id=String(u.id||u.userId||u.uniqueId||'');return {id,name:u.nickname||u.uniqueId||'Hành khách',avatar:u.profilePictureUrl||u.avatarThumb?.urlList?.[0]||u.avatarMedium?.urlList?.[0]||''}}
+import {profileImages} from './dist/profiles.mjs';
+export function userFrom(e){const u=e.user||e;const id=String(u.id||u.userId||u.uniqueId||'');return {id,name:u.nickname||u.uniqueId||'Hành khách',avatar:profileImages(e)[0]||'',avatarUrls:profileImages(e)}}
 export function eventId(e){return String(e.msgId||e.messageId||e.common?.msgId||'')}
 export function normalizeGift(e,catalog=new Map()){
  const user=userFrom(e);if(!user.id)return null;const details=e.gift||e.giftDetails||{};const ext=e.extendedGiftInfo||{};const id=[details.id,e.giftId,details.giftId,ext.id].map(String).find(x=>/^\d+$/.test(x)&&x!=='0');const cat=catalog.get(id)||{};

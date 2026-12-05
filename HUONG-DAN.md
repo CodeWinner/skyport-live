@@ -1,4 +1,12 @@
-# SkyPort LIVE — game sân bay tương tác
+# SkyPort LIVE — du lịch vũ trụ tương tác
+
+## Cập nhật 1.1 — 05/12/2026
+
+Khuôn mặt nhân vật dùng avatar của đúng ID hành khách ở mọi vị trí: hàng chờ, café/lounge, vé, đi bộ và khoang phi thuyền. Tải ảnh từ dữ liệu TikTok, ưu tiên ảnh lớn và có các URL dự phòng; cắt giữa ảnh theo khung tròn, không kéo méo. Khi avatar thay đổi trong lúc làm vé, ảnh trên vé cũng được cập nhật. Thiếu/lỗi ảnh tạm hiện chữ cái đầu tên, không gán khuôn mặt mẫu cho người LIVE. Chế độ demo có 8 ảnh đại diện minh họa được vẽ riêng, không phải ảnh người xem thật.
+
+Cảnh nền mới là trạm không gian với sao nhấp nháy, sao băng, vệ tinh chuyển động, hành tinh và phi thuyền. Điểm đến: MOON / MARS / SATURN / NEPTUNE. Hoạt ảnh phóng có khói, lửa động cơ, tàu nghiêng và tăng tốc lên quỹ đạo. Tạm dừng đóng băng hoạt ảnh; tùy chọn giảm chuyển động của hệ điều hành tắt chuyển động trang trí. Các luồng xếp hàng, quà, đóng dấu, lên tàu, khoang hành khách và hộ chiếu vẫn dùng cùng engine. Mã hộ chiếu cũ giữ lại; các chuyến vũ trụ thêm mã mới LUNA / MARS / RING / NEPT.
+
+Kiểm thử bổ sung xác minh avatar đúng ID, ảnh kích thước lớn/dự phòng, cập nhật vé đang phục vụ và ảnh demo ổn định. Kết nối TikTok thật vẫn chưa được nghiệm thu.
 
 Bản 1.0, ngày 05/12/2026. Game chạy trên Windows với Node.js 20 trở lên. Giao diện và nhân vật được vẽ mới bằng Canvas, dựa trên ảnh và video người dùng cung cấp; không sử dụng ảnh khán giả, key hay lịch sử của app cũ.
 
