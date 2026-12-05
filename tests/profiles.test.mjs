@@ -8,7 +8,7 @@ test('connector profile preserves ID and high resolution avatar candidates',()=>
  assert.equal(p.id,'90071992547409931');assert.equal(p.avatar,'https://example.com/large.jpg');assert.equal(p.avatarUrls.length,2);
 });
 test('each passenger retains their own avatar in queue, service and cabin',()=>{
- const g=new Airport();g.auto=false;g.event('member',{id:'a',name:'A',avatar:'https://example.com/a.jpg'});g.event('member',{id:'b',name:'B',avatar:'https://example.com/b.jpg'});
+ const g=new Airport();g.auto=false;g.event('member',{id:'a',name:'A',avatar:'https://example.com/a.jpg'});g.event('member',{id:'b',name:'B',avatar:'https://example.com/b.jpg'});g.event('like',{id:'a'},{count:1});g.event('like',{id:'b'},{count:1});
  assert.equal(g.queue()[1].avatar,'https://example.com/b.jpg');g.beginService();assert.equal(g.service.avatar,'https://example.com/a.jpg');
  g.event('chat',{id:'a',avatar:'https://example.com/new-a.jpg'},{text:'BAY'});assert.equal(g.service.avatar,'https://example.com/new-a.jpg');g.finishService();assert.equal(g.snapshot().users.find(p=>p.id==='a').avatar,'https://example.com/new-a.jpg');
  g.event('chat',{id:'b'},{text:'BAY'});assert.equal(g.users.get('b').avatar,'https://example.com/b.jpg');

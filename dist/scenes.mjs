@@ -118,7 +118,7 @@ export function arrivalScene(r,s){
   r.rect(96,y,528,80,i===0?'#fff1c2':'#f1f3fa',20);r.circle(140,y+40,20,[P.gold,'#cfd6ea','#e0a46a'][i]);r.text(i+1,140,y+41,20,'#1b2340','center','Lilita One',400);
   r.helmet(p,206,y+40,26,p.tier);r.text(p.name,248,y+30,22,'#1b2340','left','Be Vietnam Pro',800,250);r.text(TIER_NAMES[p.tier||0],248,y+56,14,'#8a90a6','left','Barlow Condensed',800,200,1);
   r.text('SEAT',580,y+26,11,'#8a90a6','center','Barlow Condensed',800,0,1.5);r.text(p.seat,580,y+52,26,'#1b2340','center','Barlow Condensed',800);c.restore()});
- if(!top.length)r.text('Next flight boards soon — comment anything to join!',360,660,18,'#5d6886','center');
+ if(!top.length)r.text('Next flight boards soon — comment or tap ♥ to check in!',360,660,18,'#5d6886','center');
  r.text('A new stamp. A new memory.',360,900,16,'#8a90a6','center','Be Vietnam Pro',600);
  c.restore();
  // confetti

@@ -84,6 +84,8 @@ export class Kit{
   const arm=walk?st*8:0;this.line(-20,-8,-27,12+arm,suit,10);this.line(20,-8,27,12-arm,suit,10);this.circle(-27,15+arm,5.5,acc);this.circle(27,15-arm,5.5,acc);
   if(tier===3){c.save();c.globalAlpha=.9;this.poly([[-20,-14],[20,-14],[26,30],[-26,30]],'#d9364f');c.restore();this.rect(-21,-16,42,30,suit,14);this.rect(-9,-6,18,13,'#25304f',3)}
   this.helmet(p,0,-40,26,tier);
+  // Lined up but not checked in for this flight yet: prompt to comment or tap a heart.
+  if(p.ready===false&&p.status==='waiting'){const pulse=this.reduced?1:.75+.25*Math.sin(t/300+(p.order||0));c.save();c.globalAlpha=pulse;this.rect(-24,-98,48,22,'#ffffff',11);this.poly([[-5,-77],[5,-77],[0,-70]],'#ffffff');this.text('💬 ♥',0,-86,13,'#d9435a','center','Be Vietnam Pro',800,44);c.restore()}
   c.restore();
   if(name){c.save();c.translate(x,y);c.scale(k,k);const label=String(p.name||'');this.c.font=this.font(12);const w=Math.min(110,Math.max(44,this.c.measureText(label).width+18));
    this.rect(-w/2,47,w,19,tier===3?'#ffd75e':tier===2?'#22305f':'#ffffffee',9.5);this.text(label,0,57,12,tier===2?'#fff2c4':'#26304d','center','Be Vietnam Pro',800,w-10);

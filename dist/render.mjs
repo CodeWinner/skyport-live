@@ -68,7 +68,7 @@ export class Renderer extends Kit{
   const row=(y,p,txt,right,col)=>{this.rect(40,y-13,640,26,'#1b2752',6);if(p)this.helmet(p,56,y,9,p.tier);this.text(txt,72,y+1,15,col,'left','Be Vietnam Pro',700,480);this.text(right,668,y+1,13,'#8fb1e6','right','Barlow Condensed',700)};
   const top=vip[0];row(198,top,top?`★ ${top.name} · ${TIER_NAMES[top.tier]}`:'Send a gift to board first ✦',vip.length>1?`+${vip.length-1} more`:'',top?'#ffe7a3':'#c9d3f2');
   const ne=eco[0];const wait=ne?Math.max(0,(vip.length+(s.service?1:0))*5.35):0;
-  row(226,ne,ne?`${ne.name} · you board in ~${mmss(wait*1000)}`:'Comment anything to join the launch',eco.length>1?`+${eco.length-1} more`:'',ne?'#d8e3ff':'#c9d3f2');
+  row(226,ne,ne?(ne.ready?`${ne.name} · you board in ~${mmss(wait*1000)}`:`${ne.name} · comment or tap ♥ to check in`):'Comment or tap ♥ to check in',eco.length>1?`+${eco.length-1} more`:'',ne?'#d8e3ff':'#c9d3f2');
  }
 
  // ------------------------------------------------------------------ window onto the launch pad
@@ -146,7 +146,7 @@ export class Renderer extends Kit{
   this.rect(176,786,368,26,this.lin(0,786,0,812,['#f4f6fb','#b9c2dd']),9);
   this.rect(190,808,340,104,'#1b2858',14);this.rect(200,818,154,84,'#1fb8a7',10);this.rect(366,818,154,84,'#ffc93c',10);
   this.text('ECONOMY',277,846,26,'#ffffff','center','Barlow Condensed',800);this.text('PRIORITY',443,846,26,'#3a2a00','center','Barlow Condensed',800);
-  this.text('✦ ANY COMMENT',277,880,13,'#d8fff9','center','Barlow Condensed',700,0,1);this.text('✦ SEND A GIFT',443,880,13,'#6b4b00','center','Barlow Condensed',700,0,1);
+  this.text('✦ COMMENT OR ♥',277,880,13,'#d8fff9','center','Barlow Condensed',700,0,1);this.text('✦ SEND A GIFT',443,880,13,'#6b4b00','center','Barlow Condensed',700,0,1);
   this.rect(340,790,40,12,'#0c1434',3);this.rect(345,793,30,6,svc?(Math.floor(this.time/200)%2?'#ffb135':'#ffe08a'):P.green,2);
   // hologram projector
   const hx=226,hy=760;c.save();c.globalAlpha=.35;c.fillStyle=this.lin(hx,hy+26,hx,hy-40,['#5fe3ff','#5fe3ff00']);c.beginPath();c.moveTo(hx-8,hy+26);c.lineTo(hx-34,hy-34);c.lineTo(hx+34,hy-34);c.lineTo(hx+8,hy+26);c.fill();c.restore();
