@@ -1,0 +1,165 @@
+{
+  "passport": {
+    "text": "Passport, please.",
+    "role": "attendant",
+    "duration": 1.454625,
+    "source": "Microsoft Zira Desktop, en-US; generated locally; not a cloned voice"
+  },
+  "boarding": {
+    "text": "Boarding!",
+    "role": "attendant",
+    "duration": 0.567667,
+    "source": "Microsoft Zira Desktop, en-US; generated locally; not a cloned voice"
+  },
+  "frequent": {
+    "text": "Frequent flyer!",
+    "role": "attendant",
+    "duration": 0.880708,
+    "source": "Microsoft Zira Desktop, en-US; generated locally; not a cloned voice"
+  },
+  "welcome": {
+    "text": "Welcome aboard!",
+    "role": "attendant",
+    "duration": 0.717375,
+    "source": "Microsoft Zira Desktop, en-US; generated locally; not a cloned voice"
+  },
+  "lounge": {
+    "text": "Enjoy the lounge!",
+    "role": "attendant",
+    "duration": 0.929,
+    "source": "Microsoft Zira Desktop, en-US; generated locally; not a cloned voice"
+  },
+  "thanks": {
+    "text": "Thank you!",
+    "role": "attendant",
+    "duration": 0.5645,
+    "source": "Microsoft Zira Desktop, en-US; generated locally; not a cloned voice"
+  },
+  "premium": {
+    "text": "Your premium pass is ready!",
+    "role": "attendant",
+    "duration": 1.385875,
+    "source": "Microsoft Zira Desktop, en-US; generated locally; not a cloned voice"
+  },
+  "business": {
+    "text": "Welcome to business class!",
+    "role": "attendant",
+    "duration": 1.343708,
+    "source": "Microsoft Zira Desktop, en-US; generated locally; not a cloned voice"
+  },
+  "first": {
+    "text": "First class. Welcome aboard!",
+    "role": "attendant",
+    "duration": 2.264542,
+    "source": "Microsoft Zira Desktop, en-US; generated locally; not a cloned voice"
+  },
+  "cabin": {
+    "text": "Cabin crew, please be seated for take-off.",
+    "role": "pa",
+    "duration": 2.797208,
+    "source": "Microsoft Zira Desktop, en-US; generated locally; not a cloned voice"
+  },
+  "surprise": {
+    "text": "Surprise! Eighty extra seats!",
+    "role": "attendant",
+    "duration": 2.533625,
+    "source": "Microsoft Zira Desktop, en-US; generated locally; not a cloned voice"
+  },
+  "departure-moon": {
+    "text": "Attention, please. Flight S P eight seven six to the Moon is now boarding at gate A seventeen. Please have your boarding pass and passport ready.",
+    "role": "pa",
+    "duration": 10.068333,
+    "source": "Microsoft Zira Desktop, en-US; generated locally; not a cloned voice"
+  },
+  "lastcall-moon": {
+    "text": "This is the final call for flight S P eight seven six to the Moon. Please proceed immediately to gate A seventeen.",
+    "role": "pa",
+    "duration": 7.143625,
+    "source": "Microsoft Zira Desktop, en-US; generated locally; not a cloned voice"
+  },
+  "arrival-moon": {
+    "text": "Ladies and gentlemen, welcome to the Moon.",
+    "role": "pa",
+    "duration": 2.585417,
+    "source": "Microsoft Zira Desktop, en-US; generated locally; not a cloned voice"
+  },
+  "departure-mars": {
+    "text": "Attention, please. Flight S P one nine zero to Mars is now boarding at gate A two. Please have your boarding pass and passport ready.",
+    "role": "pa",
+    "duration": 9.623583,
+    "source": "Microsoft Zira Desktop, en-US; generated locally; not a cloned voice"
+  },
+  "lastcall-mars": {
+    "text": "This is the final call for flight S P one nine zero to Mars. Please proceed immediately to gate A two.",
+    "role": "pa",
+    "duration": 6.746625,
+    "source": "Microsoft Zira Desktop, en-US; generated locally; not a cloned voice"
+  },
+  "arrival-mars": {
+    "text": "Ladies and gentlemen, welcome to Mars.",
+    "role": "pa",
+    "duration": 2.621708,
+    "source": "Microsoft Zira Desktop, en-US; generated locally; not a cloned voice"
+  },
+  "departure-saturn": {
+    "text": "Attention, please. Flight S P three two eight to Saturn is now boarding at gate B eight. Please have your boarding pass and passport ready.",
+    "role": "pa",
+    "duration": 9.618333,
+    "source": "Microsoft Zira Desktop, en-US; generated locally; not a cloned voice"
+  },
+  "lastcall-saturn": {
+    "text": "This is the final call for flight S P three two eight to Saturn. Please proceed immediately to gate B eight.",
+    "role": "pa",
+    "duration": 6.676583,
+    "source": "Microsoft Zira Desktop, en-US; generated locally; not a cloned voice"
+  },
+  "arrival-saturn": {
+    "text": "Ladies and gentlemen, welcome to Saturn.",
+    "role": "pa",
+    "duration": 2.673208,
+    "source": "Microsoft Zira Desktop, en-US; generated locally; not a cloned voice"
+  },
+  "departure-neptune": {
+    "text": "Attention, please. Flight S P seven one two to Neptune is now boarding at gate C six. Please have your boarding pass and passport ready.",
+    "role": "pa",
+    "duration": 9.988417,
+    "source": "Microsoft Zira Desktop, en-US; generated locally; not a cloned voice"
+  },
+  "lastcall-neptune": {
+    "text": "This is the final call for flight S P seven one two to Neptune. Please proceed immediately to gate C six.",
+    "role": "pa",
+    "duration": 7.012333,
+    "source": "Microsoft Zira Desktop, en-US; generated locally; not a cloned voice"
+  },
+  "arrival-neptune": {
+    "text": "Ladies and gentlemen, welcome to Neptune.",
+    "role": "pa",
+    "duration": 2.654375,
+    "source": "Microsoft Zira Desktop, en-US; generated locally; not a cloned voice"
+  },
+  "chime": {
+    "role": "effect",
+    "duration": 1.15,
+    "source": "Original procedural sound design"
+  },
+  "stamp": {
+    "role": "effect",
+    "duration": 0.22,
+    "source": "Original procedural sound design"
+  },
+  "paper": {
+    "role": "effect",
+    "duration": 0.32,
+    "source": "Original procedural sound design"
+  },
+  "gift": {
+    "role": "effect",
+    "duration": 0.85,
+    "source": "Original procedural sound design"
+  },
+  "launch": {
+    "role": "effect",
+    "duration": 8.5,
+    "source": "Original procedural sound design"
+  }
+}

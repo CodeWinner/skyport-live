@@ -25,7 +25,7 @@ export function spaceBackdrop(r,s){
  r.poly([[-59,-16],[-87,-78],[-59,-71],[8,-20]],'#7588ad');r.poly([[-62,21],[-98,65],[-65,63],[19,22]],'#98b2cb');r.poly([[-104,-20],[-125,-48],[-108,-47],[-75,-19]],'#dec462');
  c.beginPath();c.moveTo(-112,-18);c.bezierCurveTo(-61,-38,75,-35,130,-1);c.bezierCurveTo(145,13,94,28,53,30);c.lineTo(-109,26);c.closePath();c.fillStyle='#e9eef0';c.fill();
  r.poly([[74,-25],[104,-15],[124,-2],[76,-5],[51,-15]],'#29486a');r.line(-91,14,83,14,'#d2ad52',5);r.line(-85,21,68,21,'#63899b',3);for(let i=0;i<6;i++)r.rect(-58+i*19,-13,11,11,'#64a9cb',4);r.rect(-114,-11,16,30,'#566a87',5);r.text('SKYPORT',6,4,10,'#647c93','center');c.restore();
- if(launch){r.pill(`PHÓNG TÀU · ${Math.round(progress*100)}%`,226,589,268,'#1c2a45','#b9eeec',17);for(let i=0;i<9;i++){const x=(i*107+t*100)%720;r.line(x,284+i*21,x-35-progress*70,302+i*21,'#c3ecff66',1)}}else r.pill('✦  ORBITAL TERMINAL · SKYPORT',198,589,324,'#263750','#c3e7ec',15);
+ if(launch){r.pill(`LAUNCH · ${Math.round(progress*100)}%`,226,589,268,'#1c2a45','#b9eeec',17);for(let i=0;i<9;i++){const x=(i*107+t*100)%720;r.line(x,284+i*21,x-35-progress*70,302+i*21,'#c3ecff66',1)}}else r.pill('✦  ORBITAL TERMINAL · SKYPORT',198,589,324,'#263750','#c3e7ec',15);
  c.restore();
  r.rect(0,269,720,8,'#4a647c');r.rect(0,610,720,15,'#3d526b');for(let i=0;i<5;i++){r.rect(i*180,270,5,346,'#526982');r.line(i*180+6,280,i*180+6,607,'#c4f3ff22',2)}
 }

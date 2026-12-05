@@ -1,5 +1,21 @@
 # SkyPort LIVE — du lịch vũ trụ tương tác
 
+## Cập nhật 1.2 — tiếng Anh và âm thanh
+
+Giao diện sân khấu, bảng điều khiển, thông báo lỗi, luật, nhật ký và lời đọc chuyển sang tiếng Anh. Người xem dùng FLY / CAFE / PASSPORT. Tên/ảnh thật được giữ nguyên theo tài khoản; tên demo đổi sang tên quốc tế.
+
+Đã trích âm từ video 87,36 giây (AAC stereo 48kHz; bản phân tích mono 16kHz). Whisper chạy cục bộ nhận ra các câu “Passport, please”, “Boarding”, “Frequent flyer”, “Attention, please”, “Enjoy the lounge”, thông báo gọi khách cuối và chào điểm đến. Mốc nhận dạng gần đúng: 0–21s câu ngắn; 22–41s nhắc khách và gọi chuyến; 42–52s lounge/cabin; khoảng 60–65s chào Jamaica; 66–76s mở chuyến London; 79–87s boarding/passport. ASR có đoạn lặp sai trên nền âm thanh khoảng giữa video, đã loại khỏi đặc tả. Các mốc ASR là khoảng chứa lời, không phải phép đo độ dài câu chính xác.
+
+Bản dựng mới dùng 23 clip tiếng Anh tạo cục bộ bằng Microsoft Zira Desktop en-US: nhân viên nói ngắn, nhanh hơn; loa PA đọc chậm hơn, có lọc tần và vang nhẹ. Đây là giọng tổng hợp có sẵn, không phải clone hay bản xác định đúng giọng gốc. Đã tái dựng cấu trúc câu và phân vai; chưa có cơ sở để khẳng định âm sắc/ngữ điệu giống hoàn toàn với nguồn. Chỉ số âm gốc đo bằng FFmpeg: trung bình -13,6dBFS, đỉnh gần 0dBFS; đó là toàn bản mix gồm nền, không phải loudness riêng giọng.
+
+Có 5 hiệu ứng mới: chuông loa, dấu vé, giấy vé, quà và động cơ phóng. Âm lượng hiệu ứng và giọng điều chỉnh riêng. PA có ưu tiên hơn câu cảm ơn, mỗi lời có TTL/cooldown, bỏ lời cũ khi đổi chuyến, hủy khi pause/mute và tránh bật âm ở hai tab cùng origin. Clip WAV có fade/lọc/chuẩn hóa riêng, không lấy toàn bộ âm nền TikTok vào game. Bộ nhận dạng/mô hình và bản ghi nguồn không đóng gói trong game.
+
+Kiểm chứng 1.2: 18 test đạt, gồm ưu tiên/TTL/cooldown hàng âm, clip đúng điểm đến, hủy decode muộn sau pause, mute không bị snapshot bật lại, cùng các test gameplay/avatar. Mẫu lời tổng hợp được nhận dạng lại cục bộ, xác nhận đọc đủ “Passport, please / Boarding / Frequent flyer” và toàn thông báo SP876 đến Moon, gate A17. Đây là kiểm chứng phát âm/nội dung, không chứng nhận độ giống âm sắc với video. Nút nghe thử và trạng thái phát đã kiểm tra trong trình duyệt, console không có lỗi tại lượt kiểm tra.
+
+Bấm Enable audio để bật âm; Preview attendant và Preview PA nghe hai kiểu lời. Recorded English giữ cùng bộ giọng giữa máy và trình duyệt; English browser voice dùng các giọng tiếng Anh thật do trình duyệt cung cấp. Voice speed / Voice tone chỉnh bản thu; với clip, tone thay đổi cùng tốc độ phát, không phải pitch-shift độc lập. Thiếu clip có giọng trình duyệt dự phòng. Giọng có thể khác nguồn; người dùng đã chọn phương án chọn giọng gần nhất vì chưa biết dịch vụ/voice ID của mẫu.
+
+Nếu muốn khớp đúng giọng hơn, bước hữu ích tiếp theo là cung cấp tên dịch vụ/voice ID hoặc bộ file giọng gốc được phép dùng. Clip giọng sạch 5–10 giây có thể giúp đối chiếu bằng tai; chỉ riêng bản ghi TikTok có nhạc không xác định chắc chắn voice ID. Cần nghe thử trên máy phát và một thiết bị xem LIVE để chốt mix. Chưa nghiệm thu TikTok/quà/âm trên LIVE thật.
+
 ## Cập nhật 1.1 — 05/12/2026
 
 Khuôn mặt nhân vật dùng avatar của đúng ID hành khách ở mọi vị trí: hàng chờ, café/lounge, vé, đi bộ và khoang phi thuyền. Tải ảnh từ dữ liệu TikTok, ưu tiên ảnh lớn và có các URL dự phòng; cắt giữa ảnh theo khung tròn, không kéo méo. Khi avatar thay đổi trong lúc làm vé, ảnh trên vé cũng được cập nhật. Thiếu/lỗi ảnh tạm hiện chữ cái đầu tên, không gán khuôn mặt mẫu cho người LIVE. Chế độ demo có 8 ảnh đại diện minh họa được vẽ riêng, không phải ảnh người xem thật.
