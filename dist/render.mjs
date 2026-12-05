@@ -1,60 +1,248 @@
-import {spaceBackdrop} from './space.mjs';
-const C={green:'#086242',dark:'#101b29',yellow:'#ffca27',cream:'#fff3c9',ink:'#173d36'};
-const images=new Map();
-function avatarImage(url){if(!url)return null;if(!images.has(url)){const i=new Image();i.referrerPolicy='no-referrer';i.src=url.startsWith('/avatars/')?url+'?v=1.1':url;images.set(url,i)}const i=images.get(url);return i.complete&&i.naturalWidth?i:null}
-export class Renderer{
- constructor(canvas){this.canvas=canvas;this.c=canvas.getContext('2d');this.state=null;this.time=0;this.reduced=matchMedia('(prefers-reduced-motion: reduce)').matches}
- rect(x,y,w,h,color,r=0){const c=this.c;c.fillStyle=color;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
- line(x,y,xx,yy,color,width=2){const c=this.c;c.strokeStyle=color;c.lineWidth=width;c.beginPath();c.moveTo(x,y);c.lineTo(xx,yy);c.stroke()}
- circle(x,y,r,color){const c=this.c;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=color;c.fill()}
- text(t,x,y,size=20,color=C.ink,align='left',font='Be Vietnam Pro',weight=700,max=0){const c=this.c;c.textAlign=align;c.textBaseline='middle';c.fillStyle=color;let s=size;c.font=`${weight} ${s}px "${font}",sans-serif`;if(max){while(c.measureText(String(t)).width>max&&s>11){s--;c.font=`${weight} ${s}px "${font}",sans-serif`}}c.fillText(String(t),x,y)}
- poly(points,color){const c=this.c;c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fillStyle=color;c.fill()}
- pill(t,x,y,w,color=C.green,fg=C.cream,size=15){this.rect(x,y,w,29,color,14);this.text(t,x+w/2,y+15,size,fg,'center')}
- draw(s){if(!s)return;this.state=s;this.time=s.paused?s.now:Date.now();const c=this.c;c.clearRect(0,0,720,1280);this.rect(0,0,720,1280,'#ecebdb');if(['cabin','arrival'].includes(s.phase))this.cabin(s);else{this.landscape(s);this.terminal(s);this.departures(s);this.people(s);this.effects(s);this.ticket(s)}this.ticker(s);if(s.paused){this.rect(0,0,720,1280,'#082b2877');this.pill('Ⅱ  PAUSED',230,590,260,C.dark,C.yellow,25)}}
- departures(s){this.rect(20,29,680,240,'#00000022',22);this.rect(18,22,684,238,'#174d36',22);this.rect(25,29,670,224,C.dark,17);this.rect(25,42,8,196,C.yellow,4);this.text('D E P A R T U R E S',49,55,19,'#9bacb4','left','Barlow Condensed',600);const left=Math.max(0,Math.ceil((s.deadline-s.now)/1000));const label=s.phase==='lastcall'?`LAST CALL  ${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`:s.phase==='boarding'?`LAUNCH IN  ${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`:s.phase==='takeoff'?'READY FOR ORBIT':'FINAL BOARDING';this.circle(486,54,5,s.phase==='lastcall'?'#fc9256':'#69d7a5');this.text(label,500,54,18,s.phase==='lastcall'?'#ffa867':'#a8e1af','left','Barlow Condensed',600,177);
- const name=s.destination.name;for(let i=0;i<10;i++){const x=49+i*39;this.rect(x,78,36,61,'#263040',4);this.line(x,108,x+36,108,'#111b2a',2);this.text(name[i]||'',x+18,110,39,'#f5f6e9','center','Barlow Condensed',700)}
- this.text('FLIGHT',470,88,16,'#8d9da5','left','Barlow Condensed');this.text(s.destination.flight,470,121,33,C.yellow,'left','Barlow Condensed',700);this.text('GATE',605,88,16,'#8d9da5','left','Barlow Condensed');this.text(s.destination.gate,605,121,33,'#f6f5e8','left','Barlow Condensed',700);
- this.text('BOARDED',49,165,17,'#a4adb7','left','Barlow Condensed');this.text(`${s.boarded.length} / ${s.capacity}`,132,165,25,'#f9f7e9','left','Barlow Condensed');this.rect(243,159,425,11,'#283043',6);this.rect(243,159,Math.max(5,425*s.boarded.length/s.capacity),11,C.yellow,6);this.text('✦',243+425*s.boarded.length/s.capacity,164,27,'#fff');this.text('★  PRIORITY BOARDING',49,196,17,'#ecd575','left','Barlow Condensed',600);
- const q=s.queue.filter(p=>p.tier>0);const top=q[0];this.rect(48,211,620,31,'#253040',5);this.text(top?`★ ${top.name} · ${['','PREMIUM','BUSINESS','FIRST CLASS'][top.tier]}`:'✦ Your next adventure awaits',60,227,16,'#e6ebd5','left','Barlow Condensed',600,500);this.text(q.length?`+${q.length} priority`:'Comment FLY to join',655,227,15,C.yellow,'right','Barlow Condensed',600);
- }
- landscape(s){spaceBackdrop(this,s)}
- palm(x,y,h){this.line(x,y,x+9,y-h,'#4d8c65',6);const a=x+9,b=y-h;for(let i=-2;i<=2;i++){this.poly([[a,b],[a+i*24-15,b-23+Math.abs(i)*12],[a+i*32-12,b+12]],i%2?'#3f966a':'#61a372')}}
- plane(x,y,k,theme){const c=this.c;c.save();c.translate(x,y);c.scale(k,k);this.c.ellipse(220,72,202,11,0,0,Math.PI*2);c.fillStyle='#0002';c.fill();this.poly([[331,27],[376,-63],[412,-63],[398,39]],theme==='london'?'#b94743':'#f0c02c');this.poly([[360,-30],[408,-30],[403,-8],[350,-8]],'#176446');this.rect(22,20,385,65,'#f5f5df',32);this.poly([[27,30],[-8,62],[38,77]],'#f7f8e7');this.rect(26,54,355,6,'#f3c528');this.rect(27,61,355,3,'#27805f');for(let i=0;i<13;i++)this.rect(98+i*21,33,9,12,'#273d48',4);this.poly([[17,38],[37,24],[65,24],[65,40]],'#2b4250');this.poly([[206,72],[315,119],[344,119],[265,65]],'#e0e7d9');this.rect(202,75,50,25,'#d9ddd0',12);this.circle(247,87,9,'#c4a938');this.circle(247,87,5,'#263e43');this.line(84,77,84,92,'#4d625c',4);this.circle(84,95,7,'#293d44');this.line(267,87,267,98,'#4d625c',4);this.circle(267,100,7,'#293d44');this.poly([[30,56],[-5,98],[5,104],[45,65]],'#c9d2ca');for(let j=0;j<5;j++)this.line(4+j*6,93-j*6,23+j*4,93-j*6,'#f1f1dd',2);c.restore()}
- terminal(s){const c=this.c;this.rect(0,625,720,655,'#efeedf');for(let i=0;i<6;i++){this.line(i*150,812,(i-2)*180,1280,'#d7d9ca',1);this.line(0,850+i*93,720,850+i*93,'#d9dacd',1)}this.rect(0,642,720,12,'#ffcb34');
- this.pill('☕ CAFÉ',23,635,144,'#805940');this.pill('ECONOMY',191,635,162,'#1c7a61');this.pill('BUSINESS',372,635,162,C.yellow,'#423c25');this.pill('♜ LOUNGE',552,635,146,C.dark,'#e4d37b');
- // Queue lanes curve down to the floor.
- c.strokeStyle='#659c96';c.lineWidth=142;c.lineCap='round';c.beginPath();c.moveTo(271,855);c.bezierCurveTo(268,1050,261,1116,130,1201);c.stroke();c.strokeStyle='#dfb72c';c.lineWidth=154;c.beginPath();c.moveTo(444,855);c.bezierCurveTo(447,1040,510,1146,643,1202);c.stroke();c.lineWidth=3;c.strokeStyle='#95bbb0';c.beginPath();c.moveTo(202,857);c.bezierCurveTo(201,1036,198,1090,75,1169);c.stroke();c.strokeStyle='#ffe773';c.beginPath();c.moveTo(522,856);c.bezierCurveTo(518,1028,566,1088,695,1140);c.stroke();
- this.rect(9,713,161,139,'#ceae86',20);this.rect(18,721,143,121,'#e7c8a3',13);this.rect(550,713,163,139,'#b89a41',20);this.rect(558,721,147,121,'#21704d',13);for(let i=0;i<3;i++){this.seat(24+i*44,742,'#a67850',.8);this.seat(564+i*44,742,'#2c523d',.8)}
- // Attendant, behind the counter.
- const bob=this.reduced?0:Math.sin(this.time/650)*2;c.save();c.translate(359,711+bob);this.poly([[-59,32],[-100,76],[-81,91],[-37,63]],C.green);this.poly([[55,32],[105,62],[96,80],[42,62]],C.green);this.circle(-87,83,12,'#f1c9a5');this.circle(101,66,12,'#f1c9a5');this.rect(-46,21,94,119,C.green,20);this.poly([[-24,25],[0,64],[24,25]],'#fff3d1');this.poly([[-8,28],[0,64],[9,29]],'#f3ca2f');this.circle(0,-29,40,'#3b3033');this.circle(0,-17,34,'#f4cfaa');this.circle(-36,-15,7,'#f4cfaa');this.circle(36,-15,7,'#f4cfaa');this.circle(-12,-17,3,'#322d30');this.circle(12,-17,3,'#322d30');this.circle(-23,-7,6,'#ee9f89');this.circle(23,-7,6,'#ee9f89');c.strokeStyle='#a94b40';c.lineWidth=3;c.beginPath();c.arc(0,-7,11,.2,Math.PI-.2);c.stroke();this.rect(-33,-63,66,22,C.green,5);this.rect(-33,-49,66,5,C.yellow);this.poly([[-4,-60],[4,-64],[12,-60],[4,-55]],C.yellow);this.circle(0,85,4,C.yellow);this.circle(0,109,4,C.yellow);this.poly([[-26,54],[-19,50],[-9,54],[-19,58]],C.yellow);c.restore();
- this.rect(183,775,361,143,'#114d38',15);this.rect(170,764,385,25,'#bca078',7);this.rect(170,758,385,20,'#e6c89e',6);this.rect(198,799,154,104,'#6d9d92',9);this.rect(366,799,162,104,C.yellow,9);this.text('ECONOMY',275,826,28,'#f4f3d4','center','Barlow Condensed');this.text('BUSINESS',447,826,28,'#493f22','center','Barlow Condensed');this.text('✦',275,871,38,'#a2c5b0','center');this.text('✦',447,873,39,'#b99627','center');this.rect(334,754,39,12,'#233b31',3);this.rect(340,757,27,5,s.service?'#ffb135':'#b3d173',2);this.rect(202,744,42,10,'#164c33',2);this.rect(202,739,42,7,C.yellow,2);
- this.rect(515,681,60,67,C.dark,9);this.text('GATE',545,696,12,'#adc2ae','center');this.text(s.destination.gate,545,725,30,C.yellow,'center','Barlow Condensed');this.line(544,748,544,759,'#889b8a',5);
- this.pill(String(s.queue.filter(p=>p.tier===0).length),179,628,32,'#226d4b','#fff',16);this.pill(String(s.queue.filter(p=>p.tier>0).length),518,628,32,'#c85942','#fff',16);
- // Luggage conveyor.
- this.rect(0,1216,720,64,'#3e5055');for(let i=0;i<22;i++)this.rect(i*36,1226,3,40,'#5b6c69');for(let i=0;i<6;i++){const x=((i*164+(this.reduced?0:this.time/45))%940)-100;this.rect(x,1226,59,37,['#43897d','#e8b93e','#b780a3','#629ac0'][i%4],7);this.rect(x+20,1220,21,8,'#b8bd9d',3);this.circle(x+29,1245,8,'#fff2cd');this.circle(x+29,1245,4,'#cbbd90')}
- this.rect(237,1109,246,94,C.dark,12);this.text('✦  CHOOSE YOUR JOURNEY',360,1128,12,'#dacf8c','center');this.text('1+  PREMIUM   ·   10+  BUSINESS',360,1155,16,'#f6edb8','center','Barlow Condensed');this.text('99+  FIRST CLASS   ·   299+  SURPRISE',360,1181,16,C.yellow,'center','Barlow Condensed');
- }
- seat(x,y,color,k=1){this.rect(x,y,39*k,47*k,color,8*k);this.rect(x-3*k,y+32*k,45*k,20*k,color,5*k);this.line(x+4*k,y+48*k,x+4*k,y+59*k,'#a39472',3*k);this.line(x+34*k,y+48*k,x+34*k,y+59*k,'#a39472',3*k)}
- face(p,x,y,r){
- const c=this.c;this.circle(x,y,r+3,p.tier?'#f0cc60':'#d1e5e5');
- const urls=[...new Set([p.avatar,...(p.avatarUrls||[])].filter(Boolean))];let img=null;for(const url of urls){const candidate=avatarImage(url);if(candidate){img=candidate;break}}
- c.save();c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.clip();if(img){const side=Math.min(img.naturalWidth,img.naturalHeight);c.drawImage(img,(img.naturalWidth-side)/2,(img.naturalHeight-side)/2,side,side,x-r,y-r,r*2,r*2)}else{this.rect(x-r,y-r,r*2,r*2,'#456780');this.text((p.name||'?').trim().slice(0,1).toUpperCase(),x,y,r*1.05,'#f3f2db','center')};c.restore();
- }
- person(p,x,y,k=1,walk=false){const c=this.c;c.save();c.translate(x,y);c.scale(k,k);const sway=walk&&!this.reduced?Math.sin(this.time/100)*6:0;this.c.ellipse(0,40,24,5,0,0,Math.PI*2);c.fillStyle='#173d3422';c.fill();const colors=['#66b2a6','#e4b64b','#408b65','#768cce','#c67da1','#ef9d69'];const color=p.tier===3?'#314663':p.tier===2?'#3b7753':colors[(p.order||1)%colors.length];this.line(-8,20,-9+sway,39,'#374e48',8);this.line(8,20,9-sway,39,'#374e48',8);this.line(-14+sway,40,-6+sway,40,'#f7f1da',5);this.line(4-sway,40,13-sway,40,'#f7f1da',5);this.rect(-21,-11,42,40,color,9);this.line(-21,-2,-28,18+sway,color,8);this.line(21,-2,28,18-sway,color,8);this.circle(-28,20+sway,5,'#edc6a5');this.circle(28,20-sway,5,'#edc6a5');this.poly([[-6,-10],[0,2],[6,-10]],'#f3efda');if(p.tier)this.circle(10,10,3,C.yellow);
- this.face(p,0,-39,28);
- if(p.tier===3){this.poly([[-21,-68],[-25,-87],[-9,-77],[0,-92],[10,-77],[25,-87],[21,-68]],C.yellow);this.circle(0,-79,3,'#e97f5d')}else if(p.tier===2){this.rect(-24,-64,48,8,C.green,3);this.rect(-15,-73,30,12,C.green,4);this.rect(-15,-65,30,3,C.yellow)}else if(p.tier===1){c.strokeStyle='#cc85ba';c.lineWidth=5;c.beginPath();c.arc(0,-40,29,Math.PI,0);c.stroke();this.rect(-32,-43,9,18,'#dc8cbe',4);this.rect(23,-43,9,18,'#dc8cbe',4)}
- this.rect(-47,48,94,22,'#fff4c9',11);this.text(p.name,0,60,12,'#4b482c','center','Be Vietnam Pro',700,86);if(p.trips)this.text(`✈ ${p.trips}`,0,80,11,'#467254','center');c.restore()}
- people(s){s.users.filter(p=>p.cafe&&p.status==='waiting').slice(0,3).forEach((p,i)=>this.person(p,44+i*45,790,.64));s.users.filter(p=>p.status==='boarded'&&p.tier>1).slice(-3).forEach((p,i)=>this.person(p,580+i*45,789,.65));const eco=s.queue.filter(p=>!p.tier),vip=s.queue.filter(p=>p.tier);eco.slice(0,7).forEach((p,i)=>{let x=270-i*19,y=950+i*37;this.person(p,x+(i%2?-20:15),y,.84)});vip.slice(0,6).forEach((p,i)=>this.person(p,443+i*29+(i%2?15:0),950+i*40,.87));
- if(s.service){const p=s.users.find(p=>p.id===s.service.id);if(p){if(s.service.stage==='walk'){const t=Math.min(1,(s.now-s.service.start-2600)/2100);this.person(p,435-(t*207),930-(t*365),.92-t*.55,true)}else this.person(p,s.service.tier?445:275,935,1)}}
- }
- ticket(s){const serv=s.service;if(!serv||serv.stage==='walk')return;const age=s.now-serv.start;const c=this.c;let z=this.reduced?1:Math.min(1,age/300);c.save();c.translate(360,414);c.scale(z,z);c.rotate(-.025);this.rect(-287,-101,580,253,'#173c312a',19);this.rect(-294,-110,580,250,'#fffdf0',18);this.rect(-294,-110,580,54,serv.tier===3?'#192b42':C.yellow,17);this.rect(-294,-83,580,27,serv.tier===3?'#192b42':C.yellow);this.text(`${['BOARDING PASS','PREMIUM PASS','BUSINESS CLASS','FIRST CLASS'][serv.tier]}`, -270,-82,30,serv.tier===3?C.yellow:'#303a2c','left','Barlow Condensed',700);this.text('✦',252,-83,37,serv.tier===3?C.yellow:'#303a2c','right');this.face(serv,-208,34,62);
- this.text('PASSENGER',-113,-22,13,'#8e9688');this.text(serv.name,-113,8,22,'#293f30','left','Be Vietnam Pro',700,244);this.text('DESTINATION',-113,42,13,'#8e9688');this.text(s.destination.name,-113,76,36,C.green,'left','Barlow Condensed',800,247);this.text(`FLIGHT ${s.destination.flight}  ·  GATE ${s.destination.gate}`,-113,115,14,'#657362','left','Barlow Condensed');c.setLineDash([5,7]);this.line(154,-43,154,126,'#c9c9b0');c.setLineDash([]);this.text('SEAT',216,-18,14,'#8e9688','center');this.text(serv.seat,216,15,37,'#243e2d','center','Barlow Condensed');for(let i=0;i<22;i++)this.rect(175+i*4,48,i%3?2:3,68,'#304735');if(serv.stage==='stamp'){c.save();c.translate(182,71);c.rotate(-.28);c.strokeStyle='#c45050';c.lineWidth=4;c.beginPath();c.arc(0,0,61,0,Math.PI*2);c.stroke();this.rect(-90,-20,180,42,'#fffdf0');this.line(-89,-20,89,-20,'#c45050',3);this.line(-89,22,89,22,'#c45050',3);this.text('BOARDED',0,1,31,'#bd484c','center','Barlow Condensed',700);this.text('✦',0,42,22,'#bd484c','center');c.restore()}c.restore()}
- effects(s){const recent=s.events.filter(e=>s.now-e.at<4000);for(const e of recent){const t=(s.now-e.at)/4000;if(e.type==='heart'||e.type==='gift'){for(let i=0;i<6;i++){const x=50+((e.seq*71+i*123)%630),y=1080-t*620+i*24;this.text(e.type==='heart'?'♥':'✦',x,y,22+i*2,e.type==='heart'?'#ed8c9f':'#f1bc34','center')}}}const event=[...recent].reverse().find(e=>['gift','follow','welcome','surprise'].includes(e.type));if(event){const t=event.type==='gift'?`${event.name} · ${event.coins} coins · ${['','Premium','Business','First class'][event.tier]}`:event.type==='follow'?`♡ ${event.name} just followed`:event.type==='surprise'?`✦ SURPRISE! 80 extra seats`: `Welcome, ${event.name} to SkyPort`;this.pill(t,116,292,488,'#fff5d8','#435d41',16)}
- if(['lastcall','final','takeoff'].includes(s.phase)){const title=s.phase==='lastcall'?'LAST CALL':s.phase==='final'?'FINAL BOARDING':'LIFT OFF';this.rect(103,334,514,92,'#f9ce42',8);this.text(s.phase==='takeoff'?'YOUR COSMIC ADVENTURE BEGINS':`GATE ${s.destination.gate} · ${s.destination.name}`,360,352,14,'#3e582f','center');this.text(title,360,393,52,'#176242','center','Barlow Condensed',800)}
- }
- cabin(s){this.rect(0,0,720,1280,'#1b2943');for(let i=0;i<55;i++)this.circle((i*137)%720,(i*83)%1240,1.5,'#b6d6e7');this.text(`${s.destination.flight}  ·  ${s.destination.name}`,360,38,23,'#c3e8f0','center','Barlow Condensed');this.pill(`${s.boarded.length} PASSENGERS · FASTEN YOUR SEATBELTS`,79,65,562,C.dark,C.cream,16);this.rect(47,115,626,1120,'#eff0dc',240);this.rect(312,330,96,850,'#e1d9a5',18);for(let i=0;i<8;i++){this.rect(25,382+i*94,16,37,'#e4f6ee',8);this.rect(679,382+i*94,16,37,'#e4f6ee',8)}this.seat(267,178,'#23384c',1.6);this.seat(388,178,'#23384c',1.6);this.pill('✦ FIRST CLASS',245,297,230,C.dark,C.yellow,16);
- const sorted=s.boarded.map(id=>s.users.find(p=>p.id===id)).filter(Boolean).sort((a,b)=>b.tier-a.tier);const displayed=sorted.slice(0,32);for(let row=0;row<8;row++){const y=373+row*98;const color=row<2?'#e2d3a0':row<5?'#e6be3e':'#6c9f93';for(let col=0;col<4;col++){const x=[119,225,424,530][col];this.seat(x,y,color,1.55);const p=displayed[row*4+col];if(p)this.person(p,x+31,y+40,.62)}}this.pill('BUSINESS',276,568,168,'#f3ce50','#3b5132',13);this.pill('PREMIUM',276,865,168,'#e9c443','#3b5132',13);this.pill('ECONOMY',276,1160,168,'#397965','#fff4cc',13);
- if(s.phase==='arrival'){this.rect(0,0,720,1280,'#0d392ec9');this.rect(75,339,570,464,'#fff3ce',25);this.text('✦  DOCKING COMPLETE  ✦',360,386,20,'#68825e','center');this.text(s.destination.name,360,452,68,C.green,'center','Barlow Condensed',800);this.text(`${s.boarded.length} passengers · flight ${s.round}`,360,507,21,'#648065','center');const c=this.c;c.save();c.translate(360,633);c.rotate(-.12);c.strokeStyle='#a26350';c.lineWidth=5;c.strokeRect(-142,-64,284,128);c.strokeRect(-133,-55,266,110);this.text('★ PASSPORT ★',0,-30,22,'#a26350','center','Barlow Condensed');this.text(s.destination.code,0,13,60,'#a26350','center','Barlow Condensed');this.text('SKYPORT AIRLINES',0,48,14,'#a26350','center');c.restore();this.text('A new stamp. A new memory.',360,750,18,'#6b8161','center')}}
- ticker(s){this.rect(18,1240,684,31,'#142c38',10);const tips=['COMMENT FLY · JOIN THE QUEUE AND EXPLORE SPACE','🌹 1+ PREMIUM · 🎁 10+ BUSINESS · 👑 99+ FIRST CLASS','COMMENT CAFE TO RELAX · FLY TO REJOIN THE QUEUE','EVERY DESTINATION · A NEW PASSPORT STAMP'];const idx=Math.floor(s.now/8000)%tips.length;this.text(tips[idx],360,1256,14,'#f4e4a2','center','Barlow Condensed',600,650)}
-}
+import {Kit,P,theme,TIER_NAMES,clamp,ease,back} from './kit.mjs';
+import {cabinScene,takeoffScene,arrivalScene} from './scenes.mjs';
 
+const W=720,H=1280,WIN_TOP=250,WIN_BOT=640;
+const PHASE_MS={final:8500,cabin:9000,takeoff:9000,arrival:6500};
+// Lanes (cubic bezier) the queue stands on, from the desk down to the floor edge.
+const LANES={eco:[[272,915],[268,1040],[220,1130],[96,1215]],vip:[[448,915],[452,1040],[500,1130],[628,1215]]};
+const bez=(L,t)=>{const u=1-t;return [0,1].map(k=>u*u*u*L[0][k]+3*u*u*t*L[1][k]+3*u*t*t*L[2][k]+t*t*t*L[3][k])};
+const SPEECH={ticket:['Passport, please!','Boarding pass, please!'],frequent:['Frequent flyer!'],board:['Boarding!','Have a nice flight!','Enjoy your trip!'],gift:['Thank you!'],follow:['Thanks for the follow!'],cafe:['Enjoy the lounge!'],welcome:['Welcome aboard!'],surprise:['Surprise! +80 seats!']};
+const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
+
+export class Renderer extends Kit{
+ constructor(canvas){super(canvas);this.offset=0;this.last=null;this.stars=null;this.flapFrom=null;
+  if(document.fonts)for(const f of ['400 40px "Lilita One"','800 30px "Barlow Condensed"','700 20px "Be Vietnam Pro"','800 20px "Be Vietnam Pro"'])document.fonts.load(f).catch(()=>{})}
+ // Pre-rendered starfield (shared by every scene).
+ starLayer(){if(this.stars)return this.stars;const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');let seed=7;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  for(let i=0;i<420;i++){const x=r()*W,y=r()*H,s=r();g.globalAlpha=.25+s*.75;g.fillStyle=s>.93?'#ffe9b0':s>.85?'#b9d4ff':'#ffffff';g.beginPath();g.arc(x,y,s>.96?1.8:s>.7?1.1:.7,0,Math.PI*2);g.fill()}
+  return this.stars=cv}
+ phaseT(s){const d=PHASE_MS[s.phase]||1;return clamp(1-(s.deadline-this.now)/d)}
+ phaseMs(s){const d=PHASE_MS[s.phase]||0;return d-(s.deadline-this.now)}
+ user(s,id){return s.users.find(p=>p.id===id)}
+ byName(s,name){return s.users.find(p=>p.name===name)||{name}}
+
+ draw(s){
+  if(!s)return;
+  if(s!==this.last){if(this.last&&this.last.destination?.name!==s.destination?.name)this.flapFrom={name:this.last.destination.name,at:Date.now()};this.last=s;this.offset=s.now-Date.now()}
+  this.state=s;this.now=s.paused?s.now:Date.now()+this.offset;this.time=s.paused?s.now:Date.now();
+  const c=this.c;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,W,H);
+  if(s.phase==='cabin')cabinScene(this,s);
+  else if(s.phase==='takeoff')takeoffScene(this,s);
+  else if(s.phase==='arrival')arrivalScene(this,s);
+  else{this.windowView(s);this.floor(s);this.people(s);this.board(s);this.overlays(s);this.ticket(s)}
+  this.effects(s);this.ticker(s);
+  if(s.paused){this.rect(0,0,W,H,'#08102acc');this.title('PAUSED',360,620,72,P.gold);this.text('The launch will resume shortly',360,690,20,'#cfd8f5','center')}
+ }
+
+ // ------------------------------------------------------------------ departures board
+ board(s){
+  const T=theme(s),c=this.c,left=s.deadline-this.now;
+  this.rect(14,16,692,230,'#00000033',26);
+  this.rect(14,12,692,230,this.lin(0,12,0,242,['#1a2858','#0c1434']),24);
+  this.stroke(15,13,690,228,'#5fe3ff55',2,24);
+  this.rect(26,24,6,206,this.lin(0,24,0,230,[P.cyan,P.purple]),3);
+  this.text('◉  LAUNCH SCHEDULE',44,40,15,'#8fb1e6','left','Barlow Condensed',700,0,2.5);
+  // status chip
+  let label,col;
+  if(s.phase==='boarding'){label=`NOW BOARDING · ${mmss(left)}`;col=P.green}
+  else if(s.phase==='lastcall'){label=`LAST CALL · ${mmss(left)}`;col='#ff6b5b'}
+  else{label='FINAL BOARDING';col=P.gold}
+  const blink=s.phase==='lastcall'&&!this.reduced?(Math.floor(this.time/400)%2?1:.35):1;
+  c.save();c.globalAlpha=blink;this.circle(478,40,6,col);this.glow(478,40,16,col,.6);c.restore();
+  this.text(label,492,41,19,col,'left','Barlow Condensed',800,200,1);
+  // split-flap destination
+  const name=s.destination.name.padEnd(9,' '),flip=this.flapFrom&&Date.now()-this.flapFrom.at<1400;const A='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  for(let i=0;i<9;i++){const x=42+i*44;this.rect(x,58,40,62,'#24305a',6);this.rect(x,58,40,30,'#2c3a6b',6);this.line(x+2,89,x+38,89,'#0a1230',2);
+   let ch=name[i];if(flip&&Date.now()-this.flapFrom.at<300+i*110)ch=A[Math.floor(this.time/45+i*7)%26];this.text(ch===' '?'':ch,x+20,91,42,'#fff7e2','center','Barlow Condensed',800)}
+  this.text('MISSION',462,66,14,'#7f93c4','left','Barlow Condensed',700,0,1.5);this.text(s.destination.flight,462,100,36,P.gold,'left','Barlow Condensed',800,120);
+  this.text('PAD',612,66,14,'#7f93c4','left','Barlow Condensed',700,0,1.5);this.text(s.destination.gate,612,100,36,'#ffffff','left','Barlow Condensed',800,80);
+  // fuel / boarded bar
+  const k=clamp(s.boarded.length/Math.max(1,s.capacity));
+  this.text('CREW BOARDED',44,146,15,'#8fb1e6','left','Barlow Condensed',700,0,1.5);this.text(`${s.boarded.length} / ${s.capacity}`,150,146,24,'#ffffff','left','Barlow Condensed',800);
+  this.rect(256,139,420,14,'#232f5a',7);this.rect(256,139,Math.max(14,420*k),14,this.lin(256,0,676,0,[P.cyan,P.purple,P.gold]),7);
+  for(let i=1;i<10;i++)this.line(256+i*42,141,256+i*42,151,'#0c143455',2);
+  c.save();c.translate(256+420*k,146);c.rotate(Math.PI/2);this.poly([[0,-14],[7,4],[0,1],[-7,4]],'#ffffff');c.restore();
+  // priority lines
+  this.text('★  PRIORITY BOARDING',44,174,15,P.gold,'left','Barlow Condensed',800,0,1.5);
+  const vip=s.queue.filter(p=>p.tier>0),eco=s.queue.filter(p=>!p.tier);
+  const row=(y,p,txt,right,col)=>{this.rect(40,y-13,640,26,'#1b2752',6);if(p)this.helmet(p,56,y,9,p.tier);this.text(txt,72,y+1,15,col,'left','Be Vietnam Pro',700,480);this.text(right,668,y+1,13,'#8fb1e6','right','Barlow Condensed',700)};
+  const top=vip[0];row(198,top,top?`★ ${top.name} · ${TIER_NAMES[top.tier]}`:'Send a gift to board first ✦',vip.length>1?`+${vip.length-1} more`:'',top?'#ffe7a3':'#c9d3f2');
+  const ne=eco[0];const wait=ne?Math.max(0,(vip.length+(s.service?1:0))*5.35):0;
+  row(226,ne,ne?`${ne.name} · you board in ~${mmss(wait*1000)}`:'Comment anything to join the launch',eco.length>1?`+${eco.length-1} more`:'',ne?'#d8e3ff':'#c9d3f2');
+ }
+
+ // ------------------------------------------------------------------ window onto the launch pad
+ windowView(s){
+  const c=this.c,T=theme(s),t=this.reduced?0:this.time/1000;
+  c.save();c.beginPath();c.rect(0,WIN_TOP,W,WIN_BOT-WIN_TOP);c.clip();
+  c.fillStyle=this.lin(0,WIN_TOP,0,WIN_BOT,[T.sky[0],[.6,T.sky[1]],[1,T.sky[2]]]);c.fillRect(0,WIN_TOP,W,WIN_BOT-WIN_TOP);
+  c.globalAlpha=.9;c.drawImage(this.starLayer(),0,0,W,400,0,WIN_TOP,W,400);c.globalAlpha=1;
+  for(let i=0;i<14;i++){const x=(i*173)%W,y=WIN_TOP+12+(i*61)%220,a=.5+.5*Math.sin(t*2+i*1.7);c.globalAlpha=a;this.line(x-5,y,x+5,y,'#dff1ff',1.2);this.line(x,y-5,x,y+5,'#dff1ff',1.2);c.globalAlpha=1}
+  this.glow(140,330,260,T.glow,.18);if(T.nebula){this.glow(380,300,240,T.nebula,.16);this.glow(60,520,180,T.nebula,.1)}if(T.sun)this.sun(340,292,7,T.sun);
+  if(!this.reduced){const m=(t%9)/9;if(m<.12){const x=40+m*3000,y=WIN_TOP+20+m*700;const g=this.lin(x-90,y-30,x,y,['#ffffff00','#ffffff']);this.line(x-90,y-30,x,y,g,2)}}
+  this.planet(theme(s),150,372,76,t);
+  // distant ridge + city lights of the spaceport
+  this.poly([[0,560],[70,532],[150,548],[230,520],[320,546],[420,528],[520,552],[620,530],[720,548],[720,640],[0,640]],'#141b3d');
+  for(let i=0;i<40;i++){const x=(i*97)%700+8,y=566+(i*13)%30;c.globalAlpha=.5+.5*Math.sin(t*1.5+i);this.circle(x,y,1.4,i%5?'#ffd98a':'#8fe8ff');c.globalAlpha=1}
+  // searchlights
+  for(const [bx,ph] of [[380,0],[700,2]]){const a=-Math.PI/2+Math.sin(t*.4+ph)*.35;c.save();c.globalAlpha=.16;c.fillStyle=this.lin(bx,600,bx+Math.cos(a)*380,600+Math.sin(a)*380,['#e8f6ff','#e8f6ff00']);c.beginPath();c.moveTo(bx,600);c.lineTo(bx+Math.cos(a-.07)*420,600+Math.sin(a-.07)*420);c.lineTo(bx+Math.cos(a+.07)*420,600+Math.sin(a+.07)*420);c.closePath();c.fill();c.restore()}
+  // launch pad deck
+  this.rect(0,602,W,40,'#232a48');this.rect(0,600,W,5,'#3c4775');for(let i=0;i<18;i++)this.poly([[i*42,606],[i*42+20,606],[i*42+12,612],[i*42-8,612]],'#ffc93c88');
+  // tower
+  const tx=532,top=318;this.rect(tx-16,top,32,284,'#3a4470');for(let y=top;y<600;y+=24){this.line(tx-16,y,tx+16,y+24,'#5b6799',2);this.line(tx+16,y,tx-16,y+24,'#5b6799',2)}
+  this.rect(tx-22,top-8,44,10,'#4d5a90',3);this.line(tx,top-8,tx,top-30,'#8b97c7',3);
+  if(Math.floor(this.time/700)%2)this.glow(tx,top-32,14,'#ff4f5e',.9);this.circle(tx,top-32,3,'#ff4f5e');
+  // crew access arm swings away in final boarding
+  const swing=s.phase==='final'?ease(this.phaseT(s)*2.4):0;
+  c.save();c.translate(tx+16,398);c.rotate(-swing*1.1);this.rect(0,-7,44,14,'#56639a',3);this.rect(36,-10,10,20,'#7b88bd',3);c.restore();
+  // elevator car rides up for each boarding passenger
+  // elevator car carries the newest boarded passenger up to the crew arm, then returns
+  const ev=[...s.events].reverse().find(e=>e.type==='board');let ey=588,rider=null;
+  if(ev){const a=(this.now-ev.at)/1000;if(a<2.2){ey=588-184*ease(a/2.2);rider=this.user(s,ev.id)}else if(a<2.8)ey=404;else if(a<5)ey=404+184*ease((a-2.8)/2.2)}
+  this.rect(tx-13,ey-24,26,24,'#ffd36b',4);this.rect(tx-10,ey-21,20,18,'#fff3c9',3);if(rider)this.helmet(rider,tx,ey-12,7,rider.tier);
+  // rocket
+  const vent=s.phase==='final'?1:s.phase==='lastcall'?.7:.4;
+  this.rocket(600,600,.86,T.accent,{door:s.service?.stage==='walk'?1:0});
+  if(!this.reduced){for(let i=0;i<7;i++){const k=((t*.35+i/7)%1);this.puff(560+(i%2?90:-10)+k*(i%2?40:-50),598-k*30,8+k*22,(1-k)*.55*vent)}}
+  c.restore();
+  // window frame
+  this.rect(0,WIN_TOP-4,W,10,'#2a3566');this.rect(0,WIN_BOT-14,W,16,this.lin(0,WIN_BOT-14,0,WIN_BOT+2,['#c9d2ec','#8d98bf']));
+  for(const x of [236,472]){this.rect(x-4,WIN_TOP,8,WIN_BOT-WIN_TOP-12,'#2a3566');this.rect(x-1,WIN_TOP,2,WIN_BOT-WIN_TOP-12,'#5fe3ff44')}
+  c.save();c.globalAlpha=.06;for(const x of [60,300,530]){this.poly([[x,WIN_TOP],[x+70,WIN_TOP],[x-60,WIN_BOT],[x-130,WIN_BOT]],'#ffffff')}c.restore();
+ }
+
+ // ------------------------------------------------------------------ terminal floor
+ floor(s){
+  const c=this.c,t=this.reduced?0:this.time;
+  this.rect(0,640,W,H-640,this.lin(0,640,0,H,['#e9edf9','#dce2f3']));
+  c.save();c.globalAlpha=.55;for(let i=-6;i<=6;i++)this.line(360+i*60,660,360+i*150,H,'#cfd6ea',1.5);for(let i=0;i<9;i++){const y=680+Math.pow(i,1.45)*38;this.line(0,y,W,y,'#cfd6ea',1.5)}c.restore();
+  this.rect(0,640,W,8,'#a7b2d6');this.rect(0,646,W,2,'#5fe3ff');
+  // zone tabs
+  const vipN=s.queue.filter(p=>p.tier>0).length,ecoN=s.queue.length-vipN;
+  this.pill('☕ ZERO-G CAFÉ',10,656,150,30,'#8a5a44','#fff2dd',13);
+  this.pill('ECONOMY',186,656,160,30,P.teal,'#ffffff',15);this.pill(String(ecoN),172,650,36,24,'#0f6e64','#fff',13);
+  this.pill('PRIORITY',372,656,160,30,P.gold,'#3a2a00',15);this.pill(String(vipN),518,650,36,24,'#d9435a','#fff',13);
+  this.pill('♛ VIP LOUNGE',560,656,150,30,'#1d2c63',P.gold,13);
+  // café
+  this.rect(8,700,152,150,'#f6e3cf',18);this.stroke(8,700,152,150,'#d7b597',3,18);
+  for(const [x,y] of [[48,770],[120,770]]){this.ellipse(x,y+24,26,8,'#00000014');this.rect(x-3,y,6,24,'#a77c5e');this.ellipse(x,y,28,9,'#c99a74');const fl=this.reduced?0:Math.sin(t/500+x)*4;this.rect(x-6,y-22+fl,12,12,'#ffffff',3);this.circle(x+8,y-16+fl,4,'#ffffff');c.save();c.globalAlpha=.5;this.line(x-2,y-28+fl,x-4,y-38+fl,'#b98c6b',2);c.restore()}
+  this.text('FLOATING COFFEE',84,838,10,'#a27a5c','center','Barlow Condensed',700,0,1.5);
+  // lounge
+  this.rect(560,700,152,150,'#1d2c63',18);this.stroke(560,700,152,150,P.gold,3,18);
+  c.save();c.beginPath();c.roundRect(574,712,124,48,24);c.clip();c.drawImage(this.starLayer(),0,0,124,48,574,712,124,48);this.planet(theme(s),668,742,20,0);c.restore();this.stroke(574,712,124,48,'#9aa7d6',3,24);
+  for(let i=0;i<3;i++)this.seat(574+i*42,782,34,44,'#2e4590','#22336d');
+  // airlock to the pad
+  const walking=s.service?.stage==='walk';const open=walking?1:0;
+  this.rect(486,700,68,86,'#3a4470',10);this.rect(492,706,56,80,open?'#ffe9a8':'#58669d',8);
+  if(!open){this.line(520,708,520,784,'#2a3566',3)}else this.glow(520,746,60,'#ffd36b',.45);
+  this.rect(486,692,68,14,'#ffc93c',4);for(let i=0;i<5;i++)this.poly([[490+i*13,692],[497+i*13,692],[492+i*13,706],[485+i*13,706]],'#1b2340');
+  this.pill(`PAD ${s.destination.gate}`,480,672,80,20,'#0c1434',P.gold,11,'Barlow Condensed',800);
+  // queue lanes with moving chevrons
+  for(const [key,col,edge] of [['eco','#7fd9cf','#31b3a5'],['vip','#ffd76a','#f0b31d']]){const L=LANES[key];c.save();c.lineCap='round';c.strokeStyle=edge;c.lineWidth=150;c.beginPath();c.moveTo(...L[0]);c.bezierCurveTo(...L[1],...L[2],...L[3]);c.stroke();c.strokeStyle=col;c.lineWidth=136;c.stroke();c.restore();
+   for(let i=0;i<14;i++){const k=((i/14)+(this.reduced?0:-t/9000))%1;const kk=k<0?k+1:k;const [x,y]=bez(L,kk),[x2,y2]=bez(L,Math.max(0,kk-.01));const a=Math.atan2(y2-y,x2-x);c.save();c.translate(x,y);c.rotate(a);c.globalAlpha=.45;this.poly([[8,0],[-4,-9],[-1,0],[-4,9]],'#ffffff');c.restore()}}
+  // desk + officer
+  const svc=s.service,age=svc?this.now-svc.start:0;const pose=svc&&svc.stage==='stamp'&&age<1900?1:this.recentSpeech(s)?2:0;
+  this.officer(360,742,pose);
+  this.rect(176,786,368,26,this.lin(0,786,0,812,['#f4f6fb','#b9c2dd']),9);
+  this.rect(190,808,340,104,'#1b2858',14);this.rect(200,818,154,84,'#1fb8a7',10);this.rect(366,818,154,84,'#ffc93c',10);
+  this.text('ECONOMY',277,846,26,'#ffffff','center','Barlow Condensed',800);this.text('PRIORITY',443,846,26,'#3a2a00','center','Barlow Condensed',800);
+  this.text('✦ ANY COMMENT',277,880,13,'#d8fff9','center','Barlow Condensed',700,0,1);this.text('✦ SEND A GIFT',443,880,13,'#6b4b00','center','Barlow Condensed',700,0,1);
+  this.rect(340,790,40,12,'#0c1434',3);this.rect(345,793,30,6,svc?(Math.floor(this.time/200)%2?'#ffb135':'#ffe08a'):P.green,2);
+  // hologram projector
+  const hx=226,hy=760;c.save();c.globalAlpha=.35;c.fillStyle=this.lin(hx,hy+26,hx,hy-40,['#5fe3ff','#5fe3ff00']);c.beginPath();c.moveTo(hx-8,hy+26);c.lineTo(hx-34,hy-34);c.lineTo(hx+34,hy-34);c.lineTo(hx+8,hy+26);c.fill();c.restore();
+  c.save();c.globalAlpha=.85;this.planet(theme(s),hx,hy-24,17,t/1000);c.restore();this.rect(hx-14,hy+22,28,8,'#3a4470',3);
+  // gift legend
+  this.rect(246,1114,228,110,'#0c1434e6',16);this.stroke(246,1114,228,110,'#ffc93c88',2,16);
+  this.text('✦ UPGRADE YOUR SEAT',360,1132,13,P.gold,'center','Barlow Condensed',800,0,1.5);
+  [['1+','Premium pass','#c86bff'],['10+','Business class',P.gold],['99+','First class','#ffe27a'],['299+','+80 seats surprise',P.cyan]].forEach(([a,b,col],i)=>{const y=1154+i*20;this.circle(266,y,5,col);this.text(a,278,y,15,'#ffffff','left','Barlow Condensed',800);this.text(b,318,y,14,'#cfd8f5','left','Be Vietnam Pro',600,148)});
+ }
+ recentSpeech(s){return [...s.events].reverse().find(e=>SPEECH[e.type]&&this.now-e.at<2200)}
+
+ // ------------------------------------------------------------------ passengers
+ people(s){
+  const cafe=s.users.filter(p=>p.cafe&&p.status==='waiting').slice(0,4);cafe.forEach((p,i)=>this.astronaut(p,[34,84,134,60][i],[812,812,812,768][i],.5));
+  const lounge=s.users.filter(p=>p.status==='boarded'&&p.tier>1).slice(-3);lounge.forEach((p,i)=>this.astronaut(p,591+i*42,816,.5,{name:false}));
+  const eco=s.queue.filter(p=>!p.tier).slice(0,8),vip=s.queue.filter(p=>p.tier).slice(0,7);
+  // Walking: every passenger keeps a displayed position that walks toward its slot, so moving up the
+  // queue, switching lane after a gift and stepping up to the desk are animated instead of popping.
+  const gap=this.time-(this.walkClock??-1e9),dt=s.paused?0:clamp(gap,0,100);const snap=this.reduced||gap>600||!this.walkers;
+  this.walkClock=this.time;if(!this.walkers)this.walkers=new Map();const W8=this.walkers;
+  const go=(p,tx,ty,tk,from)=>{let m=W8.get(p.id);if(!m||snap){const o=snap||!from?[tx,ty]:from;m={x:o[0],y:o[1],k:tk,moving:false};W8.set(p.id,m)}
+   const dx=tx-m.x,dy=ty-m.y,d=Math.hypot(dx,dy),step=Math.max(.15,d/1500)*dt;
+   if(d<=step||d<.5){m.x=tx;m.y=ty;m.moving=false}else{m.x+=dx/d*step;m.y+=dy/d*step;m.moving=true}
+   m.k+=(tk-m.k)*Math.min(1,dt/220);m.seen=this.time;return m};
+  const tail=L=>{const [x,y]=bez(L,1);return [x,y+60]};
+  const list=[];
+  eco.forEach((p,i)=>{const [x,y]=bez(LANES.eco,.34+i*.094);list.push([p,go(p,x+(i%2?-14:14),y+16,.84-i*.02,tail(LANES.eco))])});
+  vip.forEach((p,i)=>{const [x,y]=bez(LANES.vip,.34+i*.11);list.push([p,go(p,x+(i%2?14:-14),y+16,.86-i*.02,tail(LANES.vip))])});
+  const svc=s.service;let me=null;
+  if(svc&&svc.stage!=='walk'){const p=this.user(s,svc.id)||svc;const head=bez(svc.tier?LANES.vip:LANES.eco,.34);me=[p,go(p,svc.tier?448:272,948,.98,[head[0],head[1]+16])];list.push(me)}
+  list.sort((a,b)=>a[1].y-b[1].y).forEach(([p,m],i)=>this.astronaut(p,m.x,m.y,m.k,{walk:m.moving,phase:p.order||i}));
+  for(const [id,m] of W8)if(this.time-m.seen>1500)W8.delete(id);
+  if(svc?.stage==='walk'){const p=this.user(s,svc.id)||svc;const age=this.now-svc.start;const k=clamp((age-2600)/2100);const sx=svc.tier?448:272,sy=948,ex=520,ey=778;const e=ease(k);const x=sx+(ex-sx)*e,y=sy+(ey-sy)*e;W8.delete(svc.id);c_alpha(this.c,1-clamp((k-.8)/.2),()=>this.astronaut(p,x,y,.95-.45*e,{walk:true,name:k<.6}))}
+ }
+
+ // ------------------------------------------------------------------ boarding pass
+ ticket(s){
+  const svc=s.service;if(!svc||!['boarding','lastcall'].includes(s.phase))return;const age=this.now-svc.start;let out=0;if(svc.stage==='walk')out=clamp((age-2600)/350);if(out>=1)return;
+  const c=this.c,T=theme(s),tier=svc.tier||0;const z=this.reduced?1:back(clamp(age/380));
+  const head=[ ['#1fb8a7','#5fe3ff','#ffffff'],['#9b5cff','#ff7eb6','#ffffff'],['#ffb31a','#ffd75e','#3a2a00'],['#151f42','#2b3b78','#ffd75e'] ][tier];
+  c.save();c.translate(360,468-out*120);const zz=.88*z*(1-out*.3);c.scale(zz,zz);c.rotate(-.025);c.globalAlpha=1-out;
+  this.rect(-282,-112,572,250,'#0b153355',20);
+  this.rect(-290,-122,572,250,'#fffaf0',20);
+  c.save();c.beginPath();c.roundRect(-290,-122,572,250,20);c.clip();
+  this.rect(-290,-122,572,58,this.lin(-290,0,282,0,[head[0],head[1]]));
+  c.globalAlpha=.08;for(let i=0;i<9;i++)this.circle(-200+i*70,60+(i%2)*30,40,head[0]);c.globalAlpha=1;c.restore();
+  this.text(['SPACE BOARDING PASS','PREMIUM PASS','BUSINESS CLASS','FIRST CLASS'][tier],-266,-92,30,head[2],'left','Lilita One',400,330);
+  c.save();c.translate(240,-93);c.rotate(Math.PI/4);this.poly([[0,-14],[7,6],[0,2],[-7,6]],head[2]);c.restore();
+  this.helmet(svc,-206,22,54,tier);
+  this.text('PASSENGER',-128,-40,12,'#8a90a6','left','Barlow Condensed',700,0,1.5);
+  this.text(svc.name,-128,-14,24,'#1b2340','left','Be Vietnam Pro',800,250);
+  this.text('DESTINATION',-128,16,12,'#8a90a6','left','Barlow Condensed',700,0,1.5);
+  this.text(s.destination.name,-128,50,42,T.accent,'left','Lilita One',400,190);
+  this.planet(theme(s),96,48,20,0);
+  this.text(`MISSION ${s.destination.flight}  ·  PAD ${s.destination.gate}`,-128,92,14,'#5d6886','left','Barlow Condensed',700,250,1);
+  c.setLineDash([6,8]);this.line(150,-52,150,116,'#c9cbd6',2);c.setLineDash([]);
+  this.text('SEAT',216,-36,12,'#8a90a6','center','Barlow Condensed',700,0,1.5);this.text(svc.seat,216,-4,40,'#1b2340','center','Barlow Condensed',800);
+  for(let i=0;i<24;i++)this.rect(176+i*3.4,34,i%3?1.6:2.6,64,'#1b2340');
+  if(svc.stage!=='ticket'){const sa=age-1400;const k=this.reduced?1:clamp(sa/180);const sc=1+(1-k)*1.4;
+   c.save();c.translate(214,74);c.rotate(-.3);c.scale(sc*.85,sc*.85);c.globalAlpha=Math.min(1,k*1.4)*(1-out);
+   c.strokeStyle='#d33a4f';c.lineWidth=5;c.beginPath();c.arc(0,0,66,0,Math.PI*2);c.stroke();c.lineWidth=2;c.beginPath();c.arc(0,0,58,0,Math.PI*2);c.stroke();
+   this.rect(-92,-21,184,42,'#fffaf0');this.line(-90,-21,90,-21,'#d33a4f',3);this.line(-90,21,90,21,'#d33a4f',3);
+   this.text('CLEARED',0,1,30,'#d33a4f','center','Lilita One',400);this.text('FOR LAUNCH',0,-38,11,'#d33a4f','center','Barlow Condensed',800,0,2);this.text('★ '+s.destination.code+' ★',0,40,12,'#d33a4f','center','Barlow Condensed',800,0,1);c.restore()}
+  c.restore();
+ }
+
+ // ------------------------------------------------------------------ banners, toasts, bubbles
+ overlays(s){
+  const c=this.c;
+  // attendant speech bubble
+  const sp=this.recentSpeech(s);if(sp){let list=SPEECH[sp.type];if(sp.type==='ticket'){const p=this.user(s,sp.passenger?.id);if(p?.trips)list=SPEECH.frequent}const txt=list[Math.abs(sp.seq)%list.length];const age=this.now-sp.at;const k=back(clamp(age/250));
+   c.save();c.translate(442,604);c.scale(k,k);c.font=this.font(19,'Be Vietnam Pro',800);const w=c.measureText(txt).width+34;this.rect(-10,-22,w,44,'#ffffff',22);this.poly([[4,16],[-14,34],[22,18]],'#ffffff');this.text(txt,-10+w/2,1,19,'#1b2340','center','Be Vietnam Pro',800);c.restore()}
+  // join / follow / gift toasts with avatar
+  const toasts=[...s.events].reverse().filter(e=>['welcome','follow','gift'].includes(e.type)&&this.now-e.at<3600).slice(0,2);
+  toasts.forEach((e,i)=>{const p=this.byName(s,e.name);const age=this.now-e.at;const k=ease(clamp(age/300))*(1-clamp((age-3200)/400));
+   const txt=e.type==='gift'?`sent ${e.coins} coin${e.coins>1?'s':''} · ${TIER_NAMES[e.tier]}`:e.type==='follow'?'Thanks for the follow':'Welcome aboard!';
+   c.save();c.globalAlpha=k;c.translate((1-k)*-40,0);const y=262+i*40;c.font=this.font(15,'Be Vietnam Pro',800);const nw=Math.min(150,c.measureText(e.name).width);c.font=this.font(15);const w=Math.min(470,nw+c.measureText(txt).width+80);
+   this.rect(20,y,w,36,'#ffffffee',18);this.helmet(p,40,y+18,13,p.tier||0);this.text(e.name,60,y+19,15,'#1b2340','left','Be Vietnam Pro',800,150);this.text(txt,66+nw,y+19,15,e.type==='gift'?'#b0461c':'#d6336c','left','Be Vietnam Pro',700,w-nw-80);c.restore()});
+  // last call strip
+  if(s.phase==='lastcall'){const a=this.reduced?1:.65+.35*Math.sin(this.time/180);c.save();c.globalAlpha=a;this.rect(16,592,330,34,'#d9283f',17);c.restore();this.text(`⚠  LAST CALL · PAD ${s.destination.gate} · ${mmss(s.deadline-this.now)}`,181,610,17,'#ffffff','center','Barlow Condensed',800,310,1)}
+  // final boarding / surprise banners
+  if(s.phase==='final'){const k=back(clamp(this.phaseMs(s)/500));c.save();c.translate(360,440);c.scale(k,k);this.rect(-330,-70,660,140,'#0c1434dd',24);this.text(`+${s.boarded.length} PASSENGERS  ·  ✦ ${s.destination.name}`,0,-38,20,P.gold,'center','Barlow Condensed',800,600,1.5);this.title('FINAL BOARDING',0,14,70,'#ffffff','#1f2d6b',  'center',620);c.restore()}
+  const sur=[...s.events].reverse().find(e=>e.type==='surprise'&&this.now-e.at<3500);
+  if(sur&&s.phase!=='final'){const age=this.now-sur.at,k=back(clamp(age/400))*(1-clamp((age-3100)/400));c.save();c.translate(360,440);c.scale(k,k);this.rect(-300,-62,600,124,'#5b2bd6ee',24);this.text(`${sur.name} opened a surprise launch`,0,-32,17,'#ffe7a3','center','Be Vietnam Pro',800,560);this.title(`+80 SEATS!`,0,18,64,P.gold,'#2a0f6b');c.restore()}
+ }
+ effects(s){
+  const c=this.c;
+  for(const e of s.events){const age=this.now-e.at;if(age<0||age>3500)continue;const k=age/3500;
+   if(e.type==='heart'){for(let i=0;i<5;i++){const x=650+Math.sin(age/300+i*2)*24+((e.seq*13+i*7)%30),y=1180-k*520-i*30;c.save();c.globalAlpha=1-k;this.text('♥',x,y,22+i*3,['#ff5c8a','#ff7eb6','#ff9ec4'][i%3],'center');c.restore()}}
+   if(e.type==='gift'&&age<1800){const kk=age/1800;for(let i=0;i<18;i++){const a=i/18*Math.PI*2+e.seq,d=40+kk*190;c.save();c.globalAlpha=1-kk;this.star(360+Math.cos(a)*d,560+Math.sin(a)*d*.7+kk*60,6+(i%3)*2,[P.gold,P.cyan,P.pink][i%3]);c.restore()}}}
+ }
+ ticker(s){
+  this.rect(12,1240,696,32,'#0c1434',12);this.stroke(12,1240,696,32,'#5fe3ff44',1.5,12);
+  const tips=['COMMENT ANYTHING TO JOIN THE LAUNCH QUEUE','🌹 1+ PREMIUM  ·  🎁 10+ BUSINESS  ·  👑 99+ FIRST CLASS','COMMENT  CAFE  TO RELAX  ·  COMMENT AGAIN TO REJOIN','EVERY DESTINATION  ·  A NEW PASSPORT STAMP  ·  COMMENT  PASSPORT'];
+  this.text(tips[Math.floor(this.now/8000)%tips.length],360,1257,15,'#ffe7a3','center','Barlow Condensed',700,660,1);
+ }
+}
+function c_alpha(c,a,fn){c.save();c.globalAlpha=Math.max(0,a);fn();c.restore()}
+export {W,H};

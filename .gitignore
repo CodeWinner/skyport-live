@@ -3,3 +3,6 @@ data/
 .env
 *.tar.gz
 *.log
+tools/tts-cache/
+__pycache__/
+*.py[cod]

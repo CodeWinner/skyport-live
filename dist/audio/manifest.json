@@ -1,165 +1,817 @@
 {
   "passport": {
-    "text": "Passport, please.",
+    "text": "Passport, please!",
     "role": "attendant",
-    "duration": 1.454625,
-    "source": "Microsoft Zira Desktop, en-US; generated locally; not a cloned voice"
+    "source": "en-US-AvaNeural neural voice (edge-tts), processed locally",
+    "file": "passport.mp3",
+    "duration": 1.207551
   },
-  "boarding": {
-    "text": "Boarding!",
+  "passport-2": {
+    "text": "Boarding pass, please!",
     "role": "attendant",
-    "duration": 0.567667,
-    "source": "Microsoft Zira Desktop, en-US; generated locally; not a cloned voice"
+    "source": "en-US-AvaNeural neural voice (edge-tts), processed locally",
+    "file": "passport-2.mp3",
+    "duration": 1.332336
   },
   "frequent": {
     "text": "Frequent flyer!",
     "role": "attendant",
-    "duration": 0.880708,
-    "source": "Microsoft Zira Desktop, en-US; generated locally; not a cloned voice"
+    "source": "en-US-AvaNeural neural voice (edge-tts), processed locally",
+    "file": "frequent.mp3",
+    "duration": 0.985261
+  },
+  "boarding": {
+    "text": "Boarding!",
+    "role": "attendant",
+    "source": "en-US-AvaNeural neural voice (edge-tts), processed locally",
+    "file": "boarding.mp3",
+    "duration": 0.648776
+  },
+  "boarding-2": {
+    "text": "Have a nice flight!",
+    "role": "attendant",
+    "source": "en-US-AvaNeural neural voice (edge-tts), processed locally",
+    "file": "boarding-2.mp3",
+    "duration": 0.981361
+  },
+  "boarding-3": {
+    "text": "Enjoy your trip!",
+    "role": "attendant",
+    "source": "en-US-AvaNeural neural voice (edge-tts), processed locally",
+    "file": "boarding-3.mp3",
+    "duration": 1.029887
   },
   "welcome": {
     "text": "Welcome aboard!",
     "role": "attendant",
-    "duration": 0.717375,
-    "source": "Microsoft Zira Desktop, en-US; generated locally; not a cloned voice"
+    "source": "en-US-AvaNeural neural voice (edge-tts), processed locally",
+    "file": "welcome.mp3",
+    "duration": 0.999909
+  },
+  "follow": {
+    "text": "Thanks for the follow!",
+    "role": "attendant",
+    "source": "en-US-AvaNeural neural voice (edge-tts), processed locally",
+    "file": "follow.mp3",
+    "duration": 1.173061
   },
   "lounge": {
     "text": "Enjoy the lounge!",
     "role": "attendant",
-    "duration": 0.929,
-    "source": "Microsoft Zira Desktop, en-US; generated locally; not a cloned voice"
+    "source": "en-US-AvaNeural neural voice (edge-tts), processed locally",
+    "file": "lounge.mp3",
+    "duration": 1.17712
   },
   "thanks": {
     "text": "Thank you!",
     "role": "attendant",
-    "duration": 0.5645,
-    "source": "Microsoft Zira Desktop, en-US; generated locally; not a cloned voice"
+    "source": "en-US-AvaNeural neural voice (edge-tts), processed locally",
+    "file": "thanks.mp3",
+    "duration": 0.8078
   },
   "premium": {
     "text": "Your premium pass is ready!",
     "role": "attendant",
-    "duration": 1.385875,
-    "source": "Microsoft Zira Desktop, en-US; generated locally; not a cloned voice"
+    "source": "en-US-AvaNeural neural voice (edge-tts), processed locally",
+    "file": "premium.mp3",
+    "duration": 1.727619
   },
   "business": {
     "text": "Welcome to business class!",
     "role": "attendant",
-    "duration": 1.343708,
-    "source": "Microsoft Zira Desktop, en-US; generated locally; not a cloned voice"
+    "source": "en-US-AvaNeural neural voice (edge-tts), processed locally",
+    "file": "business.mp3",
+    "duration": 1.525079
   },
   "first": {
-    "text": "First class. Welcome aboard!",
+    "text": "First class! Welcome aboard!",
     "role": "attendant",
-    "duration": 2.264542,
-    "source": "Microsoft Zira Desktop, en-US; generated locally; not a cloned voice"
-  },
-  "cabin": {
-    "text": "Cabin crew, please be seated for take-off.",
-    "role": "pa",
-    "duration": 2.797208,
-    "source": "Microsoft Zira Desktop, en-US; generated locally; not a cloned voice"
+    "source": "en-US-AvaNeural neural voice (edge-tts), processed locally",
+    "file": "first.mp3",
+    "duration": 2.199093
   },
   "surprise": {
-    "text": "Surprise! Eighty extra seats!",
+    "text": "Surprise! Eighty extra seats are now open!",
     "role": "attendant",
-    "duration": 2.533625,
-    "source": "Microsoft Zira Desktop, en-US; generated locally; not a cloned voice"
+    "source": "en-US-AvaNeural neural voice (edge-tts), processed locally",
+    "file": "surprise.mp3",
+    "duration": 2.942177
   },
   "departure-moon": {
-    "text": "Attention, please. Flight S P eight seven six to the Moon is now boarding at gate A seventeen. Please have your boarding pass and passport ready.",
+    "text": "Attention please. Space flight S P eight seven six to the Moon is now boarding at gate A seventeen. Please have your boarding pass ready.",
     "role": "pa",
-    "duration": 10.068333,
-    "source": "Microsoft Zira Desktop, en-US; generated locally; not a cloned voice"
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "departure-moon.mp3",
+    "duration": 13.748005
   },
   "lastcall-moon": {
-    "text": "This is the final call for flight S P eight seven six to the Moon. Please proceed immediately to gate A seventeen.",
+    "text": "Final call for space flight S P eight seven six to the Moon. Please proceed immediately to gate A seventeen.",
     "role": "pa",
-    "duration": 7.143625,
-    "source": "Microsoft Zira Desktop, en-US; generated locally; not a cloned voice"
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "lastcall-moon.mp3",
+    "duration": 11.859252
   },
   "arrival-moon": {
     "text": "Ladies and gentlemen, welcome to the Moon.",
     "role": "pa",
-    "duration": 2.585417,
-    "source": "Microsoft Zira Desktop, en-US; generated locally; not a cloned voice"
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "arrival-moon.mp3",
+    "duration": 7.072948
   },
   "departure-mars": {
-    "text": "Attention, please. Flight S P one nine zero to Mars is now boarding at gate A two. Please have your boarding pass and passport ready.",
+    "text": "Attention please. Space flight S P one nine zero to Mars is now boarding at gate A two. Please have your boarding pass ready.",
     "role": "pa",
-    "duration": 9.623583,
-    "source": "Microsoft Zira Desktop, en-US; generated locally; not a cloned voice"
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "departure-mars.mp3",
+    "duration": 13.158186
   },
   "lastcall-mars": {
-    "text": "This is the final call for flight S P one nine zero to Mars. Please proceed immediately to gate A two.",
+    "text": "Final call for space flight S P one nine zero to Mars. Please proceed immediately to gate A two.",
     "role": "pa",
-    "duration": 6.746625,
-    "source": "Microsoft Zira Desktop, en-US; generated locally; not a cloned voice"
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "lastcall-mars.mp3",
+    "duration": 11.596825
   },
   "arrival-mars": {
     "text": "Ladies and gentlemen, welcome to Mars.",
     "role": "pa",
-    "duration": 2.621708,
-    "source": "Microsoft Zira Desktop, en-US; generated locally; not a cloned voice"
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "arrival-mars.mp3",
+    "duration": 6.839342
+  },
+  "departure-jupiter": {
+    "text": "Attention please. Space flight S P four zero one to Jupiter is now boarding at gate B three. Please have your boarding pass ready.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "departure-jupiter.mp3",
+    "duration": 13.3939
+  },
+  "lastcall-jupiter": {
+    "text": "Final call for space flight S P four zero one to Jupiter. Please proceed immediately to gate B three.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "lastcall-jupiter.mp3",
+    "duration": 11.75
+  },
+  "arrival-jupiter": {
+    "text": "Ladies and gentlemen, welcome to Jupiter.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "arrival-jupiter.mp3",
+    "duration": 7.023197
+  },
+  "departure-proxima": {
+    "text": "Attention please. Space flight S P four two four to Proxima b is now boarding at gate E one. Please have your boarding pass ready.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "departure-proxima.mp3",
+    "duration": 13.52805
+  },
+  "lastcall-proxima": {
+    "text": "Final call for space flight S P four two four to Proxima b. Please proceed immediately to gate E one.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "lastcall-proxima.mp3",
+    "duration": 11.859932
+  },
+  "arrival-proxima": {
+    "text": "Ladies and gentlemen, welcome to Proxima b.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "arrival-proxima.mp3",
+    "duration": 7.56059
+  },
+  "departure-europa": {
+    "text": "Attention please. Space flight S P five one two to Europa is now boarding at gate B eleven. Please have your boarding pass ready.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "departure-europa.mp3",
+    "duration": 13.384104
+  },
+  "lastcall-europa": {
+    "text": "Final call for space flight S P five one two to Europa. Please proceed immediately to gate B eleven.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "lastcall-europa.mp3",
+    "duration": 11.808277
+  },
+  "arrival-europa": {
+    "text": "Ladies and gentlemen, welcome to Europa.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "arrival-europa.mp3",
+    "duration": 7.235488
   },
   "departure-saturn": {
-    "text": "Attention, please. Flight S P three two eight to Saturn is now boarding at gate B eight. Please have your boarding pass and passport ready.",
+    "text": "Attention please. Space flight S P three two eight to Saturn is now boarding at gate B eight. Please have your boarding pass ready.",
     "role": "pa",
-    "duration": 9.618333,
-    "source": "Microsoft Zira Desktop, en-US; generated locally; not a cloned voice"
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "departure-saturn.mp3",
+    "duration": 13.309161
   },
   "lastcall-saturn": {
-    "text": "This is the final call for flight S P three two eight to Saturn. Please proceed immediately to gate B eight.",
+    "text": "Final call for space flight S P three two eight to Saturn. Please proceed immediately to gate B eight.",
     "role": "pa",
-    "duration": 6.676583,
-    "source": "Microsoft Zira Desktop, en-US; generated locally; not a cloned voice"
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "lastcall-saturn.mp3",
+    "duration": 11.489705
   },
   "arrival-saturn": {
     "text": "Ladies and gentlemen, welcome to Saturn.",
     "role": "pa",
-    "duration": 2.673208,
-    "source": "Microsoft Zira Desktop, en-US; generated locally; not a cloned voice"
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "arrival-saturn.mp3",
+    "duration": 6.996712
+  },
+  "departure-venus": {
+    "text": "Attention please. Space flight S P two zero five to Venus is now boarding at gate A five. Please have your boarding pass ready.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "departure-venus.mp3",
+    "duration": 13.299705
+  },
+  "lastcall-venus": {
+    "text": "Final call for space flight S P two zero five to Venus. Please proceed immediately to gate A five.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "lastcall-venus.mp3",
+    "duration": 11.570862
+  },
+  "arrival-venus": {
+    "text": "Ladies and gentlemen, welcome to Venus.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "arrival-venus.mp3",
+    "duration": 6.980317
+  },
+  "departure-trappist": {
+    "text": "Attention please. Space flight S P seven seven seven to Trappist one e is now boarding at gate E seven. Please have your boarding pass ready.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "departure-trappist.mp3",
+    "duration": 14.107755
+  },
+  "lastcall-trappist": {
+    "text": "Final call for space flight S P seven seven seven to Trappist one e. Please proceed immediately to gate E seven.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "lastcall-trappist.mp3",
+    "duration": 12.491995
+  },
+  "arrival-trappist": {
+    "text": "Ladies and gentlemen, welcome to Trappist one e.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "arrival-trappist.mp3",
+    "duration": 7.714444
+  },
+  "departure-titan": {
+    "text": "Attention please. Space flight S P six four zero to Titan is now boarding at gate C four. Please have your boarding pass ready.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "departure-titan.mp3",
+    "duration": 13.385692
+  },
+  "lastcall-titan": {
+    "text": "Final call for space flight S P six four zero to Titan. Please proceed immediately to gate C four.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "lastcall-titan.mp3",
+    "duration": 11.78576
+  },
+  "arrival-titan": {
+    "text": "Ladies and gentlemen, welcome to Titan.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "arrival-titan.mp3",
+    "duration": 6.970952
+  },
+  "departure-mercury": {
+    "text": "Attention please. Space flight S P one zero one to Mercury is now boarding at gate A one. Please have your boarding pass ready.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "departure-mercury.mp3",
+    "duration": 13.156485
+  },
+  "lastcall-mercury": {
+    "text": "Final call for space flight S P one zero one to Mercury. Please proceed immediately to gate A one.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "lastcall-mercury.mp3",
+    "duration": 11.472222
+  },
+  "arrival-mercury": {
+    "text": "Ladies and gentlemen, welcome to Mercury.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "arrival-mercury.mp3",
+    "duration": 7.118821
+  },
+  "departure-janssen": {
+    "text": "Attention please. Space flight S P five five five to Janssen is now boarding at gate E five. Please have your boarding pass ready.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "departure-janssen.mp3",
+    "duration": 13.412336
+  },
+  "lastcall-janssen": {
+    "text": "Final call for space flight S P five five five to Janssen. Please proceed immediately to gate E five.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "lastcall-janssen.mp3",
+    "duration": 11.691474
+  },
+  "arrival-janssen": {
+    "text": "Ladies and gentlemen, welcome to Janssen.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "arrival-janssen.mp3",
+    "duration": 7.075578
+  },
+  "departure-uranus": {
+    "text": "Attention please. Space flight S P seven zero two to Uranus is now boarding at gate C two. Please have your boarding pass ready.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "departure-uranus.mp3",
+    "duration": 13.623175
+  },
+  "lastcall-uranus": {
+    "text": "Final call for space flight S P seven zero two to Uranus. Please proceed immediately to gate C two.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "lastcall-uranus.mp3",
+    "duration": 11.997256
+  },
+  "arrival-uranus": {
+    "text": "Ladies and gentlemen, welcome to Uranus.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "arrival-uranus.mp3",
+    "duration": 7.16771
+  },
+  "departure-io": {
+    "text": "Attention please. Space flight S P six one six to Io is now boarding at gate B six. Please have your boarding pass ready.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "departure-io.mp3",
+    "duration": 13.363492
+  },
+  "lastcall-io": {
+    "text": "Final call for space flight S P six one six to Io. Please proceed immediately to gate B six.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "lastcall-io.mp3",
+    "duration": 11.652653
+  },
+  "arrival-io": {
+    "text": "Ladies and gentlemen, welcome to Io.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "arrival-io.mp3",
+    "duration": 7.106485
+  },
+  "departure-kepler": {
+    "text": "Attention please. Space flight S P eight two two to Kepler twenty-two b is now boarding at gate E twenty-two. Please have your boarding pass ready.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "departure-kepler.mp3",
+    "duration": 14.322834
+  },
+  "lastcall-kepler": {
+    "text": "Final call for space flight S P eight two two to Kepler twenty-two b. Please proceed immediately to gate E twenty-two.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "lastcall-kepler.mp3",
+    "duration": 12.878322
+  },
+  "arrival-kepler": {
+    "text": "Ladies and gentlemen, welcome to Kepler twenty-two b.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "arrival-kepler.mp3",
+    "duration": 8.075578
   },
   "departure-neptune": {
-    "text": "Attention, please. Flight S P seven one two to Neptune is now boarding at gate C six. Please have your boarding pass and passport ready.",
+    "text": "Attention please. Space flight S P seven one two to Neptune is now boarding at gate C six. Please have your boarding pass ready.",
     "role": "pa",
-    "duration": 9.988417,
-    "source": "Microsoft Zira Desktop, en-US; generated locally; not a cloned voice"
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "departure-neptune.mp3",
+    "duration": 13.582585
   },
   "lastcall-neptune": {
-    "text": "This is the final call for flight S P seven one two to Neptune. Please proceed immediately to gate C six.",
+    "text": "Final call for space flight S P seven one two to Neptune. Please proceed immediately to gate C six.",
     "role": "pa",
-    "duration": 7.012333,
-    "source": "Microsoft Zira Desktop, en-US; generated locally; not a cloned voice"
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "lastcall-neptune.mp3",
+    "duration": 11.732358
   },
   "arrival-neptune": {
     "text": "Ladies and gentlemen, welcome to Neptune.",
     "role": "pa",
-    "duration": 2.654375,
-    "source": "Microsoft Zira Desktop, en-US; generated locally; not a cloned voice"
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "arrival-neptune.mp3",
+    "duration": 7.122562
+  },
+  "departure-ceres": {
+    "text": "Attention please. Space flight S P one three three to Ceres is now boarding at gate D one. Please have your boarding pass ready.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "departure-ceres.mp3",
+    "duration": 13.400068
+  },
+  "lastcall-ceres": {
+    "text": "Final call for space flight S P one three three to Ceres. Please proceed immediately to gate D one.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "lastcall-ceres.mp3",
+    "duration": 11.622857
+  },
+  "arrival-ceres": {
+    "text": "Ladies and gentlemen, welcome to Ceres.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "arrival-ceres.mp3",
+    "duration": 7.109365
+  },
+  "departure-dimidium": {
+    "text": "Attention please. Space flight S P nine five one to Dimidium is now boarding at gate E fifty-one. Please have your boarding pass ready.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "departure-dimidium.mp3",
+    "duration": 13.607664
+  },
+  "lastcall-dimidium": {
+    "text": "Final call for space flight S P nine five one to Dimidium. Please proceed immediately to gate E fifty-one.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "lastcall-dimidium.mp3",
+    "duration": 11.818073
+  },
+  "arrival-dimidium": {
+    "text": "Ladies and gentlemen, welcome to Dimidium.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "arrival-dimidium.mp3",
+    "duration": 7.132925
+  },
+  "departure-ganymede": {
+    "text": "Attention please. Space flight S P three zero nine to Ganymede is now boarding at gate B nine. Please have your boarding pass ready.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "departure-ganymede.mp3",
+    "duration": 13.466848
+  },
+  "lastcall-ganymede": {
+    "text": "Final call for space flight S P three zero nine to Ganymede. Please proceed immediately to gate B nine.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "lastcall-ganymede.mp3",
+    "duration": 11.816508
+  },
+  "arrival-ganymede": {
+    "text": "Ladies and gentlemen, welcome to Ganymede.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "arrival-ganymede.mp3",
+    "duration": 7.124717
+  },
+  "departure-pluto": {
+    "text": "Attention please. Space flight S P nine three zero to Pluto is now boarding at gate D nine. Please have your boarding pass ready.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "departure-pluto.mp3",
+    "duration": 13.409728
+  },
+  "lastcall-pluto": {
+    "text": "Final call for space flight S P nine three zero to Pluto. Please proceed immediately to gate D nine.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "lastcall-pluto.mp3",
+    "duration": 11.771406
+  },
+  "arrival-pluto": {
+    "text": "Ladies and gentlemen, welcome to Pluto.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "arrival-pluto.mp3",
+    "duration": 7.058481
+  },
+  "departure-tauceti": {
+    "text": "Attention please. Space flight S P six one two to Tau Ceti e is now boarding at gate E twelve. Please have your boarding pass ready.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "departure-tauceti.mp3",
+    "duration": 13.808163
+  },
+  "lastcall-tauceti": {
+    "text": "Final call for space flight S P six one two to Tau Ceti e. Please proceed immediately to gate E twelve.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "lastcall-tauceti.mp3",
+    "duration": 12.117143
+  },
+  "arrival-tauceti": {
+    "text": "Ladies and gentlemen, welcome to Tau Ceti e.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "arrival-tauceti.mp3",
+    "duration": 7.719728
+  },
+  "departure-callisto": {
+    "text": "Attention please. Space flight S P four one four to Callisto is now boarding at gate B fourteen. Please have your boarding pass ready.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "departure-callisto.mp3",
+    "duration": 13.569615
+  },
+  "lastcall-callisto": {
+    "text": "Final call for space flight S P four one four to Callisto. Please proceed immediately to gate B fourteen.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "lastcall-callisto.mp3",
+    "duration": 11.878685
+  },
+  "arrival-callisto": {
+    "text": "Ladies and gentlemen, welcome to Callisto.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "arrival-callisto.mp3",
+    "duration": 7.242857
+  },
+  "departure-enceladus": {
+    "text": "Attention please. Space flight S P eight one nine to Enceladus is now boarding at gate C nine. Please have your boarding pass ready.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "departure-enceladus.mp3",
+    "duration": 13.540499
+  },
+  "lastcall-enceladus": {
+    "text": "Final call for space flight S P eight one nine to Enceladus. Please proceed immediately to gate C nine.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "lastcall-enceladus.mp3",
+    "duration": 11.846644
+  },
+  "arrival-enceladus": {
+    "text": "Ladies and gentlemen, welcome to Enceladus.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "arrival-enceladus.mp3",
+    "duration": 7.203379
+  },
+  "departure-osiris": {
+    "text": "Attention please. Space flight S P four five eight to Osiris is now boarding at gate E nine. Please have your boarding pass ready.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "departure-osiris.mp3",
+    "duration": 13.4022
+  },
+  "lastcall-osiris": {
+    "text": "Final call for space flight S P four five eight to Osiris. Please proceed immediately to gate E nine.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "lastcall-osiris.mp3",
+    "duration": 11.743719
+  },
+  "arrival-osiris": {
+    "text": "Ladies and gentlemen, welcome to Osiris.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "arrival-osiris.mp3",
+    "duration": 7.060068
+  },
+  "departure-triton": {
+    "text": "Attention please. Space flight S P seven two three to Triton is now boarding at gate C twelve. Please have your boarding pass ready.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "departure-triton.mp3",
+    "duration": 13.622698
+  },
+  "lastcall-triton": {
+    "text": "Final call for space flight S P seven two three to Triton. Please proceed immediately to gate C twelve.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "lastcall-triton.mp3",
+    "duration": 11.839252
+  },
+  "arrival-triton": {
+    "text": "Ladies and gentlemen, welcome to Triton.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "arrival-triton.mp3",
+    "duration": 7.182086
+  },
+  "departure-gliese": {
+    "text": "Attention please. Space flight S P five eight one to Gliese five eight one g is now boarding at gate E fifty-eight. Please have your boarding pass ready.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "departure-gliese.mp3",
+    "duration": 14.418254
+  },
+  "lastcall-gliese": {
+    "text": "Final call for space flight S P five eight one to Gliese five eight one g. Please proceed immediately to gate E fifty-eight.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "lastcall-gliese.mp3",
+    "duration": 12.870612
+  },
+  "arrival-gliese": {
+    "text": "Ladies and gentlemen, welcome to Gliese five eight one g.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "arrival-gliese.mp3",
+    "duration": 8.01288
+  },
+  "departure-eris": {
+    "text": "Attention please. Space flight S P one three six to Eris is now boarding at gate D thirteen. Please have your boarding pass ready.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "departure-eris.mp3",
+    "duration": 13.508662
+  },
+  "lastcall-eris": {
+    "text": "Final call for space flight S P one three six to Eris. Please proceed immediately to gate D thirteen.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "lastcall-eris.mp3",
+    "duration": 12.095261
+  },
+  "arrival-eris": {
+    "text": "Ladies and gentlemen, welcome to Eris.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "arrival-eris.mp3",
+    "duration": 6.983265
+  },
+  "departure-haumea": {
+    "text": "Attention please. Space flight S P two zero four to Haumea is now boarding at gate D four. Please have your boarding pass ready.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "departure-haumea.mp3",
+    "duration": 13.285306
+  },
+  "lastcall-haumea": {
+    "text": "Final call for space flight S P two zero four to Haumea. Please proceed immediately to gate D four.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "lastcall-haumea.mp3",
+    "duration": 11.773016
+  },
+  "arrival-haumea": {
+    "text": "Ladies and gentlemen, welcome to Haumea.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "arrival-haumea.mp3",
+    "duration": 7.041746
+  },
+  "departure-wolf": {
+    "text": "Attention please. Space flight S P one zero six to Wolf ten sixty-one c is now boarding at gate E ten. Please have your boarding pass ready.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "departure-wolf.mp3",
+    "duration": 14.382971
+  },
+  "lastcall-wolf": {
+    "text": "Final call for space flight S P one zero six to Wolf ten sixty-one c. Please proceed immediately to gate E ten.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "lastcall-wolf.mp3",
+    "duration": 12.767596
+  },
+  "arrival-wolf": {
+    "text": "Ladies and gentlemen, welcome to Wolf ten sixty-one c.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "arrival-wolf.mp3",
+    "duration": 8.210181
+  },
+  "departure-makemake": {
+    "text": "Attention please. Space flight S P four zero seven to Makemake is now boarding at gate D seven. Please have your boarding pass ready.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "departure-makemake.mp3",
+    "duration": 13.51551
+  },
+  "lastcall-makemake": {
+    "text": "Final call for space flight S P four zero seven to Makemake. Please proceed immediately to gate D seven.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "lastcall-makemake.mp3",
+    "duration": 11.826893
+  },
+  "arrival-makemake": {
+    "text": "Ladies and gentlemen, welcome to Makemake.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "arrival-makemake.mp3",
+    "duration": 6.967959
+  },
+  "departure-phobos": {
+    "text": "Attention please. Space flight S P two nine zero to Phobos is now boarding at gate A nine. Please have your boarding pass ready.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "departure-phobos.mp3",
+    "duration": 13.352971
+  },
+  "lastcall-phobos": {
+    "text": "Final call for space flight S P two nine zero to Phobos. Please proceed immediately to gate A nine.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "lastcall-phobos.mp3",
+    "duration": 11.722721
+  },
+  "arrival-phobos": {
+    "text": "Ladies and gentlemen, welcome to Phobos.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "arrival-phobos.mp3",
+    "duration": 7.185941
+  },
+  "final": {
+    "text": "Boarding is now complete. Doors are closing.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "final.mp3",
+    "duration": 7.66941
+  },
+  "cabin": {
+    "text": "Cabin crew, please be seated for launch. Fasten your seatbelts.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "cabin.mp3",
+    "duration": 8.168776
+  },
+  "countdown": {
+    "text": "Five, four, three, two, one. Ignition. Liftoff!",
+    "role": "pa",
+    "source": "en-US-AndrewNeural neural voice, radio processed",
+    "file": "countdown.mp3",
+    "duration": 5.960499
   },
   "chime": {
     "role": "effect",
-    "duration": 1.15,
-    "source": "Original procedural sound design"
+    "source": "Original procedural sound design",
+    "file": "chime.wav",
+    "duration": 5.218458
+  },
+  "seatbelt": {
+    "role": "effect",
+    "source": "Original procedural sound design",
+    "file": "seatbelt.wav",
+    "duration": 2.639773
+  },
+  "scan": {
+    "role": "effect",
+    "source": "Original procedural sound design",
+    "file": "scan.wav",
+    "duration": 0.982971
   },
   "stamp": {
     "role": "effect",
-    "duration": 0.22,
-    "source": "Original procedural sound design"
+    "source": "Original procedural sound design",
+    "file": "stamp.wav",
+    "duration": 0.872971
   },
   "paper": {
     "role": "effect",
-    "duration": 0.32,
-    "source": "Original procedural sound design"
+    "source": "Original procedural sound design",
+    "file": "paper.wav",
+    "duration": 0.699977
   },
   "gift": {
     "role": "effect",
-    "duration": 0.85,
-    "source": "Original procedural sound design"
+    "source": "Original procedural sound design",
+    "file": "gift.wav",
+    "duration": 2.337324
+  },
+  "arrive": {
+    "role": "effect",
+    "source": "Original procedural sound design",
+    "file": "arrive.wav",
+    "duration": 3.310159
+  },
+  "pop": {
+    "role": "effect",
+    "source": "Original procedural sound design",
+    "file": "pop.wav",
+    "duration": 0.25
   },
   "launch": {
     "role": "effect",
-    "duration": 8.5,
-    "source": "Original procedural sound design"
+    "source": "Original procedural sound design",
+    "file": "launch.wav",
+    "duration": 9.0
+  },
+  "music": {
+    "role": "bed",
+    "source": "Original procedural lounge bossa loop (104 BPM, F major)",
+    "file": "music.wav",
+    "duration": 46.153832
+  },
+  "ambience": {
+    "role": "bed",
+    "source": "Procedural terminal ambience: distant multilingual chatter, footsteps, luggage, HVAC",
+    "file": "ambience.wav",
+    "duration": 48.0
   }
 }

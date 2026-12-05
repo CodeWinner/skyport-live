@@ -1,0 +1,695 @@
+"""SkyPort LIVE audio builder.
+
+Builds every clip in dist/audio/ :
+  * spoken lines (Microsoft neural voices via edge-tts, cached in tools/tts-cache/)
+  * PA processing (chime + ceiling-speaker band + large-hall reverb)
+  * original procedural lounge music loop, terminal ambience loop and sound effects
+
+Run:  python tools/build-audio.py            (needs: pip install edge-tts numpy scipy soundfile, ffmpeg on PATH)
+Only the fixed announcement texts below are sent to the TTS service; no viewer data.
+"""
+import asyncio, json, os, subprocess, sys, hashlib
+from pathlib import Path
+import numpy as np
+import soundfile as sf
+from scipy import signal
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / 'dist' / 'audio'
+CACHE = ROOT / 'tools' / 'tts-cache'
+SR = 44100
+RNG = np.random.default_rng(876)
+
+ATTENDANT = ('en-US-AvaNeural', '+6%', '+4Hz')
+PA = ('en-GB-SoniaNeural', '-4%', '+0Hz')
+CONTROL = ('en-US-AndrewNeural', '+0%', '-2Hz')
+
+ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()
+TENS = {2: 'twenty', 3: 'thirty', 4: 'forty', 5: 'fifty', 6: 'sixty', 7: 'seventy', 8: 'eighty', 9: 'ninety'}
+
+def number_words(n):
+    if n < 20:
+        return ONES[n]
+    return TENS[n // 10] + ('' if n % 10 == 0 else '-' + ONES[n % 10])
+
+def load_destinations():
+    """Single source of truth: dist/destinations.mjs (read through node)."""
+    uri = (ROOT / 'dist' / 'destinations.mjs').as_uri()
+    js = f"import('{uri}').then(m=>console.log(JSON.stringify(m.destinations)))"
+    out = subprocess.run(['node', '-e', js], capture_output=True, check=True, text=True, encoding='utf-8').stdout
+    dests = []
+    for d in json.loads(out):
+        digits = d['flight'].replace('SP', '').strip()
+        flight = ' '.join(ONES[int(ch)] for ch in digits)              # "SP 876" -> "eight seven six"
+        gate = d['gate'][0] + ' ' + number_words(int(d['gate'][1:]))  # "E22"    -> "E twenty-two"
+        dests.append((d['theme'], d['say'], flight, gate))
+    return dests
+
+ATTENDANT_LINES = {
+    'passport': 'Passport, please!',
+    'passport-2': 'Boarding pass, please!',
+    'frequent': 'Frequent flyer!',
+    'boarding': 'Boarding!',
+    'boarding-2': 'Have a nice flight!',
+    'boarding-3': 'Enjoy your trip!',
+    'welcome': 'Welcome aboard!',
+    'follow': 'Thanks for the follow!',
+    'lounge': 'Enjoy the lounge!',
+    'thanks': 'Thank you!',
+    'premium': 'Your premium pass is ready!',
+    'business': 'Welcome to business class!',
+    'first': 'First class! Welcome aboard!',
+    'surprise': 'Surprise! Eighty extra seats are now open!',
+}
+
+BABBLE = [  # distant crowd chatter, mixed far below the music
+    ('en-US-GuyNeural', 'Did you remember the chargers? I think they are in the blue bag.'),
+    ('en-US-JennyNeural', 'Our gate is just over there, past the coffee shop.'),
+    ('en-GB-RyanNeural', 'Right, we have about forty minutes before boarding.'),
+    ('en-AU-NatashaNeural', 'Can you grab me a bottle of water on the way?'),
+    ('en-US-BrianNeural', 'Yeah, I just landed. I will call you from the hotel.'),
+    ('en-GB-LibbyNeural', 'Excuse me, is this the queue for the shuttle?'),
+    ('fr-FR-DeniseNeural', 'On a encore le temps de prendre un café, non?'),
+    ('ja-JP-NanamiNeural', 'すみません、ゲートはどちらですか？'),
+    ('vi-VN-HoaiMyNeural', 'Anh ơi, mình ra cổng số mấy vậy?'),
+    ('ko-KR-SunHiNeural', '비행기 몇 시에 출발해요?'),
+    ('es-ES-AlvaroNeural', 'Vamos, que ya están llamando para embarcar.'),
+    ('en-US-EmmaNeural', 'I love the view of the launch pad from here.'),
+    ('de-DE-KatjaNeural', 'Hast du die Bordkarte schon ausgedruckt?'),
+    ('en-IN-NeerjaNeural', 'Let us sit near the window, the kids want to watch.'),
+    ('en-US-AndrewNeural', 'Two coffees please, one with oat milk.'),
+    ('it-IT-ElsaNeural', 'Guarda, il razzo è già sulla rampa!'),
+    ('zh-CN-XiaoxiaoNeural', '我们先去休息室坐一会儿吧。'),
+    ('en-GB-ThomasNeural', 'Honestly the queue moved faster than I expected.'),
+]
+
+# ----------------------------------------------------------------------------- utilities
+
+def t_axis(dur):
+    return np.arange(int(dur * SR)) / SR
+
+def env_adsr(n, a=0.005, d=0.1, s=0.0, r=0.05, hold=None):
+    a_n, d_n, r_n = int(a * SR), int(d * SR), int(r * SR)
+    e = np.zeros(n)
+    a_n = min(a_n, n)
+    e[:a_n] = np.linspace(0, 1, a_n, endpoint=False) if a_n else 0
+    rest = n - a_n
+    if rest > 0:
+        k = np.arange(rest)
+        e[a_n:] = s + (1 - s) * np.exp(-k / max(1, d_n))
+    if r_n and n > r_n:
+        e[-r_n:] *= np.linspace(1, 0, r_n)
+    return e
+
+def sos(kind, f, order=2):
+    nyq = SR / 2
+    if isinstance(f, (list, tuple)):
+        f = [min(x / nyq, 0.99) for x in f]
+    else:
+        f = min(f / nyq, 0.99)
+    return signal.butter(order, f, btype=kind, output='sos')
+
+def filt(x, kind, f, order=2):
+    return signal.sosfilt(sos(kind, f, order), x, axis=0)
+
+def pink(n):
+    w = RNG.standard_normal(n)
+    b = [0.049922035, -0.095993537, 0.050612699, -0.004408786]
+    a = [1, -2.494956002, 2.017265875, -0.522189400]
+    return signal.lfilter(b, a, w)
+
+def brown(n):
+    x = np.cumsum(RNG.standard_normal(n))
+    x = filt(x, 'highpass', 20)
+    return x / (np.abs(x).max() + 1e-9)
+
+def reverb_ir(rt60=2.0, pre=0.02, bright=6000, dark=1500, length=None, early=8):
+    length = length or rt60 * 1.2
+    n = int(length * SR)
+    t = np.arange(n) / SR
+    decay = np.exp(-6.9 * t / rt60)
+    ir = np.zeros((n, 2))
+    for ch in range(2):
+        nz = RNG.standard_normal(n)
+        b = filt(nz, 'lowpass', bright)
+        d = filt(nz, 'lowpass', dark)
+        mix = np.clip(t / rt60, 0, 1)
+        ir[:, ch] = (b * (1 - mix) + d * mix) * decay
+    # early reflections
+    for i in range(early):
+        k = int((0.008 + RNG.random() * 0.05) * SR)
+        ir[k, i % 2] += (0.6 - i * 0.05)
+    p = int(pre * SR)
+    ir = np.vstack([np.zeros((p, 2)), ir])
+    return ir / np.sqrt((ir ** 2).sum() / 2)
+
+def convolve(x, ir):
+    if x.ndim == 1:
+        x = np.stack([x, x], 1)
+    return np.stack([signal.fftconvolve(x[:, c], ir[:, c]) for c in range(2)], 1)
+
+def add_reverb(x, ir, wet=0.25, dry=1.0):
+    if x.ndim == 1:
+        x = np.stack([x, x], 1)
+    w = convolve(x, ir)
+    y = np.zeros((len(w), 2))
+    y[:len(x)] += x * dry
+    y += w * wet
+    return y
+
+def stereo(x, pan=0.0):
+    if x.ndim == 2:
+        return x
+    l = np.cos((pan + 1) * np.pi / 4)
+    r = np.sin((pan + 1) * np.pi / 4)
+    return np.stack([x * l, x * r], 1) * np.sqrt(2)
+
+def place(buf, x, at, gain=1.0, wrap=False):
+    k = int(at * SR)
+    if x.ndim == 1 and buf.ndim == 2:
+        x = stereo(x)
+    n = len(x)
+    if wrap:
+        idx = (np.arange(n) + k) % len(buf)
+        np.add.at(buf, idx, x * gain)
+    else:
+        end = min(len(buf), k + n)
+        if end > k:
+            buf[k:end] += x[:end - k] * gain
+    return buf
+
+def rms(x):
+    return np.sqrt(np.mean(x ** 2) + 1e-12)
+
+def norm_peak(x, db=-1.0):
+    return x * (10 ** (db / 20) / (np.abs(x).max() + 1e-9))
+
+def norm_rms(x, db=-18.0, peak=-1.0):
+    y = x * (10 ** (db / 20) / rms(x))
+    p = np.abs(y).max()
+    lim = 10 ** (peak / 20)
+    if p > lim:  # soft limiter
+        y = np.tanh(y / lim) * lim
+    return y
+
+def trim(x, thresh=0.003):
+    a = np.abs(x if x.ndim == 1 else x.mean(1))
+    idx = np.where(a > thresh)[0]
+    if not len(idx):
+        return x
+    s, e = max(0, idx[0] - int(0.01 * SR)), min(len(x), idx[-1] + int(0.05 * SR))
+    return x[s:e]
+
+def fade(x, fi=0.005, fo=0.03):
+    x = x.copy()
+    a, b = int(fi * SR), int(fo * SR)
+    if a:
+        x[:a] *= np.linspace(0, 1, a)[:, None] if x.ndim == 2 else np.linspace(0, 1, a)
+    if b:
+        x[-b:] *= np.linspace(1, 0, b)[:, None] if x.ndim == 2 else np.linspace(1, 0, b)
+    return x
+
+def compress(x, thresh_db=-20, ratio=3.0, attack=0.005, release=0.08):
+    mono = np.abs(x if x.ndim == 1 else x.mean(1))
+    env = np.zeros_like(mono)
+    ca, cr = np.exp(-1 / (attack * SR)), np.exp(-1 / (release * SR))
+    level = 0.0
+    for i, v in enumerate(mono):
+        c = ca if v > level else cr
+        level = c * level + (1 - c) * v
+        env[i] = level
+    db = 20 * np.log10(env + 1e-9)
+    over = np.maximum(0, db - thresh_db)
+    gain = 10 ** (-over * (1 - 1 / ratio) / 20)
+    return x * (gain[:, None] if x.ndim == 2 else gain)
+
+def write(name, x, meta, manifest):
+    """Speech is stored as MP3 (small; 30 destinations x 3 PA clips). Effects and loops stay WAV (sample-exact)."""
+    x = np.clip(np.asarray(x, dtype=np.float64), -1, 1)
+    speech = meta.get('role') in ('attendant', 'pa')
+    wav = OUT / f'{name}.wav'
+    sf.write(wav, x.astype(np.float32), SR, subtype='PCM_16')
+    file = f'{name}.wav'
+    if speech:
+        file = f'{name}.mp3'
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', str(wav), '-codec:a', 'libmp3lame', '-b:a', '160k', str(OUT / file)], check=True)
+        wav.unlink()
+    manifest[name] = {**meta, 'file': file, 'duration': round(len(x) / SR, 6)}
+    print(f'  {name:22s} {len(x)/SR:6.2f}s  {file}')
+
+# ----------------------------------------------------------------------------- TTS
+
+async def _tts(text, voice, rate, pitch, path):
+    import edge_tts
+    com = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch)
+    await com.save(str(path))
+
+def tts(text, voice=ATTENDANT):
+    name, rate, pitch = voice
+    key = hashlib.sha1(f'{name}|{rate}|{pitch}|{text}'.encode()).hexdigest()[:16]
+    path = CACHE / f'{key}.mp3'
+    if not path.exists() or path.stat().st_size < 500:
+        import time
+        tmp = path.with_suffix('.part')
+        for attempt in range(8):
+            try:
+                asyncio.run(_tts(text, name, rate, pitch, tmp))
+                if tmp.exists() and tmp.stat().st_size > 500:
+                    os.replace(tmp, path)
+                    break
+            except Exception as e:  # network hiccup
+                print('    retry', name, type(e).__name__)
+            time.sleep(1.5 * (attempt + 1))
+        if tmp.exists():
+            tmp.unlink()
+        if not path.exists():
+            raise RuntimeError(f'TTS failed: {name}: {text}')
+    raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', str(path), '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'],
+                         capture_output=True, check=True).stdout
+    return trim(np.frombuffer(raw, dtype=np.float32).astype(np.float64))
+
+# ----------------------------------------------------------------------------- instruments
+
+def midi(n):
+    return 440 * 2 ** ((n - 69) / 12)
+
+def rhodes(f, dur, vel=0.7):
+    t = t_axis(dur + 1.2)
+    idx = 1.6 * vel * np.exp(-t * 3.0) + 0.15
+    mod = np.sin(2 * np.pi * f * t) * idx
+    tone = np.sin(2 * np.pi * f * t + mod)
+    tine = np.sin(2 * np.pi * f * 7.0 * t) * np.exp(-t * 28) * 0.18 * vel
+    e = np.exp(-t * (1.2 + f / 900))
+    rel = np.clip((dur + 1.2 - t) / 0.25, 0, 1) * np.clip((dur + 0.05 - t) / 0.3 + 1, 0, 1)
+    att = np.clip(t / 0.004, 0, 1)
+    return (tone * 0.8 + tine) * e * att * rel * vel
+
+def vibes(f, dur, vel=0.6):
+    t = t_axis(dur + 1.5)
+    tone = np.sin(2 * np.pi * f * t) + 0.35 * np.sin(2 * np.pi * f * 3.98 * t) * np.exp(-t * 9)
+    trem = 1 - 0.25 * (0.5 + 0.5 * np.sin(2 * np.pi * 5.2 * t))
+    e = np.exp(-t * 1.6) * np.clip(t / 0.002, 0, 1)
+    return tone * e * trem * vel
+
+def bell(f, dur=1.6, vel=0.6):
+    t = t_axis(dur)
+    parts = [(1, 1, 1.2), (2.0, 0.35, 2.4), (3.01, 0.15, 3.5), (4.2, 0.08, 5), (0.5, 0.2, 1.0)]
+    y = sum(a * np.sin(2 * np.pi * f * r * t) * np.exp(-t * d) for r, a, d in parts)
+    return y * np.clip(t / 0.003, 0, 1) * vel
+
+def marimba(f, vel=0.6):
+    t = t_axis(0.9)
+    y = np.sin(2 * np.pi * f * t) * np.exp(-t * 6) + 0.25 * np.sin(2 * np.pi * f * 4 * t) * np.exp(-t * 25)
+    return y * np.clip(t / 0.002, 0, 1) * vel
+
+def bass(f, dur, vel=0.8):
+    t = t_axis(dur + 0.1)
+    y = np.sin(2 * np.pi * f * t) + 0.25 * np.sin(4 * np.pi * f * t) * np.exp(-t * 4)
+    e = np.clip(t / 0.012, 0, 1) * np.exp(-t * 1.4) * np.clip((dur + 0.1 - t) / 0.06, 0, 1)
+    return filt(y * e * vel, 'lowpass', 900)
+
+def kick(vel=0.8):
+    t = t_axis(0.3)
+    f = 48 + 60 * np.exp(-t * 30)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    return np.sin(ph) * np.exp(-t * 11) * vel
+
+def shaker(vel=0.3):
+    n = int(0.07 * SR)
+    t = np.arange(n) / SR
+    return filt(RNG.standard_normal(n), 'bandpass', [5000, 11000]) * np.exp(-t * 60) * np.clip(t / 0.006, 0, 1) * vel
+
+def rim(vel=0.4):
+    n = int(0.06 * SR)
+    t = np.arange(n) / SR
+    tone = np.sin(2 * np.pi * 1750 * t) * np.exp(-t * 80)
+    nz = filt(RNG.standard_normal(n), 'bandpass', [1500, 4000]) * np.exp(-t * 120)
+    return (tone * 0.6 + nz * 0.5) * vel
+
+def pad(freqs, dur, vel=0.12):
+    t = t_axis(dur)
+    y = np.zeros_like(t)
+    for f in freqs:
+        for det in (-0.12, 0.11):
+            ph = 2 * np.pi * f * 2 ** (det / 12) * t
+            y += signal.sawtooth(ph) * 0.5
+    y = filt(y, 'lowpass', 1400)
+    e = np.clip(t / 0.6, 0, 1) * np.clip((dur - t) / 0.6, 0, 1)
+    return y * e * vel / len(freqs)
+
+# ----------------------------------------------------------------------------- music
+
+CHORDS = {  # midi voicings (rhodes, mid register) + bass root
+    'Fmaj9': ([57, 60, 64, 67], 41), 'Dm9': ([57, 60, 64, 65], 38), 'Gm9': ([58, 62, 65, 69], 43),
+    'C13': ([58, 62, 64, 69], 36), 'Am7': ([55, 60, 64, 67], 45), 'Bbmaj7': ([57, 62, 65, 69], 46),
+    'C9sus': ([58, 62, 65, 67], 36), 'D7b9': ([57, 60, 63, 66], 38), 'Em7b5': ([55, 58, 62, 64], 40),
+    'A7': ([55, 61, 64, 67], 45),
+}
+PROG = ['Fmaj9', 'Dm9', 'Gm9', 'C13', 'Fmaj9', 'Am7', 'Bbmaj7', 'C9sus',
+        'Fmaj9', 'Dm9', 'Gm9', 'C13', 'Em7b5', 'A7', 'Dm9', 'Gm9', 'Bbmaj7', 'C13', 'Fmaj9', 'C9sus']
+
+def build_music():
+    bpm = 104
+    beat = 60 / bpm
+    bar = beat * 4
+    L = bar * len(PROG)
+    total = int((L + 4) * SR)
+    keys = np.zeros((total, 2)); low = np.zeros((total, 2)); drums = np.zeros((total, 2)); lead = np.zeros((total, 2)); pads = np.zeros((total, 2)); arps = np.zeros((total, 2))
+    comp = [0, 1.5, 3.0]          # bossa comping (in beats)
+    comp_b = [0.5, 2.0, 3.5]
+    scale = [77, 79, 81, 84, 86, 89, 91, 93]  # F pentatonic, upper register
+    motif_rng = np.random.default_rng(42)
+    for i, name in enumerate(PROG):
+        notes, root = CHORDS[name]
+        t0 = i * bar
+        pattern = comp if i % 2 == 0 else comp_b
+        for j, b in enumerate(pattern):
+            dur = beat * (1.2 if j < 2 else 0.8)
+            vel = 0.55 if j else 0.7
+            for k, n in enumerate(notes):
+                strum = k * 0.012
+                place(keys, stereo(rhodes(midi(n), dur, vel * (0.9 if k else 1.0)), -0.25 + k * 0.15), t0 + b * beat + strum)
+        # bass: root, fifth, approach
+        place(low, bass(midi(root), beat * 1.4), t0)
+        place(low, bass(midi(root + 7), beat * 0.9, 0.65), t0 + beat * 1.5)
+        place(low, bass(midi(root), beat * 1.4, 0.7), t0 + beat * 2)
+        place(low, bass(midi(root + 7 if i % 2 else root + 12), beat * 0.9, 0.6), t0 + beat * 3.5)
+        # pad (soft spacey shimmer)
+        place(pads, stereo(pad([midi(n + 12) for n in notes[1:]], bar + 0.6), 0.0), max(0, t0 - 0.3))
+        # marimba ostinato on chord tones, two octaves up (adds the bright 1-2.5 kHz layer)
+        for e8 in range(8):
+            if e8 in (1, 5) or (i % 2 and e8 == 6):
+                continue
+            n = notes[(e8 * 3 + i) % len(notes)] + 24
+            place(arps, stereo(marimba(midi(n), 0.35 if e8 % 2 else 0.5), 0.4 - (e8 % 3) * 0.3), t0 + e8 * beat / 2)
+        # drums
+        for s16 in range(16):
+            acc = 0.45 if s16 % 4 == 2 else 0.25
+            place(drums, stereo(shaker(acc), 0.35), t0 + s16 * beat / 4 + (0.012 if s16 % 2 else 0))
+        for b in ([0, 1.5, 3] if i % 2 == 0 else [1, 2.5]):
+            place(drums, stereo(rim(0.35), -0.3), t0 + b * beat)
+        place(drums, stereo(kick(0.35)), t0)
+        place(drums, stereo(kick(0.25)), t0 + 2 * beat)
+        # vibes melody: phrase every 2 bars, rest on some bars
+        if i % 2 == 0 or i % 4 == 3:
+            chord_tones = sorted(set([n % 12 for n in notes]))
+            cands = [n for n in scale if n % 12 in chord_tones] or scale
+            for step, pos in enumerate([0.5, 1.0, 2.0, 3.0, 4.5, 6.0]):
+                if motif_rng.random() < 0.2:
+                    continue
+                n = cands[(step + i) % len(cands)]
+                place(lead, stereo(vibes(midi(n), beat * 1.5, 0.45), 0.3), t0 + pos * beat)
+    keys = filt(keys, "highpass", 140) + filt(keys, "bandpass", [1200, 4000]) * 0.6
+    low = filt(low, "highpass", 45)
+    mix = keys * 0.5 + low * 0.62 + drums * 0.3 + lead * 0.5 + pads * 0.2 + arps * 0.32
+    ir = reverb_ir(1.4, 0.015, 7000, 2500)
+    wet = convolve(keys * 0.42 + lead * 0.3 + drums * 0.1 + pads * 0.4, ir)[:total] * 0.05
+    mix = mix + wet
+    n = int(L * SR)
+    loop = mix[:n].copy()
+    loop[:total - n] += mix[n:]  # fold tail into the start -> seamless loop
+    loop = filt(loop, "highpass", 35)
+    return norm_rms(loop, -19, -2)
+
+# ----------------------------------------------------------------------------- ambience
+
+def footsteps(n_steps, pace=0.52, vel=0.4):
+    out = np.zeros(int((n_steps * pace + 0.3) * SR))
+    for i in range(n_steps):
+        k = int(0.04 * SR)
+        t = np.arange(k) / SR
+        click = filt(RNG.standard_normal(k), 'bandpass', [1800, 6000]) * np.exp(-t * 140)
+        thud = np.sin(2 * np.pi * 140 * t) * np.exp(-t * 60) * 0.5
+        place(out, click + thud, i * pace + RNG.random() * 0.03, vel * (0.8 + 0.4 * RNG.random()))
+    return out
+
+def suitcase(dur=4.0):
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    roll = filt(RNG.standard_normal(n), 'bandpass', [80, 600]) * 0.25
+    joints = np.zeros(n)
+    for k in np.arange(0, dur, 0.33 + RNG.random() * 0.05):
+        place(joints, np.sin(2 * np.pi * 220 * t[:800]) * np.exp(-t[:800] * 90), k, 0.6)
+    e = np.sin(np.pi * t / dur) ** 1.5
+    return (roll + joints) * e
+
+def build_ambience():
+    L = 48.0
+    n = int(L * SR)
+    buf = np.zeros((n, 2))
+    # room tone + ventilation
+    tone = filt(pink(n), 'lowpass', 500) * 0.5 + filt(pink(n), 'bandpass', [800, 3000]) * 0.05
+    buf += stereo(tone / np.abs(tone).max() * 0.12)
+    hum = np.sin(2 * np.pi * 55 * t_axis(L)) * 0.006 + np.sin(2 * np.pi * 110 * t_axis(L)) * 0.003
+    buf += stereo(hum)
+    # babble: many voices at a distance
+    hall = reverb_ir(2.6, 0.03, 3500, 900)
+    talk = np.zeros((n, 2))
+    clips = []
+    for voice, text in BABBLE:
+        try:
+            clips.append(tts(text, (voice, '+0%', '+0Hz')))
+        except Exception as e:
+            print('    babble voice skipped', voice, e)
+    pos = 0.0
+    for rep in range(3):
+        order = RNG.permutation(len(clips))
+        for i in order:
+            c = filt(clips[i], 'lowpass', 2600 + RNG.random() * 1500)
+            c = filt(c, 'highpass', 180)
+            place(talk, stereo(c, RNG.uniform(-0.9, 0.9)), (pos + RNG.uniform(-0.6, 0.6)) % L, RNG.uniform(0.25, 0.6), wrap=True)
+            pos += len(clips[i]) / SR * 0.42
+    wet = convolve(talk, hall)
+    wet[:len(wet) - n] += wet[n:]          # wrap the reverb tail so the loop is seamless
+    talk = talk * 0.5 + wet[:n] * 0.06
+    talk = filt(talk, 'lowpass', 3200)
+    buf += talk * (0.08 / rms(talk))
+    # footsteps and rolling luggage passing by
+    for k in range(9):
+        steps = footsteps(int(RNG.integers(6, 14)), RNG.uniform(0.45, 0.6), 0.35)
+        pan = RNG.uniform(-1, 1)
+        s = add_reverb(steps, hall, 0.6)[:len(steps) + SR]
+        place(buf, s * np.array([np.cos((pan + 1) * np.pi / 4), np.sin((pan + 1) * np.pi / 4)]) * 1.2, RNG.uniform(0, L), 0.05, wrap=True)
+    for k in range(5):
+        sc = suitcase(RNG.uniform(3, 5.5))
+        d = len(sc)
+        sweep = np.linspace(-0.9, 0.9, d) * (1 if k % 2 else -1)
+        st = np.stack([sc * np.cos((sweep + 1) * np.pi / 4), sc * np.sin((sweep + 1) * np.pi / 4)], 1)
+        place(buf, add_reverb(st, hall, 0.5)[:d + SR], RNG.uniform(0, L), 0.04, wrap=True)
+    # distant cup/cutlery clinks from the cafe
+    for k in range(14):
+        c = bell(RNG.uniform(2400, 4200), 0.4, 0.3)
+        place(buf, add_reverb(c, hall, 0.8)[:len(c) + SR // 2], RNG.uniform(0, L), 0.012, wrap=True)
+    return norm_rms(buf, -27, -6)
+
+# ----------------------------------------------------------------------------- effects
+
+HALL = None
+
+def ting(f, dur=2.4, vel=0.6):
+    # bright terminal chime tone: near-pure sine with a soft metallic shimmer
+    t = t_axis(dur)
+    y = (np.sin(2 * np.pi * f * t) + 0.28 * np.sin(4 * np.pi * f * t) * np.exp(-t * 3)
+         + 0.08 * np.sin(2 * np.pi * f * 3.01 * t) * np.exp(-t * 6))
+    return y * np.exp(-t * 1.5) * np.clip(t / 0.003, 0, 1) * vel
+
+def chime(notes=(79, 84, 88), gap=0.42):
+    # classic airport 'ting - ting - tong' (G5 C6 E6), heard through the same hall as the PA voice
+    y = np.zeros(int((gap * len(notes) + 2.6) * SR))
+    for i, n in enumerate(notes):
+        place(y, ting(midi(n), 2.6, 0.6), i * gap)
+    y = add_reverb(y, HALL, 0.5)
+    return norm_peak(trim(y, 0.0005), -2)
+
+def seatbelt():
+    y = np.zeros(int(2.4 * SR))
+    for i, n in enumerate((88, 84)):
+        t = t_axis(2.0)
+        tone = (np.sin(2 * np.pi * midi(n) * t) + 0.2 * np.sin(4 * np.pi * midi(n) * t) * np.exp(-t * 6)) * np.exp(-t * 2.2) * np.clip(t / 0.004, 0, 1)
+        place(y, tone, i * 0.55)
+    y = add_reverb(y, reverb_ir(0.6, 0.005, 5000, 2000), 0.3)
+    return norm_peak(trim(y, 0.0005), -4)
+
+def scan_beep():
+    y = np.zeros(int(0.5 * SR))
+    for i in range(2):
+        t = t_axis(0.085)
+        b = signal.square(2 * np.pi * 2350 * t) * 0.4 + np.sin(2 * np.pi * 2350 * t) * 0.6
+        place(y, fade(filt(b, 'lowpass', 5000), 0.003, 0.01), i * 0.13)
+    return norm_peak(add_reverb(y, reverb_ir(0.4, 0.003, 6000, 3000), 0.15), -6)
+
+def stamp():
+    n = int(0.45 * SR)
+    t = np.arange(n) / SR
+    thump = np.sin(2 * np.pi * (90 + 60 * np.exp(-t * 40)) * t) * np.exp(-t * 35)
+    knock = np.sin(2 * np.pi * 420 * t) * np.exp(-t * 70) * 0.5
+    slap = filt(RNG.standard_normal(n), 'bandpass', [900, 4000]) * np.exp(-t * 90) * 0.6
+    y = thump + knock + slap
+    return norm_peak(add_reverb(y, reverb_ir(0.35, 0.003, 4000, 1500), 0.2), -2)
+
+def printer():
+    n = int(0.7 * SR)
+    t = np.arange(n) / SR
+    buzz = filt(RNG.standard_normal(n), 'bandpass', [1500, 5500]) * (0.55 + 0.45 * signal.square(2 * np.pi * 38 * t))
+    whir = np.sin(2 * np.pi * 620 * t + 3 * np.sin(2 * np.pi * 38 * t)) * 0.15
+    e = np.clip(t / 0.02, 0, 1) * np.clip((0.55 - t) / 0.03, 0, 1)
+    tear = filt(RNG.standard_normal(n), 'highpass', 2500) * np.exp(-np.maximum(0, t - 0.58) * 40) * (t > 0.58) * 0.8
+    return norm_peak(stereo((buzz + whir) * e * 0.6 + tear), -6)
+
+def gift_fx():
+    y = np.zeros((int(1.6 * SR), 2))
+    for i, n in enumerate((84, 88, 91, 96, 100)):
+        place(y, stereo(bell(midi(n), 1.0, 0.5), -0.6 + i * 0.3), i * 0.07)
+    for k in range(18):
+        place(y, stereo(bell(RNG.uniform(3000, 7000), 0.4, 0.15), RNG.uniform(-1, 1)), 0.2 + RNG.random() * 0.8)
+    whoosh = filt(RNG.standard_normal(int(0.6 * SR)), 'bandpass', [1500, 7000]) * np.sin(np.linspace(0, np.pi, int(0.6 * SR))) * 0.12
+    place(y, stereo(whoosh), 0)
+    y = add_reverb(y, reverb_ir(1.2, 0.01, 8000, 3000), 0.3)
+    return norm_peak(trim(y, 0.0005), -4)
+
+def arrive_jingle():
+    y = np.zeros((int(3.0 * SR), 2))
+    for i, n in enumerate((65, 69, 72, 77)):
+        place(y, stereo(marimba(midi(n), 0.6), -0.3 + i * 0.2), i * 0.13)
+    for n in (65, 69, 72, 76, 81):
+        place(y, stereo(rhodes(midi(n), 1.4, 0.5)), 0.6)
+    place(y, stereo(bass(midi(41), 1.4)), 0.6)
+    y = add_reverb(y, reverb_ir(1.5, 0.01, 7000, 2500), 0.35)
+    return norm_peak(trim(y, 0.0005), -3)
+
+def pop():
+    t = t_axis(0.25)
+    f = 500 + 900 * (1 - np.exp(-t * 30))
+    y = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 18)
+    return norm_peak(stereo(y), -9)
+
+def launch():
+    """9 s: vents (0-4.4) -> clamp release (4.5) -> ignition & roar (4.7+) -> fading as the ship climbs."""
+    L = 9.0
+    n = int(L * SR)
+    t = np.arange(n) / SR
+    out = np.zeros((n, 2))
+    hiss = filt(RNG.standard_normal(n), 'bandpass', [2000, 8000])
+    hiss_env = np.clip(t / 2, 0, 1) * 0.15 * (t < 4.6) + np.exp(-np.maximum(0, t - 4.6) * 3) * 0.15 * (t >= 4.6)
+    out += stereo(hiss * hiss_env)
+    # clamp release clank
+    k = int(4.45 * SR)
+    clank = np.zeros(n)
+    m = int(0.5 * SR)
+    tt = np.arange(m) / SR
+    clank[k:k + m] = (np.sin(2 * np.pi * 180 * tt) + np.sin(2 * np.pi * 437 * tt) * 0.6) * np.exp(-tt * 9) * 0.5
+    out += stereo(clank)
+    # roar
+    rb = brown(n) * 1.0
+    crackle = np.zeros(n)
+    idx = RNG.integers(int(4.7 * SR), n, 2600)
+    crackle[idx] = RNG.uniform(-1, 1, len(idx))
+    crackle = filt(crackle, 'bandpass', [400, 3500]) * 6
+    roar_env = np.clip((t - 4.65) / 0.35, 0, 1) * np.clip(1.25 - (t - 6.0) / 6.0, 0, 1)
+    l = filt(rb + crackle, 'lowpass', 2200) * roar_env
+    r = filt(np.roll(rb, 3000) + np.roll(crackle, 1700), 'lowpass', 2200) * roar_env
+    sub = np.sin(2 * np.pi * 38 * t) * roar_env * 0.25
+    out += np.stack([l + sub, r + sub], 1)
+    out[-int(0.6 * SR):] *= np.linspace(1, 0, int(0.6 * SR))[:, None]
+    return norm_rms(out, -14, -1)
+
+# ----------------------------------------------------------------------------- voice chains
+
+def attendant_chain(x):
+    x = filt(x, 'highpass', 110)
+    x = x + filt(x, 'bandpass', [2500, 5000]) * 0.25  # presence
+    x = compress(x, -24, 2.5)
+    y = add_reverb(x, reverb_ir(0.5, 0.004, 6000, 2500, early=4), 0.12)
+    return norm_rms(fade(trim(y, 0.001)), -17, -1)
+
+def pa_chain(x, with_chime=True):
+    x = filt(x, 'highpass', 280, 3)
+    x = filt(x, 'lowpass', 5200, 3)
+    x = np.tanh(x * 2.2) / 1.2
+    x = compress(x, -22, 3.0)
+    # distributed ceiling speakers: the same voice arrives again from further speakers
+    taps = np.zeros_like(x)
+    for delay, gain in ((0.065, 0.32), (0.14, 0.22), (0.23, 0.14), (0.34, 0.08)):
+        d = int(delay * SR)
+        taps[d:] += filt(x, 'lowpass', 3500)[:-d] * gain
+    y = add_reverb(x + taps, HALL, 0.55)
+    y = trim(y, 0.0004)
+    if with_chime:
+        c = chime()
+        lead = int(1.55 * SR)          # voice starts while the last chime note still rings
+        out = np.zeros((max(len(c), lead + len(y)), 2))
+        out[:len(c)] += norm_rms(c, -15)
+        out[lead:lead + len(y)] += norm_rms(y, -17)
+        y = out
+    return norm_rms(fade(y, 0.002, 0.15), -17, -1)
+
+def radio_chain(x):
+    x = filt(x, 'bandpass', [420, 3300], 3)
+    x = np.tanh(x * 3) * 0.7
+    sq = filt(RNG.standard_normal(int(0.08 * SR)), 'highpass', 1500) * 0.12
+    y = np.concatenate([sq, x, sq * 0.7])
+    return norm_rms(stereo(y), -16, -1)
+
+def countdown():
+    words = ['Five', 'Four', 'Three', 'Two', 'One']
+    out = np.zeros((int(7.0 * SR), 2))
+    for i, w in enumerate(words):
+        place(out, radio_chain(tts(w + '.', CONTROL)), 0.25 + i * 0.85)
+    place(out, radio_chain(tts('Ignition. Liftoff!', CONTROL)), 0.25 + 5 * 0.85 - 0.05)
+    return norm_rms(trim(out, 0.001), -15, -1)
+
+# ----------------------------------------------------------------------------- main
+
+def main():
+    global HALL
+    OUT.mkdir(parents=True, exist_ok=True)
+    CACHE.mkdir(parents=True, exist_ok=True)
+    HALL = reverb_ir(3.2, 0.035, 4500, 1200, length=4.0)
+    manifest = {}
+    src_att = f'{ATTENDANT[0]} neural voice (edge-tts), processed locally'
+    src_pa = f'{PA[0]} neural voice (edge-tts), PA chime + ceiling speaker + hall reverb'
+    print('Attendant lines')
+    for key, text in ATTENDANT_LINES.items():
+        write(key, attendant_chain(tts(text, ATTENDANT)), {'text': text, 'role': 'attendant', 'source': src_att}, manifest)
+    print('PA announcements')
+    for theme, place_name, flight, gate in load_destinations():
+        dep = f'Attention please. Space flight S P {flight} to {place_name} is now boarding at gate {gate}. Please have your boarding pass ready.'
+        last = f'Final call for space flight S P {flight} to {place_name}. Please proceed immediately to gate {gate}.'
+        arr = f'Ladies and gentlemen, welcome to {place_name}.'
+        write(f'departure-{theme}', pa_chain(tts(dep, PA)), {'text': dep, 'role': 'pa', 'source': src_pa}, manifest)
+        write(f'lastcall-{theme}', pa_chain(tts(last, PA)), {'text': last, 'role': 'pa', 'source': src_pa}, manifest)
+        write(f'arrival-{theme}', pa_chain(tts(arr, PA)), {'text': arr, 'role': 'pa', 'source': src_pa}, manifest)
+    closed = 'Boarding is now complete. Doors are closing.'
+    write('final', pa_chain(tts(closed, PA)), {'text': closed, 'role': 'pa', 'source': src_pa}, manifest)
+    cab = 'Cabin crew, please be seated for launch. Fasten your seatbelts.'
+    cabin_voice = pa_chain(tts(cab, PA), with_chime=False)
+    sb = seatbelt()
+    cabin = np.zeros((int(0.9 * SR) + len(cabin_voice), 2))
+    cabin[:len(sb)] += sb * 0.7
+    cabin[int(0.9 * SR):] += cabin_voice
+    write('cabin', norm_rms(cabin, -17, -1), {'text': cab, 'role': 'pa', 'source': src_pa}, manifest)
+    write('countdown', countdown(), {'text': 'Five, four, three, two, one. Ignition. Liftoff!', 'role': 'pa', 'source': f'{CONTROL[0]} neural voice, radio processed'}, manifest)
+    print('Effects')
+    orig = 'Original procedural sound design'
+    write('chime', chime(), {'role': 'effect', 'source': orig}, manifest)
+    write('seatbelt', sb, {'role': 'effect', 'source': orig}, manifest)
+    write('scan', scan_beep(), {'role': 'effect', 'source': orig}, manifest)
+    write('stamp', stamp(), {'role': 'effect', 'source': orig}, manifest)
+    write('paper', printer(), {'role': 'effect', 'source': orig}, manifest)
+    write('gift', gift_fx(), {'role': 'effect', 'source': orig}, manifest)
+    write('arrive', arrive_jingle(), {'role': 'effect', 'source': orig}, manifest)
+    write('pop', pop(), {'role': 'effect', 'source': orig}, manifest)
+    write('launch', launch(), {'role': 'effect', 'source': orig}, manifest)
+    print('Beds')
+    write('music', build_music(), {'role': 'bed', 'source': 'Original procedural lounge bossa loop (104 BPM, F major)'}, manifest)
+    write('ambience', build_ambience(), {'role': 'bed', 'source': 'Procedural terminal ambience: distant multilingual chatter, footsteps, luggage, HVAC'}, manifest)
+    (OUT / 'manifest.json').write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding='utf-8')
+    keep = {m['file'] for m in manifest.values()} | {'manifest.json'}
+    for f in OUT.iterdir():
+        if f.name not in keep:
+            f.unlink()
+            print('  removed stale', f.name)
+    print('done', len(manifest), 'clips')
+
+if __name__ == '__main__':
+    main()

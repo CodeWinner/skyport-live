@@ -1,5 +1,42 @@
 # SkyPort LIVE — du lịch vũ trụ tương tác
 
+## Cập nhật 1.4.1 — hành khách đi bộ (sảnh + khoang), comment gì cũng vào hàng, final call đọc trọn
+
+- **Cảnh khoang tên lửa**: hành khách (avatar + tên) lần lượt bước vào từ cửa cuối thân tàu, đi dọc lối giữa rồi rẽ vào đúng ghế — First class vào trước, rồi Business, Premium, Economy. Tất cả ngồi xong trong ~6s, trước dòng PREPARE FOR LAUNCH. Chỉ sửa `dist/scenes.mjs` → tải lại trang.
+- **Final boarding đọc hết câu**: pha FINAL kéo dài 4,5s → 8,5s (clip dài 7,7s), và thông báo final call được "giữ" — thông báo khoang máy bay không cắt ngang nữa mà chờ đọc sau (chỉ đếm ngược cất cánh mới được ngắt). Sửa engine → cần restart server.
+- **Bình luận bất kỳ nội dung nào** đều vào hàng chờ (không cần gõ FLY). Chỉ còn 2 lệnh: `CAFE` (ra lounge nghỉ, rời hàng) và `PASSPORT` (xem tem). Người đang ở lounge comment bất kỳ câu khác → quay lại hàng. Phần này sửa `dist/engine.mjs` → **phải restart server** (MO-GAME.cmd / MO-GAME-CO-KEY.cmd) mới có hiệu lực.
+- Hành khách không còn "nhảy" chỗ: khi được gọi lên quầy, họ đi bộ từ đầu hàng lên bàn làm thủ tục.
+- Tặng quà nâng hạng khi đang xếp hàng Economy → hành khách (đã đổi đồ theo hạng mới) đi bộ băng qua sang làn Priority, đứng vào đúng thứ tự ưu tiên.
+- Hàng dồn lên khi có người rời hàng; người mới vào hàng đi từ cuối làn vào.
+- Chỉ sửa `dist/render.mjs` → tải lại trang (Ctrl+F5), không cần restart server. Nếu máy bật "giảm chuyển động" thì vẫn hiển thị tức thì như cũ.
+
+## Cập nhật 1.4 — 30 điểm đến
+
+Vòng bay: Moon → Mars → Jupiter → Proxima b → Europa → Saturn → Venus → TRAPPIST-1e → Titan → Mercury → Janssen (55 Cancri e) → Uranus → Io → Kepler-22b → Neptune → Ceres → Dimidium (51 Pegasi b) → Ganymede → Pluto → Tau Ceti e → Callisto → Enceladus → Osiris (HD 209458 b) → Triton → Gliese 581g → Eris → Haumea → Wolf 1061c → Makemake → Phobos, rồi lặp lại.
+
+- Danh sách nằm ở `dist/destinations.mjs` (một nguồn duy nhất cho game, hình và script âm thanh). Mỗi điểm có tên bảng lật (tối đa 9 ký tự), mã hộ chiếu 4 chữ, cổng, số hiệu chuyến và `look` (kiểu hành tinh, màu bề mặt, bầu trời, tinh vân, sao chủ, vành đai).
+- Bộ vẽ hành tinh theo kiểu: đá có hố, sa mạc, khí khổng lồ có dải/xoáy, mây dày, băng nứt, núi lửa, nham thạch phát sáng, đại dương có lục địa và mây, trái tim (Pluto); thêm vành đai (Saturn, Uranus đứng, Haumea), hình bầu dục (Haumea, Phobos), đuôi khí (Osiris). Ngoại hành tinh có sao chủ trên trời.
+- Mỗi điểm đến có thông báo PA riêng (mở chuyến, last call, đến nơi). Giọng nói lưu dạng MP3; nhạc nền và hiệu ứng vẫn là WAV.
+- Mã hộ chiếu cũ LUNA/MARS/RING/NEPT giữ nguyên. Thêm điểm đến: thêm một dòng vào `destinations.mjs` rồi chạy `python tools/build-audio.py`.
+
+## Cập nhật 1.3 — giao diện trạm phóng vũ trụ và âm thanh sân bay
+
+**Hình ảnh (vẽ lại toàn bộ sân khấu, engine/luật/kết nối TikTok giữ nguyên):**
+- Bảng LAUNCH SCHEDULE: chữ lật điểm đến, MISSION/PAD, đếm ngược, thanh CREW BOARDED, dòng ưu tiên và người Economy kế tiếp kèm thời gian chờ ước tính.
+- Cửa kính nhìn ra bệ phóng: hành tinh đích, tên lửa trên bệ, tháp phóng có thang máy chở người vừa lên tàu, cánh tay cầu dẫn thu lại khi FINAL BOARDING, đèn pha quét, hơi xả.
+- Sảnh: nhân viên điều phối (tai nghe, nói câu thoại bằng bong bóng, cầm dấu khi đóng vé), hai băng chuyền phát sáng ECONOMY/PRIORITY, Zero-G Café, VIP Lounge, cửa khóa khí ra PAD, bảng giá nâng hạng.
+- Hành khách là phi hành gia, avatar TikTok nằm trong mũ kính; Premium có ăng-ten hồng, Business bộ đồ navy-vàng, First class bộ đồ vàng có áo choàng và vương miện.
+- Vé SPACE BOARDING PASS theo màu hạng, dấu CLEARED FOR LAUNCH; thông báo người vào/follow/quà có avatar; LAST CALL, FINAL BOARDING, +80 SEATS.
+- Pha khoang tàu: ghế chia FIRST/BUSINESS/PREMIUM/ECONOMY theo hạng, ghế trống ghi số xu cần để ngồi; pha phóng: đếm ngược 5→1, LIFTOFF, xuyên mây, cong Trái Đất, độ cao/vận tốc; pha cập bến: thẻ ARRIVED, dấu hộ chiếu, TOP 3 hành khách.
+- Mã nguồn: `dist/kit.mjs` (nhân vật, tên lửa, hành tinh), `dist/render.mjs` (sảnh), `dist/scenes.mjs` (khoang/phóng/cập bến). Bỏ `space.mjs`.
+
+**Âm thanh (dựng bằng `python tools/build-audio.py`):**
+- Lớp nền như video gốc: nhạc lounge bossa tự sáng tác (lặp liền mạch, phân bố tần số đo khớp với bản ghi) và tiếng sảnh sân bay (người nói chuyện xa nhiều thứ tiếng, bước chân, vali, điều hòa, tiếng ly tách).
+- Giọng neural Microsoft thay Zira: nhân viên `en-US-AvaNeural`; loa PA `en-GB-SoniaNeural` có chuông ding-ding-dong, lọc loa trần và vang sảnh lớn; đếm ngược phóng `en-US-AndrewNeural` qua bộ đàm.
+- Hiệu ứng mới: máy in vé, bíp quét vé, đóng dấu, chuông thắt dây an toàn, quà lấp lánh, động cơ phóng 9 giây khớp hình, nhạc cập bến.
+- Nhạc tự hạ khi có lời nói; trong khoang tiếng sảnh bị nghẹt; lúc phóng nhạc lùi xuống. Bảng điều khiển có thêm thanh **Lounge music** và **Terminal ambience**.
+- Dựng lại âm thanh cần internet (edge-tts gửi đúng các câu thông báo cố định, không gửi dữ liệu người xem). Lưu ý: điều khoản dùng thương mại giọng edge-tts chưa rõ; nếu cần chắc chắn bản quyền, thay bằng giọng thu âm/ElevenLabs và giữ nguyên tên file trong `dist/audio/`.
+
 ## Cập nhật 1.2 — tiếng Anh và âm thanh
 
 Giao diện sân khấu, bảng điều khiển, thông báo lỗi, luật, nhật ký và lời đọc chuyển sang tiếng Anh. Người xem dùng FLY / CAFE / PASSPORT. Tên/ảnh thật được giữ nguyên theo tài khoản; tên demo đổi sang tên quốc tế.
