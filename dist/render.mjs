@@ -25,7 +25,7 @@ export class Renderer extends Kit{
  draw(s){
   if(!s)return;
   if(s!==this.last){if(this.last&&this.last.destination?.name!==s.destination?.name)this.flapFrom={name:this.last.destination.name,at:Date.now()};this.last=s;this.offset=s.now-Date.now()}
-  this.state=s;this.vi=s.tour==='vietnam';this.S=str(s);this.now=s.paused?s.now:Date.now()+this.offset;this.time=s.paused?s.now:Date.now();
+  this.state=s;this.vi=s.tour==='vietnam'||s.tour==='world';this.S=str(s);this.now=s.paused?s.now:Date.now()+this.offset;this.time=s.paused?s.now:Date.now();
   const c=this.c;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,W,H);
   if(s.phase==='cabin')cabinScene(this,s);
   else if(s.phase==='takeoff')takeoffScene(this,s);
@@ -54,8 +54,11 @@ export class Renderer extends Kit{
   // split-flap destination
   // Split-flap cells: 9 by default, more (narrower) for long names such as BUÔN MA THUỘT.
   const chars=[...s.destination.name],n=Math.max(9,chars.length),cw=396/n,name=chars.concat(Array(n-chars.length).fill(' ')),flip=this.flapFrom&&Date.now()-this.flapFrom.at<1400;const A='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-  for(let i=0;i<n;i++){const x=42+i*cw;this.rect(x,58,cw-4,62,'#24305a',6);this.rect(x,58,cw-4,30,'#2c3a6b',6);this.line(x+2,89,x+cw-6,89,'#0a1230',2);
-   let ch=name[i];if(flip&&Date.now()-this.flapFrom.at<300+i*110)ch=A[Math.floor(this.time/45+i*7)%26];this.text(ch===' '?'':ch,x+(cw-4)/2,91,Math.min(42,cw*1.05),'#fff7e2','center','Barlow Condensed',800)}
+  // World route: slightly shorter cells leave room for the small country line under the name.
+  const fh=s.destination.countryEn?54:62,fm=58+fh/2;
+  for(let i=0;i<n;i++){const x=42+i*cw;this.rect(x,58,cw-4,fh,'#24305a',6);this.rect(x,58,cw-4,fh/2-1,'#2c3a6b',6);this.line(x+2,fm,x+cw-6,fm,'#0a1230',2);
+   let ch=name[i];if(flip&&Date.now()-this.flapFrom.at<300+i*110)ch=A[Math.floor(this.time/45+i*7)%26];this.text(ch===' '?'':ch,x+(cw-4)/2,fm+2,Math.min(fh*.68,cw*1.05),'#fff7e2','center','Barlow Condensed',800)}
+  if(s.destination.countryEn)this.text(`${s.destination.countryEn}  ·  ${s.destination.iata}`,44,127,12,'#8fd8ff','left','Be Vietnam Pro',700,400,1.2);
   this.text(S.mission,462,66,14,'#7f93c4','left','Barlow Condensed',700,0,1.5);this.text(s.destination.flight,462,100,36,P.gold,'left','Barlow Condensed',800,120);
   this.text(S.gate,612,66,14,'#7f93c4','left','Barlow Condensed',700,0,1.5);this.text(s.destination.gate,612,100,36,'#ffffff','left','Barlow Condensed',800,80);
   // fuel / boarded bar
@@ -228,7 +231,7 @@ export class Renderer extends Kit{
   this.text(S.destination,-128,16,12,'#8a90a6','left','Barlow Condensed',700,0,1.5);
   this.text(s.destination.title||s.destination.name,-128,50,42,T.accent,'left','Lilita One',400,190);
   this.planet(theme(s),96,48,20,0);
-  this.text(S.passLine(s.destination.flight,s.destination.gate),-128,92,14,'#5d6886','left','Barlow Condensed',700,250,1);
+  this.text((s.destination.countryEn?`${s.destination.countryEn} · ${s.destination.iata}  ·  `:'')+S.passLine(s.destination.flight,s.destination.gate),-128,92,14,'#5d6886','left','Barlow Condensed',700,250,1);
   c.setLineDash([6,8]);this.line(150,-52,150,116,'#c9cbd6',2);c.setLineDash([]);
   this.text(S.seat,216,-36,12,'#8a90a6','center','Barlow Condensed',700,0,1.5);this.text(svc.seat,216,-4,40,'#1b2340','center','Barlow Condensed',800);
   for(let i=0;i<24;i++)this.rect(176+i*3.4,34,i%3?1.6:2.6,64,'#1b2340');

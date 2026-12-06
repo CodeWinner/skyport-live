@@ -1,8 +1,9 @@
 // Drawing kit: primitives, planets, rocket, astronaut passengers and the crew officer.
 export const P={navy:'#0b1533',panel:'#121f45',panel2:'#1b2b5e',cyan:'#5fe3ff',gold:'#ffc93c',pink:'#ff7eb6',purple:'#8d6bff',teal:'#1fb8a7',cream:'#fff7e2',ink:'#1b2340',red:'#ff5267',white:'#ffffff',green:'#5ef0a0'};
-import {destinations,vietnamDestinations} from './destinations.mjs';
+import {destinations,vietnamDestinations,worldDestinations} from './destinations.mjs';
 import {emblem} from './vietnam.mjs';
-export const LOOKS=Object.fromEntries([...destinations,...vietnamDestinations].map(d=>[d.theme,d.look]));
+import './world.mjs';
+export const LOOKS=Object.fromEntries([...destinations,...vietnamDestinations,...worldDestinations].map(d=>[d.theme,d.look]));
 export const theme=s=>s?.destination?.look||LOOKS[s?.destination?.theme]||LOOKS.moon;
 // Small deterministic RNG so every planet always looks the same.
 export function seeded(key){let h=2166136261;for(const ch of String(key))h=Math.imul(h^ch.charCodeAt(0),16777619);return ()=>{h=Math.imul(h^(h>>>15),2246822507);h=Math.imul(h^(h>>>13),3266489909);h^=h>>>16;return (h>>>0)/4294967296}}

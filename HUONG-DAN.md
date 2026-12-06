@@ -1,5 +1,39 @@
 # SkyPort LIVE — du lịch vũ trụ tương tác
 
+## Cập nhật 1.6.0 — hành trình mới: Du lịch thế giới (31 thành phố)
+
+**Cách bật:** mục **HÀNH TRÌNH / ROUTE**, bấm **🌍 Thế giới** (cùng chỗ với ✦ Vũ trụ và Việt Nam, cùng luật đổi: chỉ trong lúc đón khách, giữ hàng chờ và hạng vé, server nhớ qua lần khởi động sau).
+
+**Ngôn ngữ chính là tiếng Anh:**
+- Sân khấu tiếng Anh theo kiểu hàng không: DEPARTURES, FLIGHT, GATE, BOARDING PASS, AIRPORT CAFÉ, PREPARE FOR TAKEOFF, ARRIVED… (không còn chữ LAUNCH/PAD/MISSION của bản vũ trụ). Bộ chữ ở `STR.world` trong `dist/i18n.mjs`.
+- Tiếp viên nói tiếng Anh ("Passport, please!", "Have a nice flight!"…), khách vé ưu tiên được chào tên bằng tiếng Anh ("Welcome aboard, Lan! Business class.") bằng giọng tiếng Anh của trình duyệt. Ô **Giọng đọc tên khách ưu tiên** tự liệt kê giọng tiếng Anh khi đang ở hành trình Thế giới.
+- Trong khoang: "Cabin crew, prepare for takeoff. Please fasten your seatbelts."; cơ trưởng qua bộ đàm: "Cabin crew, seats for takeoff." + tiếng động cơ phản lực.
+- Tiếng sảnh: người nói chuyện nhiều thứ tiếng ở xa (bản sân bay, bỏ các câu nói về tên lửa).
+- Người chưa có tên hiện "Passenger"; khách demo tên quốc tế xen tên Việt.
+- **Bảng điều khiển của bạn vẫn tiếng Việt** (chỉ người host nhìn thấy), thông báo lỗi/kết nối cũng tiếng Việt.
+- Máy bay, sân đỗ, ống lồng, khoang, cất cánh, hạ cánh dùng chung với hành trình Việt Nam; làn BUSINESS giữ nguyên.
+
+**Loa sân bay song ngữ: tiếng Anh, rồi tiếng địa phương.** Chỉ 4 thông báo của sân bay: mời lên máy bay, last call, đóng cửa (boarding closed), chào mừng khi hạ cánh. Ví dụ Paris: "Attention please. SkyPort flight eight oh one to Paris is now boarding at gate twenty-one." rồi "Le vol SkyPort 801 à destination de Paris est prêt à l'embarquement, porte 21."
+- Tiếng địa phương (giọng nữ bản xứ): Pháp, Tây Ban Nha, Ý, Nhật, Hà Lan, Hàn, Ả Rập (Dubai), Thổ Nhĩ Kỳ, Đức, Thái, Mã Lai (Kuala Lumpur), Hy Lạp, Bồ Đào Nha, Quảng Đông (Hong Kong), Quan thoại phồn thể (Đài Bắc), Quan thoại giản thể (Singapore), tiếng Việt (Đà Nẵng: "Chào mừng quý khách đến với Đà Nẵng!").
+- Bangkok dùng giọng nam (giọng nữ Thái bị dịch vụ từ chối một số câu). Nếu giọng chính của một thứ tiếng từ chối câu nào, script tự chuyển cả 4 câu của thành phố đó sang giọng dự phòng cùng thứ tiếng (in ra dòng `backup voice`).
+- 7 thành phố nói tiếng Anh (New York, Los Angeles, Orlando, Las Vegas, London, Sydney, Melbourne): chỉ tiếng Anh, đọc bằng giọng bản xứ (Mỹ / Anh / Úc).
+- Lời thoại ngắn để vừa thời lượng: chào mừng phải xong trong 6,5 giây của pha hạ cánh, đóng cửa trong 8,5 giây.
+- Tắt/bật ở bảng điều khiển: **Loa sân bay song ngữ** (mục Phát sóng & âm thanh). Tắt → loa chỉ đọc tiếng Anh. Chế độ "giọng trình duyệt" luôn dùng bản chỉ tiếng Anh.
+- Lời thoại nằm trong `tools/build-audio.py` (`LOCAL`, `WORLD_LOCAL`); sửa xong chạy lại `python tools/build-audio.py`. File: `dist/audio/w-*` (song ngữ), `wen-*` (chỉ tiếng Anh), `w-cabin`, `w-takeoff`, `w-ambience`.
+
+**31 điểm đến (theo thứ tự bay, rồi lặp lại):** Paris → Madrid → Tokyo → Rome → Milan → New York → Amsterdam → Barcelona → Singapore → Seoul → Osaka → Dubai → Los Angeles → Istanbul → Đài Bắc → Berlin → Hong Kong → London → Kyoto → Bangkok → Orlando → Munich → Florence → Kuala Lumpur → Athens → Lisbon → Las Vegas → Sydney → Melbourne → Venice → **Đà Nẵng** (Việt Nam, DAD — bãi biển, cầu Rồng, cáp treo; thêm sau danh sách gốc) (Đài Bắc hiện là Taipei trên sân khấu tiếng Anh). Mỗi điểm có quốc gia, mã sân bay IATA (CDG, MAD, HND…), điểm nổi bật theo danh sách (hiện bằng tiếng Anh: Eiffel Tower, Big Ben…), mã hộ chiếu riêng (PARI, MADR, TOKY… không trùng mã vũ trụ/Việt Nam, sổ hộ chiếu dùng chung), cửa 21–51, chuyến SP 801–861. Dữ liệu: `worldDestinations` trong `dist/destinations.mjs`.
+
+**Thông tin quốc gia kiểu sân bay (chữ nhỏ):**
+- Bảng DEPARTURES: dưới tên thành phố có dòng `FRANCE · CDG` (tên nước · mã sân bay).
+- Thẻ lên máy bay: `FRANCE · CDG · FLIGHT SP 801 · GATE 21`.
+- Thẻ ARRIVED: `UNITED KINGDOM · LHR` và `Highlight: Big Ben`.
+
+**Hình ảnh (`dist/world.mjs`):** mỗi thành phố một tranh phong cảnh tự vẽ bằng code quanh địa danh: tháp Eiffel, Cung điện Hoàng gia, ngã tư Shibuya, Đấu trường La Mã, Duomo Milan, tượng Nữ thần Tự do, nhà kênh Amsterdam, Sagrada Família, Marina Bay Sands, Gyeongbokgung + tháp N Seoul, kênh Dotonbori, Burj Khalifa, đồi Los Angeles, Hagia Sophia, Taipei 101, cổng Brandenburg, cảng Victoria + thuyền buồm đỏ, Big Ben + London Eye, cổng torii Fushimi Inari, Wat Arun, lâu đài cổ tích (Orlando), Marienplatz, Duomo Florence, tháp đôi Petronas, Acropolis, cầu đỏ + tàu điện vàng Lisbon, đại lộ Las Vegas, Nhà hát Opera + cầu cảng Sydney, ga Flinders Street, cầu Rialto + gondola, Đà Nẵng: núi, cáp treo, biển, cầu Rồng, bãi biển (dùng lại tranh của hành trình Việt Nam). Không dùng ảnh trong danh sách (bản quyền); biển Hollywood được thay bằng chữ "LOS ANGELES" và lâu đài Orlando là lâu đài chung chung (tránh nhãn hiệu).
+
+**Sau khi cập nhật:** dừng đúng cửa sổ SkyPort rồi mở lại `MO-GAME.cmd` / `MO-GAME-CO-KEY.cmd`, tải lại trang (Ctrl+F5).
+
+**Kiểm chứng 1.6.0:** test mới `tests/world.test.mjs` (31 điểm, mã không trùng, sân khấu tiếng Anh không lẫn chữ vũ trụ, đổi sang hành trình thế giới, chuyến bay trọn vòng, mọi clip loa song ngữ/tiếng Anh tồn tại và vừa thời lượng pha, 24 thành phố song ngữ + 7 thành phố tiếng Anh). Đã chụp và xem 30 phong cảnh, bảng bay có dòng quốc gia, vé, khoang, cất cánh, thẻ đến nơi. **Chưa** nghe bằng tai (giọng bản xứ, cách đọc "SkyPort" ở từng thứ tiếng), chưa thử trên LIVE thật. Lời tiếng địa phương do tôi viết; nên nhờ người biết tiếng đó nghe lại nếu cần chuẩn tuyệt đối.
+
 ## Cập nhật 1.5.0 — hành trình mới: Bay khắp Việt Nam (20 thành phố)
 
 **Cách bật:** trên bảng điều khiển, mục **HÀNH TRÌNH / ROUTE**, bấm **Việt Nam** (bấm **✦ Vũ trụ** để quay lại). Chỉ đổi được trong lúc đang đón khách; hành trình mới mở chuyến đầu tiên (Hà Nội) ngay. Hàng chờ, check-in và hạng vé đã tặng quà được giữ; ai đã ngồi trên chuyến cũ quay lại hàng. Server nhớ lựa chọn này qua lần khởi động sau (`data/settings.json`).

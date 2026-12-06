@@ -90,6 +90,10 @@ const EL={
   c.fillStyle='#2a3a2a';for(let i=0;i<9;i++){const x=200+i*40,h=14+(i%3)*14;c.beginPath();c.moveTo(x-8,HY-118+Math.abs(i-4)*10);c.lineTo(x+8,HY-118+Math.abs(i-4)*10);c.lineTo(x,HY-118+Math.abs(i-4)*10+h);c.fill()}r.glow(360,HY,180,'#5aa8ff',.18);for(let i=0;i<5;i++)tree(r,40+i*30,60+i*6,30,'#2f7a3a');for(let i=0;i<5;i++)tree(r,560+i*34,56+i*4,30,'#2f7a3a')},
 };
 
+// World route artwork (world.mjs) adds its landmark elements here; helpers are shared.
+export function registerElements(map){Object.assign(EL,map)}
+export {RW,RH,HY,clamp,A,rng,roof,karstShape,water,tree,palm,hat,person,sampan};
+
 // Draws the panorama of `look` covering the rectangle (x,y,w,h). focus = reference x kept in view.
 export function scenery(r,L,x,y,w,h,t=0,{focus}={}){
  const c=r.c,k=Math.max(w/RW,h/RH),f=focus??L.focus??360;let ox=x+w/2-f*k;ox=Math.min(x,Math.max(x+w-RW*k,ox));const oy=y+h-RH*k;
@@ -97,8 +101,9 @@ export function scenery(r,L,x,y,w,h,t=0,{focus}={}){
  r.rect(-40,-400,RW+80,RH+420,r.lin(0,-100,0,HY,[L.sky[0],[.55,L.sky[1]],[1,L.sky[2]]]));
  if(L.moon){for(let i=0;i<30;i++){c.globalAlpha=.4+.4*Math.sin(t*2+i);r.circle((i*137)%RW,(i*53)%140,1.2,'#ffffff')}c.globalAlpha=1;r.glow(590,70,60,'#fff4c8',.5);r.circle(590,70,20,'#fff8e0')}
  else if(L.sun){r.glow(580,80,140,L.sun,.55);r.circle(580,80,28,'#fffdf0')}
- if(!L.moon){c.save();c.globalAlpha=.75;for(let i=0;i<4;i++){const cx=((i*230+t*(4+i))%(RW+300))-150,cy=50+(i*37)%90;r.puff(cx,cy,18+(i%2)*10,.7,'#ffffff')}c.restore()}
- const scene=L.scene||[];const ground=!scene.some(s=>['sea','river','lake','paddy','dunes','terraces','buckwheat','waterfall','coffee','cave'].includes(s));
+ if(L.fireworks){for(let i=0;i<4;i++){const ph=(t*.5+i*.27)%1,fx=120+i*160,fy=60+(i%2)*40,col=['#ff5ab0','#ffd84a','#5ae0ff','#a8ff6a'][i];c.save();c.globalAlpha=1-ph;for(let k=0;k<12;k++){const a=k/12*Math.PI*2;r.line(fx+Math.cos(a)*ph*18,fy+Math.sin(a)*ph*18,fx+Math.cos(a)*ph*40,fy+Math.sin(a)*ph*40,col,2)}c.restore()}}
+ if(!L.moon&&!L.night){c.save();c.globalAlpha=.75;for(let i=0;i<4;i++){const cx=((i*230+t*(4+i))%(RW+300))-150,cy=50+(i*37)%90;r.puff(cx,cy,18+(i%2)*10,.7,'#ffffff')}c.restore()}
+ const scene=L.scene||[];const ground=!scene.some(s=>['sea','river','lake','paddy','dunes','terraces','buckwheat','waterfall','coffee','cave','shibuya','strip'].includes(s));
  const order=['mountains','farhills','karst','jungle','islands','cape','cave','sea','river','lake','paddy','dunes','terraces','buckwheat'];
  for(const id of order)if(scene.includes(id))EL[id](r,L,t);
  if(ground)r.rect(-20,HY,RW+40,RH-HY+20,r.lin(0,HY,0,RH,[mix(L.land,L.sky[2],.3),L.land]));

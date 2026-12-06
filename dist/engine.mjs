@@ -1,9 +1,11 @@
 import {profileImages,demoAvatar} from './profiles.mjs';
-import {destinations,vietnamDestinations} from './destinations.mjs';
-export {destinations,vietnamDestinations};
+import {destinations,vietnamDestinations,worldDestinations} from './destinations.mjs';
+export {destinations,vietnamDestinations,worldDestinations};
 // Tours: the space route (English stage) and the Vietnam route (Vietnamese stage, Vietnamese audience).
-export const TOURS={space:destinations,vietnam:vietnamDestinations};
-const DEMO_NAMES={space:['Alex','Sophie','Oliver','Mia','Noah','Amelia','Leo','Emma','Lucas','Chloe'],vietnam:['Minh Anh','Bảo Ngọc','Tuấn','Thảo Vy','Hoàng Nam','Lan Chi','Đức Huy','Mai Phương','Khoa','Hà My']};
+// world: 31 world cities, airliner visuals with an English stage and bilingual airport calls.
+// Host-facing messages (errors) stay Vietnamese on both the Vietnam and World routes.
+export const TOURS={space:destinations,vietnam:vietnamDestinations,world:worldDestinations};
+const DEMO_NAMES={space:['Alex','Sophie','Oliver','Mia','Noah','Amelia','Leo','Emma','Lucas','Chloe'],vietnam:['Minh Anh','Bảo Ngọc','Tuấn','Thảo Vy','Hoàng Nam','Lan Chi','Đức Huy','Mai Phương','Khoa','Hà My']};DEMO_NAMES.world=['Sophie','Minh Anh','Lucas','Yuki','Mateo','Bảo Ngọc','Emma','Ji-woo','Liam','Hà My'];
 const MSG={wait:['Wait for the current flight to finish','Chờ chuyến bay hiện tại kết thúc đã'],demo:['Demo mode only','Chỉ dùng trong chế độ Demo'],test:['Test events are only available in demo mode','Sự kiện thử chỉ dùng trong chế độ Demo'],invalid:['Invalid action','Thao tác không hợp lệ'],tour:['Unknown tour','Hành trình không hợp lệ']};
 export const tiers=['ECONOMY','PREMIUM','BUSINESS','FIRST CLASS'];
 // Long enough for the whole recorded final-boarding call (7.7 s) before the cabin scene.
@@ -15,7 +17,8 @@ export class Airport {
  constructor({now=Date.now,history={},tour='space'}={}){this.now=now;this.history=history;this.tour=TOURS[tour]?tour:'space';this.users=new Map();this.seen=new Map();this.events=[];this.serial=0;this.order=0;this.round=1;this.mode='demo';this.duration=90;this.auto=true;this.paused=false;this.phase='boarding';this.deadline=now()+90000;this.capacity=50;this.boarded=[];this.service=null;this.nextService=now()+2500;this.destinationIndex=0;this.lastDemo=0;this.lastArrival=null;this.sessionCoins=0;}
  get list(){return TOURS[this.tour]||destinations}
  get dest(){const l=this.list;return l[this.destinationIndex%l.length]}
- err(key){return Error(MSG[key][this.tour==='vietnam'?1:0])}
+ get vi(){return this.tour!=='space'}
+ err(key){return Error(MSG[key][this.vi?1:0])}
  emit(type,data={}){this.events.push({seq:++this.serial,type,at:this.now(),round:this.round,...data});if(this.events.length>30)this.events.shift()}
  dedup(key){if(!key)return true;key=String(key);if(this.seen.has(key))return false;this.seen.set(key,this.now());while(this.seen.size>20000)this.seen.delete(this.seen.keys().next().value);return true}
  user(data){const id=String(data.id||data.userId||data.uniqueId||'');if(!id)return null;let p=this.users.get(id);if(!p){if(this.users.size>=3000)return null;p={id,name:this.tour==='vietnam'?'Hành khách':'Passenger',avatar:'',order:++this.order,coins:0,tier:0,status:'waiting',trips:0,likes:0,followed:false,cafe:false,ready:false,lastSeen:this.now()};this.users.set(id,p)}p.lastSeen=this.now();p.name=String(data.nickname||data.name||data.uniqueId||p.name).slice(0,48);const urls=profileImages(data);if(urls.length){p.avatar=urls[0];p.avatarUrls=urls;if(this.service?.id===id){this.service.avatar=p.avatar;this.service.avatarUrls=urls}}return p}
@@ -43,6 +46,6 @@ export class Airport {
  setTour(tour){if(!TOURS[tour])throw this.err('tour');if(tour===this.tour)return;if(!['boarding','lastcall'].includes(this.phase))throw this.err('wait');this.tour=tour;this.round++;this.destinationIndex=0;this.phase='boarding';this.deadline=this.now()+this.duration*1000;this.capacity=50;for(const id of this.boarded){const p=this.users.get(id);if(p)p.status='waiting'}this.boarded=[];if(this.service){const p=this.users.get(this.service.id);if(p)p.status='waiting'}this.service=null;this.nextService=this.now()+2200;this.lastArrival=null;this.emit('newflight',{destination:this.dest.name,tour})}
  pause(){if(!this.paused){this.paused=true;this.pauseAt=this.now()}else{const delta=this.now()-this.pauseAt;this.deadline+=delta;for(const p of this.users.values())p.lastSeen=(p.lastSeen??this.pauseAt)+delta;this.nextService+=delta;if(this.service)this.service.start+=delta;this.paused=false}this.emit('pause',{paused:this.paused})}
  command(action,b={}){if(action==='pause')this.pause();else if(action==='speed'){this.duration=Math.max(20,Math.min(600,Number(b.duration)||90));if(['boarding','lastcall'].includes(this.phase)){this.deadline=this.now()+this.duration*1000;this.phase='boarding'}}else if(action==='next'){if(!['boarding','lastcall'].includes(this.phase))throw this.err('wait');this.deadline=this.now();this.tick()}else if(action==='auto')this.auto=!!b.enabled;else if(action==='demo'){if(this.mode!=='demo')throw this.err('demo');for(let i=0;i<8;i++){const id='demo-'+(++this.order);this.event('member',{id,avatar:demoAvatar(id),name:(DEMO_NAMES[this.tour]||DEMO_NAMES.space)[i]});if(i!==2&&i!==5)this.event('like',{id},{count:5});if(i===1||i===4||i===7)this.event('gift',{id},{coins:[1,10,99][Math.floor(i/3)],key:'demo-gift-'+id})}}else if(action==='event'){if(this.mode!=='demo')throw this.err('test');this.event(b.kind,b.user,{coins:Number(b.coins),count:Number(b.count)||10,text:b.text,key:'manual-'+(++this.serial)})}else if(action==='tour')this.setTour(b.tour);else throw this.err('invalid')}
- snapshot(){return {version:'skyport-1.5.0',tour:this.tour,now:this.paused?this.pauseAt:this.now(),round:this.round,phase:this.phase,paused:this.paused,mode:this.mode,auto:this.auto,duration:this.duration,deadline:this.deadline,destination:this.dest,capacity:this.capacity,boarded:this.boarded,service:this.service,queue:this.queue(),users:[...this.users.values()],events:this.events,history:this.history,sessionCoins:this.sessionCoins,lastArrival:this.lastArrival}}
+ snapshot(){return {version:'skyport-1.6.0',tour:this.tour,now:this.paused?this.pauseAt:this.now(),round:this.round,phase:this.phase,paused:this.paused,mode:this.mode,auto:this.auto,duration:this.duration,deadline:this.deadline,destination:this.dest,capacity:this.capacity,boarded:this.boarded,service:this.service,queue:this.queue(),users:[...this.users.values()],events:this.events,history:this.history,sessionCoins:this.sessionCoins,lastArrival:this.lastArrival}}
 }
 

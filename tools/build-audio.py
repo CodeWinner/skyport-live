@@ -112,13 +112,13 @@ BABBLE = [  # distant crowd chatter, mixed far below the music
     ('en-AU-NatashaNeural', 'Can you grab me a bottle of water on the way?'),
     ('en-US-BrianNeural', 'Yeah, I just landed. I will call you from the hotel.'),
     ('en-GB-LibbyNeural', 'Excuse me, is this the queue for the shuttle?'),
-    ('fr-FR-DeniseNeural', 'On a encore le temps de prendre un café, non?'),
+    ('fr-FR-YvetteNeural', 'On a encore le temps de prendre un café, non?'),
     ('ja-JP-NanamiNeural', 'すみません、ゲートはどちらですか？'),
     ('vi-VN-HoaiMyNeural', 'Anh ơi, mình ra cổng số mấy vậy?'),
     ('ko-KR-SunHiNeural', '비행기 몇 시에 출발해요?'),
     ('es-ES-AlvaroNeural', 'Vamos, que ya están llamando para embarcar.'),
     ('en-US-EmmaNeural', 'I love the view of the launch pad from here.'),
-    ('de-DE-KatjaNeural', 'Hast du die Bordkarte schon ausgedruckt?'),
+    ('de-DE-TanjaNeural', 'Hast du die Bordkarte schon ausgedruckt?'),
     ('en-IN-NeerjaNeural', 'Let us sit near the window, the kids want to watch.'),
     ('en-US-AndrewNeural', 'Two coffees please, one with oat milk.'),
     ('it-IT-ElsaNeural', 'Guarda, il razzo è già sulla rampa!'),
@@ -287,14 +287,14 @@ async def _tts(text, voice, rate, pitch, path):
     com = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch)
     await com.save(str(path))
 
-def tts(text, voice=ATTENDANT):
+def tts(text, voice=ATTENDANT, tries=8):
     name, rate, pitch = voice
     key = hashlib.sha1(f'{name}|{rate}|{pitch}|{text}'.encode()).hexdigest()[:16]
     path = CACHE / f'{key}.mp3'
     if not path.exists() or path.stat().st_size < 500:
         import time
         tmp = path.with_suffix('.part')
-        for attempt in range(8):
+        for attempt in range(tries):
             try:
                 asyncio.run(_tts(text, name, rate, pitch, tmp))
                 if tmp.exists() and tmp.stat().st_size > 500:
@@ -679,9 +679,10 @@ def lower_first(text):
     keep = ('Đại ', 'Tràng ')
     return text if text.startswith(keep) else text[0].lower() + text[1:]
 
-def load_vietnam():
+def load_vietnam(export='vietnamDestinations'):
+    """Destinations of a Vietnamese-stage route: vietnamDestinations (20 VN cities) or worldDestinations (30 world cities)."""
     uri = (ROOT / 'dist' / 'destinations.mjs').as_uri()
-    js = f"import('{uri}').then(m=>console.log(JSON.stringify(m.vietnamDestinations)))"
+    js = f"import('{uri}').then(m=>console.log(JSON.stringify(m.{export})))"
     out = subprocess.run(['node', '-e', js], capture_output=True, check=True, text=True, encoding='utf-8').stdout
     digits = 'không một hai ba bốn năm sáu bảy tám chín'.split()
     return [(d['theme'], d['say'], ' '.join(digits[int(ch)] for ch in d['flight'].replace('SP', '').strip()), d['gate'], d['highlight'])
@@ -717,6 +718,150 @@ def build_vietnam(manifest):
     write('vi-takeoff', norm_rms(trim(tk, 0.001), -15, -1), {'text': capt, 'role': 'pa', 'source': f'{CAPTAIN_VI[0]} neural voice, radio processed'}, manifest)
     write('jet', jet(), {'role': 'effect', 'source': 'Original procedural sound design (airliner takeoff)'}, manifest)
     write('vi-ambience', build_ambience(BABBLE_VI), {'role': 'bed', 'source': 'Procedural terminal ambience: distant Vietnamese chatter, footsteps, luggage, HVAC'}, manifest)
+
+# ----------------------------------------------------------------------------- world route: bilingual airport PA
+# Only the airport's own calls (boarding, last call, gate closed, welcome on arrival) are bilingual:
+# English first, then the destination's local language. Crew, captain and cabin speak English.
+# Templates: {city} local name, {f} flight digits, {g} gate. Kept short: arrival must end inside the
+# 6.5 s phase and gate-closed inside the 8.5 s final call (same budget as the recorded clips).
+LOCAL = {
+    'fr': ('fr-FR-YvetteNeural', 'Le vol SkyPort {f} à destination de {city} est prêt à l\'embarquement, porte {g}.',
+           'Dernier appel pour le vol SkyPort {f} à destination de {city}, porte {g}.',
+           'Bienvenue à {city} !', 'L\'embarquement est terminé.'),
+    'es': ('es-ES-ElviraNeural', 'El vuelo SkyPort {f} con destino a {city} embarca por la puerta {g}.',
+           'Última llamada para el vuelo SkyPort {f} con destino a {city}, puerta {g}.',
+           '¡Bienvenidos a {city}!', 'El embarque ha finalizado.'),
+    'it': ('it-IT-ElsaNeural', 'Il volo SkyPort {f} per {city} è in imbarco al gate {g}.',
+           'Ultima chiamata per il volo SkyPort {f} per {city}, gate {g}.',
+           'Benvenuti a {city}!', 'L\'imbarco è chiuso.'),
+    'ja': ('ja-JP-NanamiNeural', 'スカイポート{f}便、{city}行きは、ただいま{g}番ゲートにてご搭乗を開始しております。',
+           'スカイポート{f}便、{city}行き、最終案内です。{g}番ゲートへどうぞ。',
+           '{city}へようこそ。', '搭乗を締め切りました。'),
+    'nl': ('nl-NL-FennaNeural', 'SkyPort-vlucht {f} naar {city} is gereed voor het instappen bij gate {g}.',
+           'Laatste oproep voor SkyPort-vlucht {f} naar {city}, gate {g}.',
+           'Welkom in {city}!', 'Het instappen is gesloten.'),
+    'zh': ('zh-CN-XiaoxiaoNeural', '前往{city}的SkyPort {f}航班，现在开始在{g}号登机口登机。',
+           '前往{city}的SkyPort {f}航班，最后登机广播，请尽快前往{g}号登机口。',
+           '欢迎来到{city}！', '登机已经结束。'),
+    'ko': ('ko-KR-SunHiNeural', '{city}행 스카이포트 {f}편, 지금 {g}번 게이트에서 탑승을 시작합니다.',
+           '{city}행 스카이포트 {f}편 마지막 탑승 안내입니다. {g}번 게이트로 와 주십시오.',
+           '{city}에 오신 것을 환영합니다.', '탑승이 마감되었습니다.'),
+    'ar': ('ar-AE-FatimaNeural', 'رحلة سكاي بورت رقم {f} المتجهة إلى {city} جاهزة للصعود من البوابة {g}.',
+           'النداء الأخير لرحلة سكاي بورت {f} إلى {city}، البوابة {g}.',
+           'مرحباً بكم في {city}!', 'تم إغلاق الصعود.'),
+    'tr': ('tr-TR-EmelNeural', 'İstanbul\'a giden SkyPort {f} sefer sayılı uçuşun yolcuları {g} numaralı kapıdan uçağa alınıyor.',
+           'İstanbul\'a giden SkyPort {f} uçuşu için son çağrı, kapı {g}.',
+           'İstanbul\'a hoş geldiniz!', 'Uçağa biniş tamamlandı.'),
+    'zh-tw': ('zh-TW-HsiaoChenNeural', '搭乘SkyPort {f}班機前往{city}的旅客，請至{g}號登機門登機。',
+              'SkyPort {f}班機前往{city}，最後登機廣播，請盡速前往{g}號登機門。',
+              '歡迎來到{city}！', '登機已經結束。'),
+    'de': ('de-DE-TanjaNeural', 'SkyPort-Flug {f} nach {city} ist jetzt zum Einsteigen bereit, Gate {g}.',
+           'Letzter Aufruf für SkyPort-Flug {f} nach {city}, Gate {g}.',
+           'Willkommen in {city}!', 'Boarding beendet.'),
+    'yue': ('zh-HK-HiuGaaiNeural', '前往{city}嘅SkyPort {f}班機，而家喺{g}號閘口登機。',
+            '{city}SkyPort {f}班機最後召集，請到{g}號閘口。',
+            '歡迎嚟到{city}！', '登機已經結束。'),
+    'th': ('th-TH-NiwatNeural',   # PremwadeeNeural refuses some of these lines (ConnectionClosedBeforeAudio)
+            'เที่ยวบินสกายพอร์ต {f} ไป{city} ขณะนี้เปิดให้ขึ้นเครื่องที่ประตู {g}',
+           'ประกาศเรียกครั้งสุดท้าย เที่ยวบินสกายพอร์ต {f} ไป{city} ประตู {g}',
+           'ยินดีต้อนรับสู่{city}', 'ปิดการขึ้นเครื่องแล้ว'),
+    'ms': ('ms-MY-YasminNeural', 'Penerbangan SkyPort {f} ke {city} kini sedia untuk menaiki pesawat di pintu {g}.',
+           'Panggilan terakhir untuk penerbangan SkyPort {f} ke {city}, pintu {g}.',
+           'Selamat datang!', 'Pintu pesawat ditutup.'),
+    'el': ('el-GR-AthinaNeural', 'Η πτήση SkyPort {f} προς Αθήνα επιβιβάζεται από την έξοδο {g}.',
+           'Τελευταία κλήση για την πτήση SkyPort {f} προς Αθήνα, έξοδος {g}.',
+           'Καλώς ήρθατε στην Αθήνα!', 'Η επιβίβαση ολοκληρώθηκε.'),
+    'vi': ('vi-VN-HoaiMyNeural', 'Chuyến bay SkyPort {f} đi {city} đang mời hành khách lên máy bay tại cửa số {g}.',
+           'Chuyến bay SkyPort {f} đi {city} sắp đóng cửa, mời quý khách đến ngay cửa số {g}.',
+           'Chào mừng đến {city}!', 'Hết giờ lên máy bay.'),
+    'pt': ('pt-PT-RaquelNeural', 'O voo SkyPort {f} com destino a {city} está em embarque na porta {g}.',
+           'Última chamada para o voo SkyPort {f} com destino a {city}, porta {g}.',
+           'Bem-vindos a {city}!', 'O embarque está encerrado.'),
+}
+# Backup voice per language (same language, other speaker), used when the main voice refuses a line.
+LOCAL_BACKUP = {'fr': 'fr-FR-YvesNeural', 'es': 'es-ES-XimenaNeural', 'it': 'it-IT-IsabellaNeural', 'ja': 'ja-JP-KeitaNeural',
+                'nl': 'nl-NL-ColetteNeural', 'zh': 'zh-CN-XiaoyiNeural', 'ko': 'ko-KR-InJoonNeural', 'ar': 'ar-AE-HamdanNeural',
+                'tr': 'tr-TR-AhmetNeural', 'zh-tw': 'zh-TW-HsiaoYuNeural', 'de': 'de-DE-ChristophNeural', 'yue': 'zh-HK-HiuMaanNeural',
+                'th': 'th-TH-PremwadeeNeural', 'ms': 'ms-MY-OsmanNeural', 'el': 'el-GR-NestorasNeural', 'pt': 'pt-PT-DuarteNeural',
+                'vi': 'vi-VN-NamMinhNeural'}
+# theme -> (language, city name in that language). English-speaking cities: English only, in a local accent.
+WORLD_LOCAL = {
+    'paris': ('fr', 'Paris'), 'madrid': ('es', 'Madrid'), 'tokyo': ('ja', '東京'), 'rome': ('it', 'Roma'),
+    'milan': ('it', 'Milano'), 'newyork': ('en-US', None), 'amsterdam': ('nl', 'Amsterdam'), 'barcelona': ('es', 'Barcelona'),
+    'singapore': ('zh', '新加坡'), 'seoul': ('ko', '서울'), 'osaka': ('ja', '大阪'), 'dubai': ('ar', 'دبي'),
+    'losangeles': ('en-US', None), 'istanbul': ('tr', 'İstanbul'), 'taipei': ('zh-tw', '台北'), 'berlin': ('de', 'Berlin'),
+    'hongkong': ('yue', '香港'), 'london': ('en-GB', None), 'kyoto': ('ja', '京都'), 'bangkok': ('th', 'กรุงเทพฯ'),
+    'orlando': ('en-US', None), 'munich': ('de', 'München'), 'florence': ('it', 'Firenze'), 'kualalumpur': ('ms', 'Kuala Lumpur'),
+    'athens': ('el', 'Αθήνα'), 'lisbon': ('pt', 'Lisboa'), 'lasvegas': ('en-US', None), 'sydney': ('en-AU', None),
+    'melbourne': ('en-AU', None), 'venice': ('it', 'Venezia'), 'danangw': ('vi', 'Đà Nẵng'),
+}
+EN_ACCENT = {'en-US': ('en-US-AvaNeural', '-4%', '+0Hz'), 'en-GB': PA, 'en-AU': ('en-AU-NatashaNeural', '-4%', '+0Hz')}
+EN_DIGITS = 'oh one two three four five six seven eight nine'.split()
+# World terminal: the international crowd of the space bed, minus its rocket/shuttle lines.
+BABBLE_WORLD = [(v, '+0%', '+0Hz', {
+    'Excuse me, is this the queue for the shuttle?': 'Excuse me, is this the queue for gate twenty?',
+    'I love the view of the launch pad from here.': 'I love watching the planes take off from here.',
+    'Guarda, il razzo è già sulla rampa!': 'Guarda, il nostro aereo è già al gate!',
+}.get(t, t)) for v, t in BABBLE]
+
+def bilingual(en, local, voice):
+    """English then the local language, each levelled alone so both sit at the same loudness, one PA chain."""
+    a, b = norm_rms(tts(en, PA), -20), norm_rms(tts(local, voice), -20)
+    return pa_chain(np.concatenate([a, np.zeros(int(0.4 * SR)), b]))
+
+def build_world(manifest):
+    """World route (English stage): airline cabin/captain calls, terminal bed, and the airport's calls per city:
+    w-<kind>-<city> bilingual (English, then the local language) and wen-<kind>-<city> English only.
+    Crew lines reuse the English attendant recordings."""
+    print('World route: airport calls (bilingual + English only)')
+    uri = (ROOT / 'dist' / 'destinations.mjs').as_uri()
+    js = f"import('{uri}').then(m=>console.log(JSON.stringify(m.worldDestinations)))"
+    world = json.loads(subprocess.run(['node', '-e', js], capture_output=True, check=True, text=True, encoding='utf-8').stdout)
+    assert {d['theme'] for d in world} == set(WORLD_LOCAL), 'WORLD_LOCAL must cover every world city'
+    for d in world:
+        theme, digits, gate = d['theme'], d['flight'].replace('SP', '').strip(), d['gate']
+        city = d['name'].title()
+        f_en, g_en = ' '.join(EN_DIGITS[int(c)] for c in digits), number_words(int(gate))
+        en = (f'Attention please. SkyPort flight {f_en} to {city} is now boarding at gate {g_en}.',
+              f'Last call for SkyPort flight {f_en} to {city}, gate {g_en}.',
+              f'Welcome to {city}.', 'Boarding is closed.')
+        lang, local_city = WORLD_LOCAL[theme]
+        src_en = f'{PA[0]} neural voice (edge-tts), PA chime + ceiling speaker + hall reverb'
+        for kind, e in zip(('departure', 'lastcall', 'arrival', 'final'), en):
+            write(f'wen-{kind}-{theme}', pa_chain(tts(e, PA)), {'text': e, 'role': 'pa', 'lang': ['en'], 'source': src_en}, manifest)
+        if lang in EN_ACCENT:
+            voice = EN_ACCENT[lang]
+            for kind, e in zip(('departure', 'lastcall', 'arrival', 'final'), en):
+                write(f'w-{kind}-{theme}', pa_chain(tts(e, voice)), {'text': e, 'role': 'pa', 'lang': [lang], 'source': f'{voice[0]} neural voice (edge-tts), PA chain'}, manifest)
+            continue
+        v, *tpl = LOCAL[lang]
+        loc = [t.format(city=local_city, f=digits, g=gate) for t in tpl]
+        # The voice service intermittently refuses some lines for some voices (ConnectionClosedBeforeAudio).
+        # A city keeps one local voice: if the main voice refuses any of its lines, all four use the backup.
+        voice = (v, '+0%', '+0Hz')
+        try:
+            for l in loc:
+                tts(l, voice, tries=4)
+        except RuntimeError:
+            voice = (LOCAL_BACKUP[lang], '+0%', '+0Hz')
+            print('    backup voice', voice[0], 'for', theme)
+            v = voice[0]
+        src = f'{PA[0]} + {v} neural voices (edge-tts), PA chime + ceiling speaker + hall reverb'
+        for kind, e, l in zip(('departure', 'lastcall', 'arrival', 'final'), en, loc):
+            write(f'w-{kind}-{theme}', bilingual(e, l, voice), {'text': f'{e} {l}', 'role': 'pa', 'lang': ['en', lang], 'source': src}, manifest)
+    print('World route: cabin, captain, terminal bed')
+    cab = 'Cabin crew, prepare for takeoff. Please fasten your seatbelts.'
+    cabin_voice = pa_chain(tts(cab, PA), with_chime=False)
+    sb = seatbelt()
+    cabin = np.zeros((int(0.9 * SR) + len(cabin_voice), 2))
+    cabin[:len(sb)] += sb * 0.7
+    cabin[int(0.9 * SR):] += cabin_voice
+    write('w-cabin', norm_rms(cabin, -17, -1), {'text': cab, 'role': 'pa', 'source': f'{PA[0]} neural voice, seat-belt chime'}, manifest)
+    capt = 'Cabin crew, seats for takeoff.'
+    tk = np.zeros((int(3.2 * SR), 2))
+    place(tk, radio_chain(tts(capt, CONTROL)), 0.2)
+    write('w-takeoff', norm_rms(trim(tk, 0.001), -15, -1), {'text': capt, 'role': 'pa', 'source': f'{CONTROL[0]} neural voice, radio processed'}, manifest)
+    write('w-ambience', build_ambience(BABBLE_WORLD), {'role': 'bed', 'source': 'Procedural terminal ambience: distant international chatter, footsteps, luggage, HVAC'}, manifest)
 
 # ----------------------------------------------------------------------------- voice chains
 
@@ -809,6 +954,7 @@ def main():
     write('music', build_music(), {'role': 'bed', 'source': 'Original procedural lounge bossa loop (104 BPM, F major)'}, manifest)
     write('ambience', build_ambience(), {'role': 'bed', 'source': 'Procedural terminal ambience: distant multilingual chatter, footsteps, luggage, HVAC'}, manifest)
     build_vietnam(manifest)   # last, so the space-route clips above keep their exact random sequence
+    build_world(manifest)
     (OUT / 'manifest.json').write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding='utf-8')
     keep = {m['file'] for m in manifest.values()} | {'manifest.json'}
     for f in OUT.iterdir():

@@ -165,10 +165,10 @@ function planeTakeoffScene(r,s){
  // flight panel
  r.rect(20,20,680,92,'#0c1434cc',20);r.stroke(20,20,680,92,'#5fe3ff55',2,20);
  r.text(`${d.flight}  →  ${d.title||d.name}`,44,50,22,'#ffffff','left','Barlow Condensed',800,330,1);
- r.text(`${s.boarded.length} HÀNH KHÁCH TRÊN MÁY BAY`,44,84,15,'#9fb5e6','left','Barlow Condensed',700,330,1.5);
+ r.text(str(s).onBoardN(s.boarded.length),44,84,15,'#9fb5e6','left','Barlow Condensed',700,330,1.5);
  r.text('SPEED',440,46,12,'#7f93c4','left','Barlow Condensed',700,0,1.5);r.text(`${speed} km/h`,440,76,26,P.gold,'left','Barlow Condensed',800,120);
- r.text('ALTITUDE',580,46,12,'#7f93c4','left','Barlow Condensed',700,0,1.5);r.text(`${Math.round(alt*3200).toLocaleString('vi-VN')} m`,580,76,26,P.cyan,'left','Barlow Condensed',800,110);
- if(alt>.8){const k=clamp((alt-.8)/.2);c.save();c.globalAlpha=k;r.pill(`✦ ĐANG BAY ĐẾN ${(d.title||d.name).toUpperCase()}`,110,1180,500,40,'#0c1434',P.cyan,16,'Be Vietnam Pro',800);c.restore()}
+ r.text('ALTITUDE',580,46,12,'#7f93c4','left','Barlow Condensed',700,0,1.5);r.text(`${Math.round(alt*3200).toLocaleString(s.tour==='vietnam'?'vi-VN':'en-US')} m`,580,76,26,P.cyan,'left','Barlow Condensed',800,110);
+ if(alt>.8){const k=clamp((alt-.8)/.2);c.save();c.globalAlpha=k;r.pill(str(s).flyingTo((d.title||d.name).toUpperCase()),110,1180,500,40,'#0c1434',P.cyan,16,'Be Vietnam Pro',800);c.restore()}
 }
 
 // ------------------------------------------------------------------ Vietnam route: arrival card (6.5 s)
@@ -182,8 +182,8 @@ function cityArrivalScene(r,s){
  c.save();c.beginPath();c.roundRect(60,226,600,250,30);c.clip();scenery(r,T,60,226,600,250,t);c.fillStyle=r.lin(0,330,0,476,['#00000000','#00000066']);c.fillRect(60,330,600,146);c.restore();
  r.pill(S.arrived,92,252,150,34,P.gold,'#3a2a00',17,'Be Vietnam Pro',800);
  r.title(d.title||d.name,360,418,78,'#ffffff','#1b2340','center',540);
- r.text(d.province===d.title?'Việt Nam':`Thuộc ${d.province}`,360,500,16,'#8a90a6','center','Be Vietnam Pro',700,540);
- r.text(`Nổi bật: ${d.highlight}`,360,526,17,T.accent,'center','Be Vietnam Pro',800,560);
+ r.text(S.placeLine(d),360,500,16,'#8a90a6','center','Be Vietnam Pro',700,540);
+ r.text(S.highlight(d),360,526,17,T.accent,'center','Be Vietnam Pro',800,560);
  const sk=clamp((ms-1200)/200);if(sk>0){c.save();c.translate(560,300);c.rotate(-.25);const z=1+(1-sk)*1.5;c.scale(z,z);c.globalAlpha=sk;r.circle(0,0,60,'#fffaf0cc');c.strokeStyle='#d33a4f';c.lineWidth=5;c.beginPath();c.arc(0,0,58,0,Math.PI*2);c.stroke();c.lineWidth=2;c.beginPath();c.arc(0,0,50,0,Math.PI*2);c.stroke();r.text(S.passport,0,-24,12,'#d33a4f','center','Be Vietnam Pro',800,0,2);r.text(d.code,0,4,28,'#d33a4f','center','Barlow Condensed',800);r.text(S.flightN(s.round),0,30,11,'#d33a4f','center','Be Vietnam Pro',800,0,1);c.restore()}
  r.text(S.top,360,566,15,'#b08a2e','center','Be Vietnam Pro',800,0,2);
  const top=boardedList(r,s).sort((a,b)=>b.tier-a.tier||b.coins-a.coins||a.idx-b.idx).slice(0,3);

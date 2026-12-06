@@ -1,15 +1,15 @@
-import {CueQueue,cueForEvent,isVietnam} from './audio-rules.mjs';
+import {CueQueue,cueForEvent,isVietnam,isAirliner,tourOf} from './audio-rules.mjs';
 import {UI} from './i18n.mjs';
 
 // Bed levels per phase: [music, ambience, ambience low-pass Hz]
 const PHASE_MIX={boarding:[1,1,16000],lastcall:[1,1,16000],final:[.8,1,16000],cabin:[.5,.55,700],takeoff:[.12,0,400],arrival:[.85,.35,1200]};
 const EFFECT_FOR={ticket:'paper',stamp:'stamp',walk:'scan',gift:'gift',surprise:'gift',follow:'pop',takeoff:'launch'};
 // Vietnam route: airliner instead of rocket, Vietnamese terminal chatter.
-const effectFor=(type,s)=>type==='takeoff'&&isVietnam(s)?'jet':EFFECT_FOR[type];
-const ambienceFor=s=>isVietnam(s)?'vi-ambience':'ambience';
+const effectFor=(type,s)=>type==='takeoff'&&isAirliner(s)?'jet':EFFECT_FOR[type];
+const ambienceFor=s=>isVietnam(s)?'vi-ambience':tourOf(s)==='world'?'w-ambience':'ambience';
 
 export class AudioDirector {
- get ui(){return UI[isVietnam(this.state)?'vi':'en']}
+ get ui(){return UI[isAirliner(this.state)?'vi':'en']}
  constructor({onStatus=()=>{},getSettings=()=>({})}={}){
   this.onStatus=onStatus;this.getSettings=getSettings;this.queue=new CueQueue();this.enabled=false;this.state=null;this.round=0;this.token=0;this.playing=null;
   this.buffers=new Map();this.activeEffects=new Set();this.id=crypto.randomUUID();this.manifest={};this.beds=null;
@@ -54,7 +54,8 @@ export class AudioDirector {
   const speech=this.getSettings().speech!==false;
   // A more important announcement (next phase) interrupts the one still ringing. Cancel first so the
   // effects below are not cancelled with it.
-  const cue=cueForEvent(e,s);
+  // Browser-voice mode reads clip text with one voice, so it keeps the Vietnamese calls instead of bilingual ones.
+  const st=this.getSettings(),cue=cueForEvent(e,s,{bilingual:st.bilingual!==false&&st.voice!=='browser'});
   // A held call (final boarding) always finishes; only the countdown may cut it. The next cue waits in the queue.
   const held=this.playing?.hold&&cue?.priority<120;
   if(cue&&speech&&!held&&cue.priority>=80&&(this.playing?.priority??0)<cue.priority)this.cancel();

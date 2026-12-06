@@ -1,7 +1,13 @@
 // Maps game events to spoken cues. Clip ids must exist in audio/manifest.json (built by tools/build-audio.py).
 const pick=(list,seq=0)=>list[Math.abs(seq|0)%list.length];
 // Vietnam route: the same cues from the Vietnamese clip set (ids prefixed vi-); takeoff is the captain's call.
-export function cueForEvent(e,s){if(e.type==='ticket'&&e.passenger?.tier>0)return nameCue(e,s);const cue=baseCue(e,s);if(!cue||!isVietnam(s))return cue;return {...cue,id:cue.id==='countdown'?'vi-takeoff':'vi-'+cue.id}}
+// World route: English attendant (the space-route recordings), airline cabin/captain calls (w-cabin, w-takeoff),
+// and bilingual airport calls: English + the city's language (w-<kind>-<city>), or English only (wen-<kind>-<city>)
+// when the host turns bilingual calls off (opt.bilingual===false).
+const AIRPORT={newflight:'departure',lastcall:'lastcall',final:'final',arrival:'arrival'};
+export function cueForEvent(e,s,opt={}){if(e.type==='ticket'&&e.passenger?.tier>0)return nameCue(e,s);const cue=baseCue(e,s);if(!cue)return cue;const tour=tourOf(s);
+ if(tour==='world'){if(AIRPORT[e.type])return {...cue,id:`${opt.bilingual===false?'wen':'w'}-${AIRPORT[e.type]}-${s.destination.theme}`};if(e.type==='cabin')return {...cue,id:'w-cabin'};if(e.type==='takeoff')return {...cue,id:'w-takeoff'};return cue}
+ if(tour!=='vietnam')return cue;return {...cue,id:cue.id==='countdown'?'vi-takeoff':'vi-'+cue.id}}
 // Priority passengers (gift upgrade) are greeted by name at the desk. Names cannot be pre-recorded, so the
 // line is spoken by a browser voice of the route's language; without one, the recorded class greeting plays.
 const TIER_SAY={vi:['','phổ thông đặc biệt','hạng thương gia','hạng nhất'],en:['','Premium','Business class','First class']};
@@ -9,7 +15,11 @@ export function spokenName(name){const n=String(name||'').normalize('NFC').repla
 export function nameCue(e,s){const vi=isVietnam(s),tier=Math.min(3,e.passenger.tier),name=spokenName(e.passenger.name);
  const speak=vi?(name?`Chào mừng ${name}, khách ${TIER_SAY.vi[tier]}!`:`Chào mừng khách ${TIER_SAY.vi[tier]}!`):(name?`Welcome aboard, ${name}! ${TIER_SAY.en[tier]}.`:`Welcome aboard! ${TIER_SAY.en[tier]}.`);
  return {id:(vi?'vi-':'')+['','premium','business','first'][tier],speak,lang:vi?'vi':'en',priority:30,ttl:3500,group:'attendant',always:true}}
-export const isVietnam=s=>s?.tour==='vietnam'||s?.destination?.tour==='vietnam';
+export const tourOf=s=>s?.tour||s?.destination?.tour;
+// Vietnamese voices: Vietnam route only (the World route speaks English).
+export const isVietnam=s=>tourOf(s)==='vietnam';
+// Airliner sound world (jet takeoff): Vietnam and World routes.
+export const isAirliner=s=>{const t=tourOf(s);return t==='vietnam'||t==='world'};
 function baseCue(e,s){
  const destination=s.destination.theme;
  if(e.type==='ticket'){const p=s.users.find(p=>p.id===e.passenger.id);return {id:p?.trips?'frequent':pick(['passport','passport-2'],e.seq),priority:20,ttl:2600,group:'attendant'}}

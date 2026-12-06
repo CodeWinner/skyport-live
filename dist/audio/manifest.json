@@ -1364,5 +1364,2601 @@
     "source": "Procedural terminal ambience: distant Vietnamese chatter, footsteps, luggage, HVAC",
     "file": "vi-ambience.wav",
     "duration": 48.0
+  },
+  "wen-departure-paris": {
+    "text": "Attention please. SkyPort flight eight oh one to Paris is now boarding at gate twenty-one.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-departure-paris.mp3",
+    "duration": 10.439388
+  },
+  "wen-lastcall-paris": {
+    "text": "Last call for SkyPort flight eight oh one to Paris, gate twenty-one.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-lastcall-paris.mp3",
+    "duration": 8.725533
+  },
+  "wen-arrival-paris": {
+    "text": "Welcome to Paris.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-arrival-paris.mp3",
+    "duration": 5.543016
+  },
+  "wen-final-paris": {
+    "text": "Boarding is closed.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-final-paris.mp3",
+    "duration": 5.579093
+  },
+  "w-departure-paris": {
+    "text": "Attention please. SkyPort flight eight oh one to Paris is now boarding at gate twenty-one. Le vol SkyPort 801 à destination de Paris est prêt à l'embarquement, porte 21.",
+    "role": "pa",
+    "lang": [
+      "en",
+      "fr"
+    ],
+    "source": "en-GB-SoniaNeural + fr-FR-YvetteNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-departure-paris.mp3",
+    "duration": 15.821701
+  },
+  "w-lastcall-paris": {
+    "text": "Last call for SkyPort flight eight oh one to Paris, gate twenty-one. Dernier appel pour le vol SkyPort 801 à destination de Paris, porte 21.",
+    "role": "pa",
+    "lang": [
+      "en",
+      "fr"
+    ],
+    "source": "en-GB-SoniaNeural + fr-FR-YvetteNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-lastcall-paris.mp3",
+    "duration": 13.942857
+  },
+  "w-arrival-paris": {
+    "text": "Welcome to Paris. Bienvenue à Paris !",
+    "role": "pa",
+    "lang": [
+      "en",
+      "fr"
+    ],
+    "source": "en-GB-SoniaNeural + fr-FR-YvetteNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-arrival-paris.mp3",
+    "duration": 7.053379
+  },
+  "w-final-paris": {
+    "text": "Boarding is closed. L'embarquement est terminé.",
+    "role": "pa",
+    "lang": [
+      "en",
+      "fr"
+    ],
+    "source": "en-GB-SoniaNeural + fr-FR-YvetteNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-final-paris.mp3",
+    "duration": 7.282426
+  },
+  "wen-departure-madrid": {
+    "text": "Attention please. SkyPort flight eight oh three to Madrid is now boarding at gate twenty-two.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-departure-madrid.mp3",
+    "duration": 10.507959
+  },
+  "wen-lastcall-madrid": {
+    "text": "Last call for SkyPort flight eight oh three to Madrid, gate twenty-two.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-lastcall-madrid.mp3",
+    "duration": 8.974785
+  },
+  "wen-arrival-madrid": {
+    "text": "Welcome to Madrid.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-arrival-madrid.mp3",
+    "duration": 5.678821
+  },
+  "wen-final-madrid": {
+    "text": "Boarding is closed.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-final-madrid.mp3",
+    "duration": 5.579093
+  },
+  "w-departure-madrid": {
+    "text": "Attention please. SkyPort flight eight oh three to Madrid is now boarding at gate twenty-two. El vuelo SkyPort 803 con destino a Madrid embarca por la puerta 22.",
+    "role": "pa",
+    "lang": [
+      "en",
+      "es"
+    ],
+    "source": "en-GB-SoniaNeural + es-ES-ElviraNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-departure-madrid.mp3",
+    "duration": 15.429728
+  },
+  "w-lastcall-madrid": {
+    "text": "Last call for SkyPort flight eight oh three to Madrid, gate twenty-two. Última llamada para el vuelo SkyPort 803 con destino a Madrid, puerta 22.",
+    "role": "pa",
+    "lang": [
+      "en",
+      "es"
+    ],
+    "source": "en-GB-SoniaNeural + es-ES-ElviraNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-lastcall-madrid.mp3",
+    "duration": 14.421837
+  },
+  "w-arrival-madrid": {
+    "text": "Welcome to Madrid. ¡Bienvenidos a Madrid!",
+    "role": "pa",
+    "lang": [
+      "en",
+      "es"
+    ],
+    "source": "en-GB-SoniaNeural + es-ES-ElviraNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-arrival-madrid.mp3",
+    "duration": 7.335941
+  },
+  "w-final-madrid": {
+    "text": "Boarding is closed. El embarque ha finalizado.",
+    "role": "pa",
+    "lang": [
+      "en",
+      "es"
+    ],
+    "source": "en-GB-SoniaNeural + es-ES-ElviraNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-final-madrid.mp3",
+    "duration": 7.459388
+  },
+  "wen-departure-tokyo": {
+    "text": "Attention please. SkyPort flight eight oh five to Tokyo is now boarding at gate twenty-three.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-departure-tokyo.mp3",
+    "duration": 10.740544
+  },
+  "wen-lastcall-tokyo": {
+    "text": "Last call for SkyPort flight eight oh five to Tokyo, gate twenty-three.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-lastcall-tokyo.mp3",
+    "duration": 8.931723
+  },
+  "wen-arrival-tokyo": {
+    "text": "Welcome to Tokyo.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-arrival-tokyo.mp3",
+    "duration": 5.78746
+  },
+  "wen-final-tokyo": {
+    "text": "Boarding is closed.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-final-tokyo.mp3",
+    "duration": 5.579093
+  },
+  "w-departure-tokyo": {
+    "text": "Attention please. SkyPort flight eight oh five to Tokyo is now boarding at gate twenty-three. スカイポート805便、東京行きは、ただいま23番ゲートにてご搭乗を開始しております。",
+    "role": "pa",
+    "lang": [
+      "en",
+      "ja"
+    ],
+    "source": "en-GB-SoniaNeural + ja-JP-NanamiNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-departure-tokyo.mp3",
+    "duration": 18.152744
+  },
+  "w-lastcall-tokyo": {
+    "text": "Last call for SkyPort flight eight oh five to Tokyo, gate twenty-three. スカイポート805便、東京行き、最終案内です。23番ゲートへどうぞ。",
+    "role": "pa",
+    "lang": [
+      "en",
+      "ja"
+    ],
+    "source": "en-GB-SoniaNeural + ja-JP-NanamiNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-lastcall-tokyo.mp3",
+    "duration": 16.826757
+  },
+  "w-arrival-tokyo": {
+    "text": "Welcome to Tokyo. 東京へようこそ。",
+    "role": "pa",
+    "lang": [
+      "en",
+      "ja"
+    ],
+    "source": "en-GB-SoniaNeural + ja-JP-NanamiNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-arrival-tokyo.mp3",
+    "duration": 7.530363
+  },
+  "w-final-tokyo": {
+    "text": "Boarding is closed. 搭乗を締め切りました。",
+    "role": "pa",
+    "lang": [
+      "en",
+      "ja"
+    ],
+    "source": "en-GB-SoniaNeural + ja-JP-NanamiNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-final-tokyo.mp3",
+    "duration": 7.691769
+  },
+  "wen-departure-rome": {
+    "text": "Attention please. SkyPort flight eight oh seven to Rome is now boarding at gate twenty-four.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-departure-rome.mp3",
+    "duration": 10.544671
+  },
+  "wen-lastcall-rome": {
+    "text": "Last call for SkyPort flight eight oh seven to Rome, gate twenty-four.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-lastcall-rome.mp3",
+    "duration": 8.815941
+  },
+  "wen-arrival-rome": {
+    "text": "Welcome to Rome.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-arrival-rome.mp3",
+    "duration": 5.598844
+  },
+  "wen-final-rome": {
+    "text": "Boarding is closed.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-final-rome.mp3",
+    "duration": 5.579093
+  },
+  "w-departure-rome": {
+    "text": "Attention please. SkyPort flight eight oh seven to Rome is now boarding at gate twenty-four. Il volo SkyPort 807 per Roma è in imbarco al gate 24.",
+    "role": "pa",
+    "lang": [
+      "en",
+      "it"
+    ],
+    "source": "en-GB-SoniaNeural + it-IT-ElsaNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-departure-rome.mp3",
+    "duration": 15.435034
+  },
+  "w-lastcall-rome": {
+    "text": "Last call for SkyPort flight eight oh seven to Rome, gate twenty-four. Ultima chiamata per il volo SkyPort 807 per Roma, gate 24.",
+    "role": "pa",
+    "lang": [
+      "en",
+      "it"
+    ],
+    "source": "en-GB-SoniaNeural + it-IT-ElsaNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-lastcall-rome.mp3",
+    "duration": 14.366032
+  },
+  "w-arrival-rome": {
+    "text": "Welcome to Rome. Benvenuti a Roma!",
+    "role": "pa",
+    "lang": [
+      "en",
+      "it"
+    ],
+    "source": "en-GB-SoniaNeural + it-IT-ElsaNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-arrival-rome.mp3",
+    "duration": 7.033265
+  },
+  "w-final-rome": {
+    "text": "Boarding is closed. L'imbarco è chiuso.",
+    "role": "pa",
+    "lang": [
+      "en",
+      "it"
+    ],
+    "source": "en-GB-SoniaNeural + it-IT-ElsaNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-final-rome.mp3",
+    "duration": 7.347098
+  },
+  "wen-departure-milan": {
+    "text": "Attention please. SkyPort flight eight oh nine to Milan is now boarding at gate twenty-five.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-departure-milan.mp3",
+    "duration": 10.547778
+  },
+  "wen-lastcall-milan": {
+    "text": "Last call for SkyPort flight eight oh nine to Milan, gate twenty-five.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-lastcall-milan.mp3",
+    "duration": 8.905624
+  },
+  "wen-arrival-milan": {
+    "text": "Welcome to Milan.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-arrival-milan.mp3",
+    "duration": 5.666054
+  },
+  "wen-final-milan": {
+    "text": "Boarding is closed.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-final-milan.mp3",
+    "duration": 5.579093
+  },
+  "w-departure-milan": {
+    "text": "Attention please. SkyPort flight eight oh nine to Milan is now boarding at gate twenty-five. Il volo SkyPort 809 per Milano è in imbarco al gate 25.",
+    "role": "pa",
+    "lang": [
+      "en",
+      "it"
+    ],
+    "source": "en-GB-SoniaNeural + it-IT-ElsaNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-departure-milan.mp3",
+    "duration": 15.436463
+  },
+  "w-lastcall-milan": {
+    "text": "Last call for SkyPort flight eight oh nine to Milan, gate twenty-five. Ultima chiamata per il volo SkyPort 809 per Milano, gate 25.",
+    "role": "pa",
+    "lang": [
+      "en",
+      "it"
+    ],
+    "source": "en-GB-SoniaNeural + it-IT-ElsaNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-lastcall-milan.mp3",
+    "duration": 14.560544
+  },
+  "w-arrival-milan": {
+    "text": "Welcome to Milan. Benvenuti a Milano!",
+    "role": "pa",
+    "lang": [
+      "en",
+      "it"
+    ],
+    "source": "en-GB-SoniaNeural + it-IT-ElsaNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-arrival-milan.mp3",
+    "duration": 7.438503
+  },
+  "w-final-milan": {
+    "text": "Boarding is closed. L'imbarco è chiuso.",
+    "role": "pa",
+    "lang": [
+      "en",
+      "it"
+    ],
+    "source": "en-GB-SoniaNeural + it-IT-ElsaNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-final-milan.mp3",
+    "duration": 7.347098
+  },
+  "wen-departure-newyork": {
+    "text": "Attention please. SkyPort flight eight one one to New York is now boarding at gate twenty-six.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-departure-newyork.mp3",
+    "duration": 10.619546
+  },
+  "wen-lastcall-newyork": {
+    "text": "Last call for SkyPort flight eight one one to New York, gate twenty-six.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-lastcall-newyork.mp3",
+    "duration": 8.83449
+  },
+  "wen-arrival-newyork": {
+    "text": "Welcome to New York.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-arrival-newyork.mp3",
+    "duration": 5.73161
+  },
+  "wen-final-newyork": {
+    "text": "Boarding is closed.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-final-newyork.mp3",
+    "duration": 5.579093
+  },
+  "w-departure-newyork": {
+    "text": "Attention please. SkyPort flight eight one one to New York is now boarding at gate twenty-six.",
+    "role": "pa",
+    "lang": [
+      "en-US"
+    ],
+    "source": "en-US-AvaNeural neural voice (edge-tts), PA chain",
+    "file": "w-departure-newyork.mp3",
+    "duration": 10.401746
+  },
+  "w-lastcall-newyork": {
+    "text": "Last call for SkyPort flight eight one one to New York, gate twenty-six.",
+    "role": "pa",
+    "lang": [
+      "en-US"
+    ],
+    "source": "en-US-AvaNeural neural voice (edge-tts), PA chain",
+    "file": "w-lastcall-newyork.mp3",
+    "duration": 8.789297
+  },
+  "w-arrival-newyork": {
+    "text": "Welcome to New York.",
+    "role": "pa",
+    "lang": [
+      "en-US"
+    ],
+    "source": "en-US-AvaNeural neural voice (edge-tts), PA chain",
+    "file": "w-arrival-newyork.mp3",
+    "duration": 5.424785
+  },
+  "w-final-newyork": {
+    "text": "Boarding is closed.",
+    "role": "pa",
+    "lang": [
+      "en-US"
+    ],
+    "source": "en-US-AvaNeural neural voice (edge-tts), PA chain",
+    "file": "w-final-newyork.mp3",
+    "duration": 5.324739
+  },
+  "wen-departure-amsterdam": {
+    "text": "Attention please. SkyPort flight eight one three to Amsterdam is now boarding at gate twenty-seven.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-departure-amsterdam.mp3",
+    "duration": 10.93195
+  },
+  "wen-lastcall-amsterdam": {
+    "text": "Last call for SkyPort flight eight one three to Amsterdam, gate twenty-seven.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-lastcall-amsterdam.mp3",
+    "duration": 9.172426
+  },
+  "wen-arrival-amsterdam": {
+    "text": "Welcome to Amsterdam.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-arrival-amsterdam.mp3",
+    "duration": 5.78898
+  },
+  "wen-final-amsterdam": {
+    "text": "Boarding is closed.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-final-amsterdam.mp3",
+    "duration": 5.579093
+  },
+  "w-departure-amsterdam": {
+    "text": "Attention please. SkyPort flight eight one three to Amsterdam is now boarding at gate twenty-seven. SkyPort-vlucht 813 naar Amsterdam is gereed voor het instappen bij gate 27.",
+    "role": "pa",
+    "lang": [
+      "en",
+      "nl"
+    ],
+    "source": "en-GB-SoniaNeural + nl-NL-FennaNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-departure-amsterdam.mp3",
+    "duration": 16.900884
+  },
+  "w-lastcall-amsterdam": {
+    "text": "Last call for SkyPort flight eight one three to Amsterdam, gate twenty-seven. Laatste oproep voor SkyPort-vlucht 813 naar Amsterdam, gate 27.",
+    "role": "pa",
+    "lang": [
+      "en",
+      "nl"
+    ],
+    "source": "en-GB-SoniaNeural + nl-NL-FennaNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-lastcall-amsterdam.mp3",
+    "duration": 15.125896
+  },
+  "w-arrival-amsterdam": {
+    "text": "Welcome to Amsterdam. Welkom in Amsterdam!",
+    "role": "pa",
+    "lang": [
+      "en",
+      "nl"
+    ],
+    "source": "en-GB-SoniaNeural + nl-NL-FennaNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-arrival-amsterdam.mp3",
+    "duration": 7.772585
+  },
+  "w-final-amsterdam": {
+    "text": "Boarding is closed. Het instappen is gesloten.",
+    "role": "pa",
+    "lang": [
+      "en",
+      "nl"
+    ],
+    "source": "en-GB-SoniaNeural + nl-NL-FennaNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-final-amsterdam.mp3",
+    "duration": 7.79424
+  },
+  "wen-departure-barcelona": {
+    "text": "Attention please. SkyPort flight eight one five to Barcelona is now boarding at gate twenty-eight.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-departure-barcelona.mp3",
+    "duration": 10.878095
+  },
+  "wen-lastcall-barcelona": {
+    "text": "Last call for SkyPort flight eight one five to Barcelona, gate twenty-eight.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-lastcall-barcelona.mp3",
+    "duration": 9.148798
+  },
+  "wen-arrival-barcelona": {
+    "text": "Welcome to Barcelona.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-arrival-barcelona.mp3",
+    "duration": 6.030181
+  },
+  "wen-final-barcelona": {
+    "text": "Boarding is closed.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-final-barcelona.mp3",
+    "duration": 5.579093
+  },
+  "w-departure-barcelona": {
+    "text": "Attention please. SkyPort flight eight one five to Barcelona is now boarding at gate twenty-eight. El vuelo SkyPort 815 con destino a Barcelona embarca por la puerta 28.",
+    "role": "pa",
+    "lang": [
+      "en",
+      "es"
+    ],
+    "source": "en-GB-SoniaNeural + es-ES-ElviraNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-departure-barcelona.mp3",
+    "duration": 16.204036
+  },
+  "w-lastcall-barcelona": {
+    "text": "Last call for SkyPort flight eight one five to Barcelona, gate twenty-eight. Última llamada para el vuelo SkyPort 815 con destino a Barcelona, puerta 28.",
+    "role": "pa",
+    "lang": [
+      "en",
+      "es"
+    ],
+    "source": "en-GB-SoniaNeural + es-ES-ElviraNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-lastcall-barcelona.mp3",
+    "duration": 14.762676
+  },
+  "w-arrival-barcelona": {
+    "text": "Welcome to Barcelona. ¡Bienvenidos a Barcelona!",
+    "role": "pa",
+    "lang": [
+      "en",
+      "es"
+    ],
+    "source": "en-GB-SoniaNeural + es-ES-ElviraNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-arrival-barcelona.mp3",
+    "duration": 7.802449
+  },
+  "w-final-barcelona": {
+    "text": "Boarding is closed. El embarque ha finalizado.",
+    "role": "pa",
+    "lang": [
+      "en",
+      "es"
+    ],
+    "source": "en-GB-SoniaNeural + es-ES-ElviraNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-final-barcelona.mp3",
+    "duration": 7.459388
+  },
+  "wen-departure-singapore": {
+    "text": "Attention please. SkyPort flight eight one seven to Singapore is now boarding at gate twenty-nine.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-departure-singapore.mp3",
+    "duration": 10.941633
+  },
+  "wen-lastcall-singapore": {
+    "text": "Last call for SkyPort flight eight one seven to Singapore, gate twenty-nine.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-lastcall-singapore.mp3",
+    "duration": 9.308617
+  },
+  "wen-arrival-singapore": {
+    "text": "Welcome to Singapore.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-arrival-singapore.mp3",
+    "duration": 6.025329
+  },
+  "wen-final-singapore": {
+    "text": "Boarding is closed.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-final-singapore.mp3",
+    "duration": 5.579093
+  },
+  "w-departure-singapore": {
+    "text": "Attention please. SkyPort flight eight one seven to Singapore is now boarding at gate twenty-nine. 前往新加坡的SkyPort 817航班，现在开始在29号登机口登机。",
+    "role": "pa",
+    "lang": [
+      "en",
+      "zh"
+    ],
+    "source": "en-GB-SoniaNeural + zh-CN-XiaoxiaoNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-departure-singapore.mp3",
+    "duration": 17.355873
+  },
+  "w-lastcall-singapore": {
+    "text": "Last call for SkyPort flight eight one seven to Singapore, gate twenty-nine. 前往新加坡的SkyPort 817航班，最后登机广播，请尽快前往29号登机口。",
+    "role": "pa",
+    "lang": [
+      "en",
+      "zh"
+    ],
+    "source": "en-GB-SoniaNeural + zh-CN-XiaoxiaoNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-lastcall-singapore.mp3",
+    "duration": 16.962336
+  },
+  "w-arrival-singapore": {
+    "text": "Welcome to Singapore. 欢迎来到新加坡！",
+    "role": "pa",
+    "lang": [
+      "en",
+      "zh"
+    ],
+    "source": "en-GB-SoniaNeural + zh-CN-XiaoxiaoNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-arrival-singapore.mp3",
+    "duration": 7.796689
+  },
+  "w-final-singapore": {
+    "text": "Boarding is closed. 登机已经结束。",
+    "role": "pa",
+    "lang": [
+      "en",
+      "zh"
+    ],
+    "source": "en-GB-SoniaNeural + zh-CN-XiaoxiaoNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-final-singapore.mp3",
+    "duration": 7.523968
+  },
+  "wen-departure-seoul": {
+    "text": "Attention please. SkyPort flight eight one nine to Seoul is now boarding at gate thirty.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-departure-seoul.mp3",
+    "duration": 10.140726
+  },
+  "wen-lastcall-seoul": {
+    "text": "Last call for SkyPort flight eight one nine to Seoul, gate thirty.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-lastcall-seoul.mp3",
+    "duration": 8.491519
+  },
+  "wen-arrival-seoul": {
+    "text": "Welcome to Seoul.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-arrival-seoul.mp3",
+    "duration": 5.591247
+  },
+  "wen-final-seoul": {
+    "text": "Boarding is closed.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-final-seoul.mp3",
+    "duration": 5.579093
+  },
+  "w-departure-seoul": {
+    "text": "Attention please. SkyPort flight eight one nine to Seoul is now boarding at gate thirty. 서울행 스카이포트 819편, 지금 30번 게이트에서 탑승을 시작합니다.",
+    "role": "pa",
+    "lang": [
+      "en",
+      "ko"
+    ],
+    "source": "en-GB-SoniaNeural + ko-KR-SunHiNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-departure-seoul.mp3",
+    "duration": 16.209388
+  },
+  "w-lastcall-seoul": {
+    "text": "Last call for SkyPort flight eight one nine to Seoul, gate thirty. 서울행 스카이포트 819편 마지막 탑승 안내입니다. 30번 게이트로 와 주십시오.",
+    "role": "pa",
+    "lang": [
+      "en",
+      "ko"
+    ],
+    "source": "en-GB-SoniaNeural + ko-KR-SunHiNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-lastcall-seoul.mp3",
+    "duration": 15.509819
+  },
+  "w-arrival-seoul": {
+    "text": "Welcome to Seoul. 서울에 오신 것을 환영합니다.",
+    "role": "pa",
+    "lang": [
+      "en",
+      "ko"
+    ],
+    "source": "en-GB-SoniaNeural + ko-KR-SunHiNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-arrival-seoul.mp3",
+    "duration": 7.705442
+  },
+  "w-final-seoul": {
+    "text": "Boarding is closed. 탑승이 마감되었습니다.",
+    "role": "pa",
+    "lang": [
+      "en",
+      "ko"
+    ],
+    "source": "en-GB-SoniaNeural + ko-KR-SunHiNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-final-seoul.mp3",
+    "duration": 7.586553
+  },
+  "wen-departure-osaka": {
+    "text": "Attention please. SkyPort flight eight two one to Osaka is now boarding at gate thirty-one.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-departure-osaka.mp3",
+    "duration": 10.751995
+  },
+  "wen-lastcall-osaka": {
+    "text": "Last call for SkyPort flight eight two one to Osaka, gate thirty-one.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-lastcall-osaka.mp3",
+    "duration": 8.96619
+  },
+  "wen-arrival-osaka": {
+    "text": "Welcome to Osaka.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-arrival-osaka.mp3",
+    "duration": 5.782744
+  },
+  "wen-final-osaka": {
+    "text": "Boarding is closed.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-final-osaka.mp3",
+    "duration": 5.579093
+  },
+  "w-departure-osaka": {
+    "text": "Attention please. SkyPort flight eight two one to Osaka is now boarding at gate thirty-one. スカイポート821便、大阪行きは、ただいま31番ゲートにてご搭乗を開始しております。",
+    "role": "pa",
+    "lang": [
+      "en",
+      "ja"
+    ],
+    "source": "en-GB-SoniaNeural + ja-JP-NanamiNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-departure-osaka.mp3",
+    "duration": 18.944649
+  },
+  "w-lastcall-osaka": {
+    "text": "Last call for SkyPort flight eight two one to Osaka, gate thirty-one. スカイポート821便、大阪行き、最終案内です。31番ゲートへどうぞ。",
+    "role": "pa",
+    "lang": [
+      "en",
+      "ja"
+    ],
+    "source": "en-GB-SoniaNeural + ja-JP-NanamiNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-lastcall-osaka.mp3",
+    "duration": 17.374399
+  },
+  "w-arrival-osaka": {
+    "text": "Welcome to Osaka. 大阪へようこそ。",
+    "role": "pa",
+    "lang": [
+      "en",
+      "ja"
+    ],
+    "source": "en-GB-SoniaNeural + ja-JP-NanamiNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-arrival-osaka.mp3",
+    "duration": 7.604717
+  },
+  "w-final-osaka": {
+    "text": "Boarding is closed. 搭乗を締め切りました。",
+    "role": "pa",
+    "lang": [
+      "en",
+      "ja"
+    ],
+    "source": "en-GB-SoniaNeural + ja-JP-NanamiNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-final-osaka.mp3",
+    "duration": 7.691769
+  },
+  "wen-departure-dubai": {
+    "text": "Attention please. SkyPort flight eight two three to Dubai is now boarding at gate thirty-two.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-departure-dubai.mp3",
+    "duration": 10.541497
+  },
+  "wen-lastcall-dubai": {
+    "text": "Last call for SkyPort flight eight two three to Dubai, gate thirty-two.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-lastcall-dubai.mp3",
+    "duration": 8.946644
+  },
+  "wen-arrival-dubai": {
+    "text": "Welcome to Dubai.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-arrival-dubai.mp3",
+    "duration": 5.693333
+  },
+  "wen-final-dubai": {
+    "text": "Boarding is closed.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-final-dubai.mp3",
+    "duration": 5.579093
+  },
+  "w-departure-dubai": {
+    "text": "Attention please. SkyPort flight eight two three to Dubai is now boarding at gate thirty-two. رحلة سكاي بورت رقم 823 المتجهة إلى دبي جاهزة للصعود من البوابة 32.",
+    "role": "pa",
+    "lang": [
+      "en",
+      "ar"
+    ],
+    "source": "en-GB-SoniaNeural + ar-AE-FatimaNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-departure-dubai.mp3",
+    "duration": 19.651315
+  },
+  "w-lastcall-dubai": {
+    "text": "Last call for SkyPort flight eight two three to Dubai, gate thirty-two. النداء الأخير لرحلة سكاي بورت 823 إلى دبي، البوابة 32.",
+    "role": "pa",
+    "lang": [
+      "en",
+      "ar"
+    ],
+    "source": "en-GB-SoniaNeural + ar-AE-FatimaNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-lastcall-dubai.mp3",
+    "duration": 17.021247
+  },
+  "w-arrival-dubai": {
+    "text": "Welcome to Dubai. مرحباً بكم في دبي!",
+    "role": "pa",
+    "lang": [
+      "en",
+      "ar"
+    ],
+    "source": "en-GB-SoniaNeural + ar-AE-FatimaNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-arrival-dubai.mp3",
+    "duration": 7.585624
+  },
+  "w-final-dubai": {
+    "text": "Boarding is closed. تم إغلاق الصعود.",
+    "role": "pa",
+    "lang": [
+      "en",
+      "ar"
+    ],
+    "source": "en-GB-SoniaNeural + ar-AE-FatimaNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-final-dubai.mp3",
+    "duration": 7.669388
+  },
+  "wen-departure-losangeles": {
+    "text": "Attention please. SkyPort flight eight two five to Los Angeles is now boarding at gate thirty-three.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-departure-losangeles.mp3",
+    "duration": 11.258118
+  },
+  "wen-lastcall-losangeles": {
+    "text": "Last call for SkyPort flight eight two five to Los Angeles, gate thirty-three.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-lastcall-losangeles.mp3",
+    "duration": 9.402517
+  },
+  "wen-arrival-losangeles": {
+    "text": "Welcome to Los Angeles.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-arrival-losangeles.mp3",
+    "duration": 6.049161
+  },
+  "wen-final-losangeles": {
+    "text": "Boarding is closed.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-final-losangeles.mp3",
+    "duration": 5.579093
+  },
+  "w-departure-losangeles": {
+    "text": "Attention please. SkyPort flight eight two five to Los Angeles is now boarding at gate thirty-three.",
+    "role": "pa",
+    "lang": [
+      "en-US"
+    ],
+    "source": "en-US-AvaNeural neural voice (edge-tts), PA chain",
+    "file": "w-departure-losangeles.mp3",
+    "duration": 10.786009
+  },
+  "w-lastcall-losangeles": {
+    "text": "Last call for SkyPort flight eight two five to Los Angeles, gate thirty-three.",
+    "role": "pa",
+    "lang": [
+      "en-US"
+    ],
+    "source": "en-US-AvaNeural neural voice (edge-tts), PA chain",
+    "file": "w-lastcall-losangeles.mp3",
+    "duration": 9.486395
+  },
+  "w-arrival-losangeles": {
+    "text": "Welcome to Los Angeles.",
+    "role": "pa",
+    "lang": [
+      "en-US"
+    ],
+    "source": "en-US-AvaNeural neural voice (edge-tts), PA chain",
+    "file": "w-arrival-losangeles.mp3",
+    "duration": 5.878186
+  },
+  "w-final-losangeles": {
+    "text": "Boarding is closed.",
+    "role": "pa",
+    "lang": [
+      "en-US"
+    ],
+    "source": "en-US-AvaNeural neural voice (edge-tts), PA chain",
+    "file": "w-final-losangeles.mp3",
+    "duration": 5.324739
+  },
+  "wen-departure-istanbul": {
+    "text": "Attention please. SkyPort flight eight two seven to Istanbul is now boarding at gate thirty-four.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-departure-istanbul.mp3",
+    "duration": 10.928186
+  },
+  "wen-lastcall-istanbul": {
+    "text": "Last call for SkyPort flight eight two seven to Istanbul, gate thirty-four.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-lastcall-istanbul.mp3",
+    "duration": 9.196236
+  },
+  "wen-arrival-istanbul": {
+    "text": "Welcome to Istanbul.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-arrival-istanbul.mp3",
+    "duration": 5.851723
+  },
+  "wen-final-istanbul": {
+    "text": "Boarding is closed.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-final-istanbul.mp3",
+    "duration": 5.579093
+  },
+  "w-departure-istanbul": {
+    "text": "Attention please. SkyPort flight eight two seven to Istanbul is now boarding at gate thirty-four. İstanbul'a giden SkyPort 827 sefer sayılı uçuşun yolcuları 34 numaralı kapıdan uçağa alınıyor.",
+    "role": "pa",
+    "lang": [
+      "en",
+      "tr"
+    ],
+    "source": "en-GB-SoniaNeural + tr-TR-EmelNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-departure-istanbul.mp3",
+    "duration": 17.730612
+  },
+  "w-lastcall-istanbul": {
+    "text": "Last call for SkyPort flight eight two seven to Istanbul, gate thirty-four. İstanbul'a giden SkyPort 827 uçuşu için son çağrı, kapı 34.",
+    "role": "pa",
+    "lang": [
+      "en",
+      "tr"
+    ],
+    "source": "en-GB-SoniaNeural + tr-TR-EmelNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-lastcall-istanbul.mp3",
+    "duration": 14.857256
+  },
+  "w-arrival-istanbul": {
+    "text": "Welcome to Istanbul. İstanbul'a hoş geldiniz!",
+    "role": "pa",
+    "lang": [
+      "en",
+      "tr"
+    ],
+    "source": "en-GB-SoniaNeural + tr-TR-EmelNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-arrival-istanbul.mp3",
+    "duration": 7.693583
+  },
+  "w-final-istanbul": {
+    "text": "Boarding is closed. Uçağa biniş tamamlandı.",
+    "role": "pa",
+    "lang": [
+      "en",
+      "tr"
+    ],
+    "source": "en-GB-SoniaNeural + tr-TR-EmelNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-final-istanbul.mp3",
+    "duration": 7.423537
+  },
+  "wen-departure-taipei": {
+    "text": "Attention please. SkyPort flight eight two nine to Taipei is now boarding at gate thirty-five.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-departure-taipei.mp3",
+    "duration": 10.771542
+  },
+  "wen-lastcall-taipei": {
+    "text": "Last call for SkyPort flight eight two nine to Taipei, gate thirty-five.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-lastcall-taipei.mp3",
+    "duration": 9.00576
+  },
+  "wen-arrival-taipei": {
+    "text": "Welcome to Taipei.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-arrival-taipei.mp3",
+    "duration": 5.750839
+  },
+  "wen-final-taipei": {
+    "text": "Boarding is closed.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-final-taipei.mp3",
+    "duration": 5.579093
+  },
+  "w-departure-taipei": {
+    "text": "Attention please. SkyPort flight eight two nine to Taipei is now boarding at gate thirty-five. 搭乘SkyPort 829班機前往台北的旅客，請至35號登機門登機。",
+    "role": "pa",
+    "lang": [
+      "en",
+      "zh-tw"
+    ],
+    "source": "en-GB-SoniaNeural + zh-TW-HsiaoChenNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-departure-taipei.mp3",
+    "duration": 17.333379
+  },
+  "w-lastcall-taipei": {
+    "text": "Last call for SkyPort flight eight two nine to Taipei, gate thirty-five. SkyPort 829班機前往台北，最後登機廣播，請盡速前往35號登機門。",
+    "role": "pa",
+    "lang": [
+      "en",
+      "zh-tw"
+    ],
+    "source": "en-GB-SoniaNeural + zh-TW-HsiaoChenNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-lastcall-taipei.mp3",
+    "duration": 16.762721
+  },
+  "w-arrival-taipei": {
+    "text": "Welcome to Taipei. 歡迎來到台北！",
+    "role": "pa",
+    "lang": [
+      "en",
+      "zh-tw"
+    ],
+    "source": "en-GB-SoniaNeural + zh-TW-HsiaoChenNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-arrival-taipei.mp3",
+    "duration": 7.482721
+  },
+  "w-final-taipei": {
+    "text": "Boarding is closed. 登機已經結束。",
+    "role": "pa",
+    "lang": [
+      "en",
+      "zh-tw"
+    ],
+    "source": "en-GB-SoniaNeural + zh-TW-HsiaoChenNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-final-taipei.mp3",
+    "duration": 7.537302
+  },
+  "wen-departure-berlin": {
+    "text": "Attention please. SkyPort flight eight three one to Berlin is now boarding at gate thirty-six.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-departure-berlin.mp3",
+    "duration": 10.458005
+  },
+  "wen-lastcall-berlin": {
+    "text": "Last call for SkyPort flight eight three one to Berlin, gate thirty-six.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-lastcall-berlin.mp3",
+    "duration": 8.905737
+  },
+  "wen-arrival-berlin": {
+    "text": "Welcome to Berlin.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-arrival-berlin.mp3",
+    "duration": 5.819569
+  },
+  "wen-final-berlin": {
+    "text": "Boarding is closed.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-final-berlin.mp3",
+    "duration": 5.579093
+  },
+  "w-departure-berlin": {
+    "text": "Attention please. SkyPort flight eight three one to Berlin is now boarding at gate thirty-six. SkyPort-Flug 831 nach Berlin ist jetzt zum Einsteigen bereit, Gate 36.",
+    "role": "pa",
+    "lang": [
+      "en",
+      "de"
+    ],
+    "source": "en-GB-SoniaNeural + de-DE-TanjaNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-departure-berlin.mp3",
+    "duration": 18.608776
+  },
+  "w-lastcall-berlin": {
+    "text": "Last call for SkyPort flight eight three one to Berlin, gate thirty-six. Letzter Aufruf für SkyPort-Flug 831 nach Berlin, Gate 36.",
+    "role": "pa",
+    "lang": [
+      "en",
+      "de"
+    ],
+    "source": "en-GB-SoniaNeural + de-DE-TanjaNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-lastcall-berlin.mp3",
+    "duration": 16.353855
+  },
+  "w-arrival-berlin": {
+    "text": "Welcome to Berlin. Willkommen in Berlin!",
+    "role": "pa",
+    "lang": [
+      "en",
+      "de"
+    ],
+    "source": "en-GB-SoniaNeural + de-DE-TanjaNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-arrival-berlin.mp3",
+    "duration": 7.598163
+  },
+  "w-final-berlin": {
+    "text": "Boarding is closed. Boarding beendet.",
+    "role": "pa",
+    "lang": [
+      "en",
+      "de"
+    ],
+    "source": "en-GB-SoniaNeural + de-DE-TanjaNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-final-berlin.mp3",
+    "duration": 7.308277
+  },
+  "wen-departure-hongkong": {
+    "text": "Attention please. SkyPort flight eight three three to Hong Kong is now boarding at gate thirty-seven.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-departure-hongkong.mp3",
+    "duration": 10.857256
+  },
+  "wen-lastcall-hongkong": {
+    "text": "Last call for SkyPort flight eight three three to Hong Kong, gate thirty-seven.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-lastcall-hongkong.mp3",
+    "duration": 9.251678
+  },
+  "wen-arrival-hongkong": {
+    "text": "Welcome to Hong Kong.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-arrival-hongkong.mp3",
+    "duration": 5.865578
+  },
+  "wen-final-hongkong": {
+    "text": "Boarding is closed.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-final-hongkong.mp3",
+    "duration": 5.579093
+  },
+  "w-departure-hongkong": {
+    "text": "Attention please. SkyPort flight eight three three to Hong Kong is now boarding at gate thirty-seven. 前往香港嘅SkyPort 833班機，而家喺37號閘口登機。",
+    "role": "pa",
+    "lang": [
+      "en",
+      "yue"
+    ],
+    "source": "en-GB-SoniaNeural + zh-HK-HiuGaaiNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-departure-hongkong.mp3",
+    "duration": 18.699683
+  },
+  "w-lastcall-hongkong": {
+    "text": "Last call for SkyPort flight eight three three to Hong Kong, gate thirty-seven. 香港SkyPort 833班機最後召集，請到37號閘口。",
+    "role": "pa",
+    "lang": [
+      "en",
+      "yue"
+    ],
+    "source": "en-GB-SoniaNeural + zh-HK-HiuGaaiNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-lastcall-hongkong.mp3",
+    "duration": 16.577029
+  },
+  "w-arrival-hongkong": {
+    "text": "Welcome to Hong Kong. 歡迎嚟到香港！",
+    "role": "pa",
+    "lang": [
+      "en",
+      "yue"
+    ],
+    "source": "en-GB-SoniaNeural + zh-HK-HiuGaaiNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-arrival-hongkong.mp3",
+    "duration": 7.951429
+  },
+  "w-final-hongkong": {
+    "text": "Boarding is closed. 登機已經結束。",
+    "role": "pa",
+    "lang": [
+      "en",
+      "yue"
+    ],
+    "source": "en-GB-SoniaNeural + zh-HK-HiuGaaiNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-final-hongkong.mp3",
+    "duration": 7.483379
+  },
+  "wen-departure-london": {
+    "text": "Attention please. SkyPort flight eight three five to London is now boarding at gate thirty-eight.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-departure-london.mp3",
+    "duration": 10.61263
+  },
+  "wen-lastcall-london": {
+    "text": "Last call for SkyPort flight eight three five to London, gate thirty-eight.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-lastcall-london.mp3",
+    "duration": 8.756735
+  },
+  "wen-arrival-london": {
+    "text": "Welcome to London.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-arrival-london.mp3",
+    "duration": 5.576304
+  },
+  "wen-final-london": {
+    "text": "Boarding is closed.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-final-london.mp3",
+    "duration": 5.579093
+  },
+  "w-departure-london": {
+    "text": "Attention please. SkyPort flight eight three five to London is now boarding at gate thirty-eight.",
+    "role": "pa",
+    "lang": [
+      "en-GB"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chain",
+    "file": "w-departure-london.mp3",
+    "duration": 10.61263
+  },
+  "w-lastcall-london": {
+    "text": "Last call for SkyPort flight eight three five to London, gate thirty-eight.",
+    "role": "pa",
+    "lang": [
+      "en-GB"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chain",
+    "file": "w-lastcall-london.mp3",
+    "duration": 8.756735
+  },
+  "w-arrival-london": {
+    "text": "Welcome to London.",
+    "role": "pa",
+    "lang": [
+      "en-GB"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chain",
+    "file": "w-arrival-london.mp3",
+    "duration": 5.576304
+  },
+  "w-final-london": {
+    "text": "Boarding is closed.",
+    "role": "pa",
+    "lang": [
+      "en-GB"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chain",
+    "file": "w-final-london.mp3",
+    "duration": 5.579093
+  },
+  "wen-departure-kyoto": {
+    "text": "Attention please. SkyPort flight eight three seven to Kyoto is now boarding at gate thirty-nine.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-departure-kyoto.mp3",
+    "duration": 10.823787
+  },
+  "wen-lastcall-kyoto": {
+    "text": "Last call for SkyPort flight eight three seven to Kyoto, gate thirty-nine.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-lastcall-kyoto.mp3",
+    "duration": 9.297256
+  },
+  "wen-arrival-kyoto": {
+    "text": "Welcome to Kyoto.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-arrival-kyoto.mp3",
+    "duration": 5.883152
+  },
+  "wen-final-kyoto": {
+    "text": "Boarding is closed.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-final-kyoto.mp3",
+    "duration": 5.579093
+  },
+  "w-departure-kyoto": {
+    "text": "Attention please. SkyPort flight eight three seven to Kyoto is now boarding at gate thirty-nine. スカイポート837便、京都行きは、ただいま39番ゲートにてご搭乗を開始しております。",
+    "role": "pa",
+    "lang": [
+      "en",
+      "ja"
+    ],
+    "source": "en-GB-SoniaNeural + ja-JP-NanamiNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-departure-kyoto.mp3",
+    "duration": 19.096984
+  },
+  "w-lastcall-kyoto": {
+    "text": "Last call for SkyPort flight eight three seven to Kyoto, gate thirty-nine. スカイポート837便、京都行き、最終案内です。39番ゲートへどうぞ。",
+    "role": "pa",
+    "lang": [
+      "en",
+      "ja"
+    ],
+    "source": "en-GB-SoniaNeural + ja-JP-NanamiNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-lastcall-kyoto.mp3",
+    "duration": 17.672177
+  },
+  "w-arrival-kyoto": {
+    "text": "Welcome to Kyoto. 京都へようこそ。",
+    "role": "pa",
+    "lang": [
+      "en",
+      "ja"
+    ],
+    "source": "en-GB-SoniaNeural + ja-JP-NanamiNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-arrival-kyoto.mp3",
+    "duration": 7.488526
+  },
+  "w-final-kyoto": {
+    "text": "Boarding is closed. 搭乗を締め切りました。",
+    "role": "pa",
+    "lang": [
+      "en",
+      "ja"
+    ],
+    "source": "en-GB-SoniaNeural + ja-JP-NanamiNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-final-kyoto.mp3",
+    "duration": 7.691769
+  },
+  "wen-departure-bangkok": {
+    "text": "Attention please. SkyPort flight eight three nine to Bangkok is now boarding at gate forty.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-departure-bangkok.mp3",
+    "duration": 10.458345
+  },
+  "wen-lastcall-bangkok": {
+    "text": "Last call for SkyPort flight eight three nine to Bangkok, gate forty.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-lastcall-bangkok.mp3",
+    "duration": 8.85424
+  },
+  "wen-arrival-bangkok": {
+    "text": "Welcome to Bangkok.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-arrival-bangkok.mp3",
+    "duration": 5.593379
+  },
+  "wen-final-bangkok": {
+    "text": "Boarding is closed.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-final-bangkok.mp3",
+    "duration": 5.579093
+  },
+  "w-departure-bangkok": {
+    "text": "Attention please. SkyPort flight eight three nine to Bangkok is now boarding at gate forty. เที่ยวบินสกายพอร์ต 839 ไปกรุงเทพฯ ขณะนี้เปิดให้ขึ้นเครื่องที่ประตู 40",
+    "role": "pa",
+    "lang": [
+      "en",
+      "th"
+    ],
+    "source": "en-GB-SoniaNeural + th-TH-NiwatNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-departure-bangkok.mp3",
+    "duration": 16.219887
+  },
+  "w-lastcall-bangkok": {
+    "text": "Last call for SkyPort flight eight three nine to Bangkok, gate forty. ประกาศเรียกครั้งสุดท้าย เที่ยวบินสกายพอร์ต 839 ไปกรุงเทพฯ ประตู 40",
+    "role": "pa",
+    "lang": [
+      "en",
+      "th"
+    ],
+    "source": "en-GB-SoniaNeural + th-TH-NiwatNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-lastcall-bangkok.mp3",
+    "duration": 13.764331
+  },
+  "w-arrival-bangkok": {
+    "text": "Welcome to Bangkok. ยินดีต้อนรับสู่กรุงเทพฯ",
+    "role": "pa",
+    "lang": [
+      "en",
+      "th"
+    ],
+    "source": "en-GB-SoniaNeural + th-TH-NiwatNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-arrival-bangkok.mp3",
+    "duration": 7.600522
+  },
+  "w-final-bangkok": {
+    "text": "Boarding is closed. ปิดการขึ้นเครื่องแล้ว",
+    "role": "pa",
+    "lang": [
+      "en",
+      "th"
+    ],
+    "source": "en-GB-SoniaNeural + th-TH-NiwatNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-final-bangkok.mp3",
+    "duration": 7.340317
+  },
+  "wen-departure-orlando": {
+    "text": "Attention please. SkyPort flight eight four one to Orlando is now boarding at gate forty-one.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-departure-orlando.mp3",
+    "duration": 10.647392
+  },
+  "wen-lastcall-orlando": {
+    "text": "Last call for SkyPort flight eight four one to Orlando, gate forty-one.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-lastcall-orlando.mp3",
+    "duration": 8.888753
+  },
+  "wen-arrival-orlando": {
+    "text": "Welcome to Orlando.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-arrival-orlando.mp3",
+    "duration": 5.832608
+  },
+  "wen-final-orlando": {
+    "text": "Boarding is closed.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-final-orlando.mp3",
+    "duration": 5.579093
+  },
+  "w-departure-orlando": {
+    "text": "Attention please. SkyPort flight eight four one to Orlando is now boarding at gate forty-one.",
+    "role": "pa",
+    "lang": [
+      "en-US"
+    ],
+    "source": "en-US-AvaNeural neural voice (edge-tts), PA chain",
+    "file": "w-departure-orlando.mp3",
+    "duration": 10.576281
+  },
+  "w-lastcall-orlando": {
+    "text": "Last call for SkyPort flight eight four one to Orlando, gate forty-one.",
+    "role": "pa",
+    "lang": [
+      "en-US"
+    ],
+    "source": "en-US-AvaNeural neural voice (edge-tts), PA chain",
+    "file": "w-lastcall-orlando.mp3",
+    "duration": 9.14263
+  },
+  "w-arrival-orlando": {
+    "text": "Welcome to Orlando.",
+    "role": "pa",
+    "lang": [
+      "en-US"
+    ],
+    "source": "en-US-AvaNeural neural voice (edge-tts), PA chain",
+    "file": "w-arrival-orlando.mp3",
+    "duration": 5.85059
+  },
+  "w-final-orlando": {
+    "text": "Boarding is closed.",
+    "role": "pa",
+    "lang": [
+      "en-US"
+    ],
+    "source": "en-US-AvaNeural neural voice (edge-tts), PA chain",
+    "file": "w-final-orlando.mp3",
+    "duration": 5.324739
+  },
+  "wen-departure-munich": {
+    "text": "Attention please. SkyPort flight eight four three to Munich is now boarding at gate forty-two.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-departure-munich.mp3",
+    "duration": 10.530204
+  },
+  "wen-lastcall-munich": {
+    "text": "Last call for SkyPort flight eight four three to Munich, gate forty-two.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-lastcall-munich.mp3",
+    "duration": 8.85
+  },
+  "wen-arrival-munich": {
+    "text": "Welcome to Munich.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-arrival-munich.mp3",
+    "duration": 5.646349
+  },
+  "wen-final-munich": {
+    "text": "Boarding is closed.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-final-munich.mp3",
+    "duration": 5.579093
+  },
+  "w-departure-munich": {
+    "text": "Attention please. SkyPort flight eight four three to Munich is now boarding at gate forty-two. SkyPort-Flug 843 nach München ist jetzt zum Einsteigen bereit, Gate 42.",
+    "role": "pa",
+    "lang": [
+      "en",
+      "de"
+    ],
+    "source": "en-GB-SoniaNeural + de-DE-TanjaNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-departure-munich.mp3",
+    "duration": 18.542336
+  },
+  "w-lastcall-munich": {
+    "text": "Last call for SkyPort flight eight four three to Munich, gate forty-two. Letzter Aufruf für SkyPort-Flug 843 nach München, Gate 42.",
+    "role": "pa",
+    "lang": [
+      "en",
+      "de"
+    ],
+    "source": "en-GB-SoniaNeural + de-DE-TanjaNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-lastcall-munich.mp3",
+    "duration": 16.301088
+  },
+  "w-arrival-munich": {
+    "text": "Welcome to Munich. Willkommen in München!",
+    "role": "pa",
+    "lang": [
+      "en",
+      "de"
+    ],
+    "source": "en-GB-SoniaNeural + de-DE-TanjaNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-arrival-munich.mp3",
+    "duration": 7.505329
+  },
+  "w-final-munich": {
+    "text": "Boarding is closed. Boarding beendet.",
+    "role": "pa",
+    "lang": [
+      "en",
+      "de"
+    ],
+    "source": "en-GB-SoniaNeural + de-DE-TanjaNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-final-munich.mp3",
+    "duration": 7.308277
+  },
+  "wen-departure-florence": {
+    "text": "Attention please. SkyPort flight eight four five to Florence is now boarding at gate forty-three.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-departure-florence.mp3",
+    "duration": 10.628662
+  },
+  "wen-lastcall-florence": {
+    "text": "Last call for SkyPort flight eight four five to Florence, gate forty-three.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-lastcall-florence.mp3",
+    "duration": 9.026259
+  },
+  "wen-arrival-florence": {
+    "text": "Welcome to Florence.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-arrival-florence.mp3",
+    "duration": 5.608163
+  },
+  "wen-final-florence": {
+    "text": "Boarding is closed.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-final-florence.mp3",
+    "duration": 5.579093
+  },
+  "w-departure-florence": {
+    "text": "Attention please. SkyPort flight eight four five to Florence is now boarding at gate forty-three. Il volo SkyPort 845 per Firenze è in imbarco al gate 43.",
+    "role": "pa",
+    "lang": [
+      "en",
+      "it"
+    ],
+    "source": "en-GB-SoniaNeural + it-IT-ElsaNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-departure-florence.mp3",
+    "duration": 16.36542
+  },
+  "w-lastcall-florence": {
+    "text": "Last call for SkyPort flight eight four five to Florence, gate forty-three. Ultima chiamata per il volo SkyPort 845 per Firenze, gate 43.",
+    "role": "pa",
+    "lang": [
+      "en",
+      "it"
+    ],
+    "source": "en-GB-SoniaNeural + it-IT-ElsaNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-lastcall-florence.mp3",
+    "duration": 15.451224
+  },
+  "w-arrival-florence": {
+    "text": "Welcome to Florence. Benvenuti a Firenze!",
+    "role": "pa",
+    "lang": [
+      "en",
+      "it"
+    ],
+    "source": "en-GB-SoniaNeural + it-IT-ElsaNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-arrival-florence.mp3",
+    "duration": 7.446259
+  },
+  "w-final-florence": {
+    "text": "Boarding is closed. L'imbarco è chiuso.",
+    "role": "pa",
+    "lang": [
+      "en",
+      "it"
+    ],
+    "source": "en-GB-SoniaNeural + it-IT-ElsaNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-final-florence.mp3",
+    "duration": 7.347098
+  },
+  "wen-departure-kualalumpur": {
+    "text": "Attention please. SkyPort flight eight four seven to Kuala Lumpur is now boarding at gate forty-four.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-departure-kualalumpur.mp3",
+    "duration": 11.086939
+  },
+  "wen-lastcall-kualalumpur": {
+    "text": "Last call for SkyPort flight eight four seven to Kuala Lumpur, gate forty-four.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-lastcall-kualalumpur.mp3",
+    "duration": 9.429819
+  },
+  "wen-arrival-kualalumpur": {
+    "text": "Welcome to Kuala Lumpur.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-arrival-kualalumpur.mp3",
+    "duration": 6.188209
+  },
+  "wen-final-kualalumpur": {
+    "text": "Boarding is closed.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-final-kualalumpur.mp3",
+    "duration": 5.579093
+  },
+  "w-departure-kualalumpur": {
+    "text": "Attention please. SkyPort flight eight four seven to Kuala Lumpur is now boarding at gate forty-four. Penerbangan SkyPort 847 ke Kuala Lumpur kini sedia untuk menaiki pesawat di pintu 44.",
+    "role": "pa",
+    "lang": [
+      "en",
+      "ms"
+    ],
+    "source": "en-GB-SoniaNeural + ms-MY-YasminNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-departure-kualalumpur.mp3",
+    "duration": 18.778571
+  },
+  "w-lastcall-kualalumpur": {
+    "text": "Last call for SkyPort flight eight four seven to Kuala Lumpur, gate forty-four. Panggilan terakhir untuk penerbangan SkyPort 847 ke Kuala Lumpur, pintu 44.",
+    "role": "pa",
+    "lang": [
+      "en",
+      "ms"
+    ],
+    "source": "en-GB-SoniaNeural + ms-MY-YasminNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-lastcall-kualalumpur.mp3",
+    "duration": 16.723515
+  },
+  "w-arrival-kualalumpur": {
+    "text": "Welcome to Kuala Lumpur. Selamat datang!",
+    "role": "pa",
+    "lang": [
+      "en",
+      "ms"
+    ],
+    "source": "en-GB-SoniaNeural + ms-MY-YasminNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-arrival-kualalumpur.mp3",
+    "duration": 7.551224
+  },
+  "w-final-kualalumpur": {
+    "text": "Boarding is closed. Pintu pesawat ditutup.",
+    "role": "pa",
+    "lang": [
+      "en",
+      "ms"
+    ],
+    "source": "en-GB-SoniaNeural + ms-MY-YasminNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-final-kualalumpur.mp3",
+    "duration": 7.776032
+  },
+  "wen-departure-athens": {
+    "text": "Attention please. SkyPort flight eight four nine to Athens is now boarding at gate forty-five.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-departure-athens.mp3",
+    "duration": 10.750091
+  },
+  "wen-lastcall-athens": {
+    "text": "Last call for SkyPort flight eight four nine to Athens, gate forty-five.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-lastcall-athens.mp3",
+    "duration": 9.004966
+  },
+  "wen-arrival-athens": {
+    "text": "Welcome to Athens.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-arrival-athens.mp3",
+    "duration": 5.663424
+  },
+  "wen-final-athens": {
+    "text": "Boarding is closed.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-final-athens.mp3",
+    "duration": 5.579093
+  },
+  "w-departure-athens": {
+    "text": "Attention please. SkyPort flight eight four nine to Athens is now boarding at gate forty-five. Η πτήση SkyPort 849 προς Αθήνα επιβιβάζεται από την έξοδο 45.",
+    "role": "pa",
+    "lang": [
+      "en",
+      "el"
+    ],
+    "source": "en-GB-SoniaNeural + el-GR-AthinaNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-departure-athens.mp3",
+    "duration": 15.664898
+  },
+  "w-lastcall-athens": {
+    "text": "Last call for SkyPort flight eight four nine to Athens, gate forty-five. Τελευταία κλήση για την πτήση SkyPort 849 προς Αθήνα, έξοδος 45.",
+    "role": "pa",
+    "lang": [
+      "en",
+      "el"
+    ],
+    "source": "en-GB-SoniaNeural + el-GR-AthinaNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-lastcall-athens.mp3",
+    "duration": 14.100023
+  },
+  "w-arrival-athens": {
+    "text": "Welcome to Athens. Καλώς ήρθατε στην Αθήνα!",
+    "role": "pa",
+    "lang": [
+      "en",
+      "el"
+    ],
+    "source": "en-GB-SoniaNeural + el-GR-AthinaNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-arrival-athens.mp3",
+    "duration": 7.540975
+  },
+  "w-final-athens": {
+    "text": "Boarding is closed. Η επιβίβαση ολοκληρώθηκε.",
+    "role": "pa",
+    "lang": [
+      "en",
+      "el"
+    ],
+    "source": "en-GB-SoniaNeural + el-GR-AthinaNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-final-athens.mp3",
+    "duration": 7.52678
+  },
+  "wen-departure-lisbon": {
+    "text": "Attention please. SkyPort flight eight five one to Lisbon is now boarding at gate forty-six.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-departure-lisbon.mp3",
+    "duration": 10.756893
+  },
+  "wen-lastcall-lisbon": {
+    "text": "Last call for SkyPort flight eight five one to Lisbon, gate forty-six.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-lastcall-lisbon.mp3",
+    "duration": 8.858163
+  },
+  "wen-arrival-lisbon": {
+    "text": "Welcome to Lisbon.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-arrival-lisbon.mp3",
+    "duration": 5.708413
+  },
+  "wen-final-lisbon": {
+    "text": "Boarding is closed.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-final-lisbon.mp3",
+    "duration": 5.579093
+  },
+  "w-departure-lisbon": {
+    "text": "Attention please. SkyPort flight eight five one to Lisbon is now boarding at gate forty-six. O voo SkyPort 851 com destino a Lisboa está em embarque na porta 46.",
+    "role": "pa",
+    "lang": [
+      "en",
+      "pt"
+    ],
+    "source": "en-GB-SoniaNeural + pt-PT-RaquelNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-departure-lisbon.mp3",
+    "duration": 16.134172
+  },
+  "w-lastcall-lisbon": {
+    "text": "Last call for SkyPort flight eight five one to Lisbon, gate forty-six. Última chamada para o voo SkyPort 851 com destino a Lisboa, porta 46.",
+    "role": "pa",
+    "lang": [
+      "en",
+      "pt"
+    ],
+    "source": "en-GB-SoniaNeural + pt-PT-RaquelNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-lastcall-lisbon.mp3",
+    "duration": 14.623515
+  },
+  "w-arrival-lisbon": {
+    "text": "Welcome to Lisbon. Bem-vindos a Lisboa!",
+    "role": "pa",
+    "lang": [
+      "en",
+      "pt"
+    ],
+    "source": "en-GB-SoniaNeural + pt-PT-RaquelNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-arrival-lisbon.mp3",
+    "duration": 7.509365
+  },
+  "w-final-lisbon": {
+    "text": "Boarding is closed. O embarque está encerrado.",
+    "role": "pa",
+    "lang": [
+      "en",
+      "pt"
+    ],
+    "source": "en-GB-SoniaNeural + pt-PT-RaquelNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-final-lisbon.mp3",
+    "duration": 7.481179
+  },
+  "wen-departure-lasvegas": {
+    "text": "Attention please. SkyPort flight eight five three to Las Vegas is now boarding at gate forty-seven.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-departure-lasvegas.mp3",
+    "duration": 11.014875
+  },
+  "wen-lastcall-lasvegas": {
+    "text": "Last call for SkyPort flight eight five three to Las Vegas, gate forty-seven.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-lastcall-lasvegas.mp3",
+    "duration": 9.418662
+  },
+  "wen-arrival-lasvegas": {
+    "text": "Welcome to Las Vegas.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-arrival-lasvegas.mp3",
+    "duration": 5.829683
+  },
+  "wen-final-lasvegas": {
+    "text": "Boarding is closed.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-final-lasvegas.mp3",
+    "duration": 5.579093
+  },
+  "w-departure-lasvegas": {
+    "text": "Attention please. SkyPort flight eight five three to Las Vegas is now boarding at gate forty-seven.",
+    "role": "pa",
+    "lang": [
+      "en-US"
+    ],
+    "source": "en-US-AvaNeural neural voice (edge-tts), PA chain",
+    "file": "w-departure-lasvegas.mp3",
+    "duration": 11.254263
+  },
+  "w-lastcall-lasvegas": {
+    "text": "Last call for SkyPort flight eight five three to Las Vegas, gate forty-seven.",
+    "role": "pa",
+    "lang": [
+      "en-US"
+    ],
+    "source": "en-US-AvaNeural neural voice (edge-tts), PA chain",
+    "file": "w-lastcall-lasvegas.mp3",
+    "duration": 9.713968
+  },
+  "w-arrival-lasvegas": {
+    "text": "Welcome to Las Vegas.",
+    "role": "pa",
+    "lang": [
+      "en-US"
+    ],
+    "source": "en-US-AvaNeural neural voice (edge-tts), PA chain",
+    "file": "w-arrival-lasvegas.mp3",
+    "duration": 5.811293
+  },
+  "w-final-lasvegas": {
+    "text": "Boarding is closed.",
+    "role": "pa",
+    "lang": [
+      "en-US"
+    ],
+    "source": "en-US-AvaNeural neural voice (edge-tts), PA chain",
+    "file": "w-final-lasvegas.mp3",
+    "duration": 5.324739
+  },
+  "wen-departure-sydney": {
+    "text": "Attention please. SkyPort flight eight five five to Sydney is now boarding at gate forty-eight.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-departure-sydney.mp3",
+    "duration": 10.691814
+  },
+  "wen-lastcall-sydney": {
+    "text": "Last call for SkyPort flight eight five five to Sydney, gate forty-eight.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-lastcall-sydney.mp3",
+    "duration": 8.740272
+  },
+  "wen-arrival-sydney": {
+    "text": "Welcome to Sydney.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-arrival-sydney.mp3",
+    "duration": 5.586145
+  },
+  "wen-final-sydney": {
+    "text": "Boarding is closed.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-final-sydney.mp3",
+    "duration": 5.579093
+  },
+  "w-departure-sydney": {
+    "text": "Attention please. SkyPort flight eight five five to Sydney is now boarding at gate forty-eight.",
+    "role": "pa",
+    "lang": [
+      "en-AU"
+    ],
+    "source": "en-AU-NatashaNeural neural voice (edge-tts), PA chain",
+    "file": "w-departure-sydney.mp3",
+    "duration": 10.988503
+  },
+  "w-lastcall-sydney": {
+    "text": "Last call for SkyPort flight eight five five to Sydney, gate forty-eight.",
+    "role": "pa",
+    "lang": [
+      "en-AU"
+    ],
+    "source": "en-AU-NatashaNeural neural voice (edge-tts), PA chain",
+    "file": "w-lastcall-sydney.mp3",
+    "duration": 8.982313
+  },
+  "w-arrival-sydney": {
+    "text": "Welcome to Sydney.",
+    "role": "pa",
+    "lang": [
+      "en-AU"
+    ],
+    "source": "en-AU-NatashaNeural neural voice (edge-tts), PA chain",
+    "file": "w-arrival-sydney.mp3",
+    "duration": 5.446327
+  },
+  "w-final-sydney": {
+    "text": "Boarding is closed.",
+    "role": "pa",
+    "lang": [
+      "en-AU"
+    ],
+    "source": "en-AU-NatashaNeural neural voice (edge-tts), PA chain",
+    "file": "w-final-sydney.mp3",
+    "duration": 5.412766
+  },
+  "wen-departure-melbourne": {
+    "text": "Attention please. SkyPort flight eight five seven to Melbourne is now boarding at gate forty-nine.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-departure-melbourne.mp3",
+    "duration": 10.752834
+  },
+  "wen-lastcall-melbourne": {
+    "text": "Last call for SkyPort flight eight five seven to Melbourne, gate forty-nine.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-lastcall-melbourne.mp3",
+    "duration": 9.056236
+  },
+  "wen-arrival-melbourne": {
+    "text": "Welcome to Melbourne.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-arrival-melbourne.mp3",
+    "duration": 5.624286
+  },
+  "wen-final-melbourne": {
+    "text": "Boarding is closed.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-final-melbourne.mp3",
+    "duration": 5.579093
+  },
+  "w-departure-melbourne": {
+    "text": "Attention please. SkyPort flight eight five seven to Melbourne is now boarding at gate forty-nine.",
+    "role": "pa",
+    "lang": [
+      "en-AU"
+    ],
+    "source": "en-AU-NatashaNeural neural voice (edge-tts), PA chain",
+    "file": "w-departure-melbourne.mp3",
+    "duration": 11.136553
+  },
+  "w-lastcall-melbourne": {
+    "text": "Last call for SkyPort flight eight five seven to Melbourne, gate forty-nine.",
+    "role": "pa",
+    "lang": [
+      "en-AU"
+    ],
+    "source": "en-AU-NatashaNeural neural voice (edge-tts), PA chain",
+    "file": "w-lastcall-melbourne.mp3",
+    "duration": 9.032313
+  },
+  "w-arrival-melbourne": {
+    "text": "Welcome to Melbourne.",
+    "role": "pa",
+    "lang": [
+      "en-AU"
+    ],
+    "source": "en-AU-NatashaNeural neural voice (edge-tts), PA chain",
+    "file": "w-arrival-melbourne.mp3",
+    "duration": 5.526757
+  },
+  "w-final-melbourne": {
+    "text": "Boarding is closed.",
+    "role": "pa",
+    "lang": [
+      "en-AU"
+    ],
+    "source": "en-AU-NatashaNeural neural voice (edge-tts), PA chain",
+    "file": "w-final-melbourne.mp3",
+    "duration": 5.412766
+  },
+  "wen-departure-venice": {
+    "text": "Attention please. SkyPort flight eight five nine to Venice is now boarding at gate fifty.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-departure-venice.mp3",
+    "duration": 10.369093
+  },
+  "wen-lastcall-venice": {
+    "text": "Last call for SkyPort flight eight five nine to Venice, gate fifty.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-lastcall-venice.mp3",
+    "duration": 8.619297
+  },
+  "wen-arrival-venice": {
+    "text": "Welcome to Venice.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-arrival-venice.mp3",
+    "duration": 5.545556
+  },
+  "wen-final-venice": {
+    "text": "Boarding is closed.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-final-venice.mp3",
+    "duration": 5.579093
+  },
+  "w-departure-venice": {
+    "text": "Attention please. SkyPort flight eight five nine to Venice is now boarding at gate fifty. Il volo SkyPort 859 per Venezia è in imbarco al gate 50.",
+    "role": "pa",
+    "lang": [
+      "en",
+      "it"
+    ],
+    "source": "en-GB-SoniaNeural + it-IT-ElsaNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-departure-venice.mp3",
+    "duration": 15.743311
+  },
+  "w-lastcall-venice": {
+    "text": "Last call for SkyPort flight eight five nine to Venice, gate fifty. Ultima chiamata per il volo SkyPort 859 per Venezia, gate 50.",
+    "role": "pa",
+    "lang": [
+      "en",
+      "it"
+    ],
+    "source": "en-GB-SoniaNeural + it-IT-ElsaNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-lastcall-venice.mp3",
+    "duration": 14.857075
+  },
+  "w-arrival-venice": {
+    "text": "Welcome to Venice. Benvenuti a Venezia!",
+    "role": "pa",
+    "lang": [
+      "en",
+      "it"
+    ],
+    "source": "en-GB-SoniaNeural + it-IT-ElsaNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-arrival-venice.mp3",
+    "duration": 7.393605
+  },
+  "w-final-venice": {
+    "text": "Boarding is closed. L'imbarco è chiuso.",
+    "role": "pa",
+    "lang": [
+      "en",
+      "it"
+    ],
+    "source": "en-GB-SoniaNeural + it-IT-ElsaNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-final-venice.mp3",
+    "duration": 7.347098
+  },
+  "wen-departure-danangw": {
+    "text": "Attention please. SkyPort flight eight six one to Da Nang is now boarding at gate fifty-one.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-departure-danangw.mp3",
+    "duration": 10.801497
+  },
+  "wen-lastcall-danangw": {
+    "text": "Last call for SkyPort flight eight six one to Da Nang, gate fifty-one.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-lastcall-danangw.mp3",
+    "duration": 9.138707
+  },
+  "wen-arrival-danangw": {
+    "text": "Welcome to Da Nang.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-arrival-danangw.mp3",
+    "duration": 5.784082
+  },
+  "wen-final-danangw": {
+    "text": "Boarding is closed.",
+    "role": "pa",
+    "lang": [
+      "en"
+    ],
+    "source": "en-GB-SoniaNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "wen-final-danangw.mp3",
+    "duration": 5.579093
+  },
+  "w-departure-danangw": {
+    "text": "Attention please. SkyPort flight eight six one to Da Nang is now boarding at gate fifty-one. Chuyến bay SkyPort 861 đi Đà Nẵng đang mời hành khách lên máy bay tại cửa số 51.",
+    "role": "pa",
+    "lang": [
+      "en",
+      "vi"
+    ],
+    "source": "en-GB-SoniaNeural + vi-VN-HoaiMyNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-departure-danangw.mp3",
+    "duration": 16.303084
+  },
+  "w-lastcall-danangw": {
+    "text": "Last call for SkyPort flight eight six one to Da Nang, gate fifty-one. Chuyến bay SkyPort 861 đi Đà Nẵng sắp đóng cửa, mời quý khách đến ngay cửa số 51.",
+    "role": "pa",
+    "lang": [
+      "en",
+      "vi"
+    ],
+    "source": "en-GB-SoniaNeural + vi-VN-HoaiMyNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-lastcall-danangw.mp3",
+    "duration": 15.057551
+  },
+  "w-arrival-danangw": {
+    "text": "Welcome to Da Nang. Chào mừng đến Đà Nẵng!",
+    "role": "pa",
+    "lang": [
+      "en",
+      "vi"
+    ],
+    "source": "en-GB-SoniaNeural + vi-VN-HoaiMyNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-arrival-danangw.mp3",
+    "duration": 7.561859
+  },
+  "w-final-danangw": {
+    "text": "Boarding is closed. Hết giờ lên máy bay.",
+    "role": "pa",
+    "lang": [
+      "en",
+      "vi"
+    ],
+    "source": "en-GB-SoniaNeural + vi-VN-HoaiMyNeural neural voices (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "w-final-danangw.mp3",
+    "duration": 7.401293
+  },
+  "w-cabin": {
+    "text": "Cabin crew, prepare for takeoff. Please fasten your seatbelts.",
+    "role": "pa",
+    "source": "en-GB-SoniaNeural neural voice, seat-belt chime",
+    "file": "w-cabin.mp3",
+    "duration": 8.206621
+  },
+  "w-takeoff": {
+    "text": "Cabin crew, seats for takeoff.",
+    "role": "pa",
+    "source": "en-US-AndrewNeural neural voice, radio processed",
+    "file": "w-takeoff.mp3",
+    "duration": 2.183878
+  },
+  "w-ambience": {
+    "role": "bed",
+    "source": "Procedural terminal ambience: distant international chatter, footsteps, luggage, HVAC",
+    "file": "w-ambience.wav",
+    "duration": 48.0
   }
 }
