@@ -8,13 +8,21 @@ Builds every clip in dist/audio/ :
 Run:  python tools/build-audio.py            (needs: pip install edge-tts numpy scipy soundfile, ffmpeg on PATH)
 Only the fixed announcement texts below are sent to the TTS service; no viewer data.
 """
-import asyncio, json, os, subprocess, sys, hashlib
+import asyncio, json, os, subprocess, sys, hashlib, socket
 from pathlib import Path
 import numpy as np
 import soundfile as sf
 from scipy import signal
 
 ROOT = Path(__file__).resolve().parent.parent
+
+# Some networks reset IPv6 connections to the TTS endpoint: resolve IPv4 only.
+_getaddrinfo = socket.getaddrinfo
+def _ipv4_only(host, *a, **k):
+    res = _getaddrinfo(host, *a, **k)
+    v4 = [r for r in res if r[0] == socket.AF_INET]
+    return v4 or res
+socket.getaddrinfo = _ipv4_only
 OUT = ROOT / 'dist' / 'audio'
 CACHE = ROOT / 'tools' / 'tts-cache'
 SR = 44100
@@ -23,6 +31,10 @@ RNG = np.random.default_rng(876)
 ATTENDANT = ('en-US-AvaNeural', '+6%', '+4Hz')
 PA = ('en-GB-SoniaNeural', '-4%', '+0Hz')
 CONTROL = ('en-US-AndrewNeural', '+0%', '-2Hz')
+# Vietnam route (Vietnamese audience): attendant + PA + captain
+ATTENDANT_VI = ('vi-VN-HoaiMyNeural', '+8%', '+6Hz')
+PA_VI = ('vi-VN-HoaiMyNeural', '-6%', '+0Hz')
+CAPTAIN_VI = ('vi-VN-NamMinhNeural', '+0%', '-2Hz')
 
 ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()
 TENS = {2: 'twenty', 3: 'thirty', 4: 'forty', 5: 'fifty', 6: 'sixty', 7: 'seventy', 8: 'eighty', 9: 'ninety'}
@@ -61,6 +73,37 @@ ATTENDANT_LINES = {
     'first': 'First class! Welcome aboard!',
     'surprise': 'Surprise! Eighty extra seats are now open!',
 }
+
+# Speech-bubble text in dist/i18n.mjs (STR.vi.speech) matches these lines.
+ATTENDANT_LINES_VI = {
+    'vi-passport': 'Cho xem hộ chiếu nhé!',
+    'vi-passport-2': 'Vui lòng cho xem vé!',
+    'vi-frequent': 'Khách quen đây rồi!',
+    'vi-boarding': 'Mời lên máy bay!',
+    'vi-boarding-2': 'Chúc chuyến bay vui vẻ!',
+    'vi-boarding-3': 'Đi chơi vui nha!',
+    'vi-welcome': 'Chào mừng bạn!',
+    'vi-follow': 'Cảm ơn bạn đã follow!',
+    'vi-lounge': 'Mời bạn ly cà phê!',
+    'vi-thanks': 'Cảm ơn bạn nhiều!',
+    'vi-premium': 'Vé phổ thông đặc biệt đã sẵn sàng!',
+    'vi-business': 'Chào mừng hạng thương gia!',
+    'vi-first': 'Hạng nhất! Xin mời quý khách!',
+    'vi-surprise': 'Bất ngờ! Mở thêm tám mươi ghế!',
+}
+
+BABBLE_VI = [  # Vietnamese terminal chatter for the Vietnam route
+    ('vi-VN-HoaiMyNeural', '+0%', '+0Hz', 'Anh ơi, mình ra cửa số mấy vậy?'),
+    ('vi-VN-NamMinhNeural', '+0%', '+0Hz', 'Còn bốn mươi phút nữa mới lên máy bay, đi uống cà phê không?'),
+    ('vi-VN-HoaiMyNeural', '-8%', '-6Hz', 'Con nhớ cầm theo áo khoác nha, ngoài đó lạnh lắm.'),
+    ('vi-VN-NamMinhNeural', '+6%', '+4Hz', 'Alo, anh tới sân bay rồi, chút nữa anh gọi lại nha.'),
+    ('vi-VN-HoaiMyNeural', '+8%', '+8Hz', 'Chị ơi cho em hỏi quầy làm thủ tục ở đâu ạ?'),
+    ('vi-VN-NamMinhNeural', '-6%', '-8Hz', 'Đi Đà Nẵng mà quên mang kem chống nắng rồi.'),
+    ('vi-VN-HoaiMyNeural', '+4%', '-2Hz', 'Ngồi gần cửa sổ đi, cho mấy đứa nhỏ ngắm máy bay.'),
+    ('vi-VN-NamMinhNeural', '+2%', '+2Hz', 'Cho anh hai ly cà phê sữa đá nha em.'),
+    ('vi-VN-HoaiMyNeural', '-4%', '+4Hz', 'Hành lý ký gửi nhiêu ký vậy em?'),
+    ('vi-VN-NamMinhNeural', '+8%', '-4Hz', 'Xếp hàng nhanh ghê, chưa tới mười phút.'),
+]
 
 BABBLE = [  # distant crowd chatter, mixed far below the music
     ('en-US-GuyNeural', 'Did you remember the chargers? I think they are in the blue bag.'),
@@ -433,7 +476,7 @@ def suitcase(dur=4.0):
     e = np.sin(np.pi * t / dur) ** 1.5
     return (roll + joints) * e
 
-def build_ambience():
+def build_ambience(babble=None):
     L = 48.0
     n = int(L * SR)
     buf = np.zeros((n, 2))
@@ -446,9 +489,9 @@ def build_ambience():
     hall = reverb_ir(2.6, 0.03, 3500, 900)
     talk = np.zeros((n, 2))
     clips = []
-    for voice, text in BABBLE:
+    for voice, rate, pitch, text in (babble or [(v, '+0%', '+0Hz', t) for v, t in BABBLE]):
         try:
-            clips.append(tts(text, (voice, '+0%', '+0Hz')))
+            clips.append(tts(text, (voice, rate, pitch)))
         except Exception as e:
             print('    babble voice skipped', voice, e)
     pos = 0.0
@@ -593,6 +636,88 @@ def launch():
     out[-int(0.6 * SR):] *= np.linspace(1, 0, int(0.6 * SR))[:, None]
     return norm_rms(out, -14, -1)
 
+def jet():
+    """9 s airliner takeoff seen from outside: spool-up (0-0.8), roll with runway joints (0.8-4.6),
+    rotation (4.6), climb-out roar fading as the plane leaves (to 9 s). Matches scenes.mjs ROTATE=4.6."""
+    L = 9.0
+    n = int(L * SR)
+    t = np.arange(n) / SR
+    # turbine whine: rising tone + an octave, slightly detuned between ears
+    f = 1400 + 2600 * np.clip(t / 4.6, 0, 1) ** 0.7
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    whine_env = (0.25 + 0.75 * np.clip(t / 2.5, 0, 1)) * np.clip(1 - (t - 5.0) / 4.0, 0, 1)
+    wl = (np.sin(ph) + 0.4 * np.sin(2 * ph)) * whine_env * 0.05
+    wr = (np.sin(ph * 1.003) + 0.4 * np.sin(2 * ph * 1.003)) * whine_env * 0.05
+    # roar: broadband jet noise, opening up with thrust, then receding (darker and quieter)
+    roar_env = np.clip((t - 0.3) / 3.2, 0.08, 1) * np.clip(1.25 - (t - 5.2) / 3.6, 0, 1)
+    low = filt(brown(n), 'lowpass', 700) * 0.9
+    mid = filt(pink(n), 'bandpass', [500, 3500])
+    mid = mid / (np.abs(mid).max() + 1e-9)
+    bright = np.clip((t - 1.0) / 3.0, 0, 1) * np.clip(1 - (t - 4.8) / 2.0, 0.15, 1)
+    roar = low * roar_env + mid * roar_env * bright * 0.5
+    roar_r = np.roll(low, 2200) * roar_env + np.roll(mid, 1300) * roar_env * bright * 0.5
+    # wheels: low rumble and runway expansion joints getting faster, stops at rotation
+    rumble_env = np.clip((t - 0.8) / 0.6, 0, 1) * (t < 4.6)
+    rumble = filt(RNG.standard_normal(n), 'lowpass', 140) * rumble_env * 0.5
+    joints = np.zeros(n)
+    tj = 1.0
+    while tj < 4.55:
+        k = int(tj * SR)
+        m = int(0.06 * SR)
+        joints[k:k + m] += np.sin(2 * np.pi * 70 * np.arange(m) / SR) * np.exp(-np.arange(m) / SR * 60)
+        speed = 0.2 + (tj - 0.8) * 0.9
+        tj += 0.55 / speed
+    joints = joints * 0.5
+    out = np.stack([roar + wl + rumble + joints, roar_r + wr + rumble + joints], 1)
+    out[-int(0.8 * SR):] *= np.linspace(1, 0, int(0.8 * SR))[:, None]
+    return norm_rms(out, -15, -1)
+
+def gate_words(g):
+    return f'số {g}'
+
+def lower_first(text):
+    keep = ('Đại ', 'Tràng ')
+    return text if text.startswith(keep) else text[0].lower() + text[1:]
+
+def load_vietnam():
+    uri = (ROOT / 'dist' / 'destinations.mjs').as_uri()
+    js = f"import('{uri}').then(m=>console.log(JSON.stringify(m.vietnamDestinations)))"
+    out = subprocess.run(['node', '-e', js], capture_output=True, check=True, text=True, encoding='utf-8').stdout
+    digits = 'không một hai ba bốn năm sáu bảy tám chín'.split()
+    return [(d['theme'], d['say'], ' '.join(digits[int(ch)] for ch in d['flight'].replace('SP', '').strip()), d['gate'], d['highlight'])
+            for d in json.loads(out)]
+
+def build_vietnam(manifest):
+    """Vietnam route: every spoken clip in Vietnamese (prefix vi-), the jet takeoff and a Vietnamese terminal bed."""
+    src_att = f'{ATTENDANT_VI[0]} neural voice (edge-tts), processed locally'
+    src_pa = f'{PA_VI[0]} neural voice (edge-tts), PA chime + ceiling speaker + hall reverb'
+    print('Vietnam route: attendant lines')
+    for key, text in ATTENDANT_LINES_VI.items():
+        write(key, attendant_chain(tts(text, ATTENDANT_VI)), {'text': text, 'role': 'attendant', 'source': src_att}, manifest)
+    print('Vietnam route: PA announcements')
+    for theme, say, flight, gate, highlight in load_vietnam():
+        dep = f'Xin quý khách chú ý. Chuyến bay SkyPort {flight} đi {say} đang mời hành khách lên máy bay tại cửa {gate_words(gate)}. Quý khách vui lòng chuẩn bị sẵn thẻ lên máy bay.'
+        last = f'Chuyến bay SkyPort {flight} đi {say} sắp đóng cửa. Hành khách chưa lên máy bay vui lòng đến ngay cửa {gate_words(gate)}.'
+        arr = f'Chào mừng quý khách đến với {say}!'   # must end inside the 6.5 s arrival phase (a new round cancels speech)
+        write(f'vi-departure-{theme}', pa_chain(tts(dep, PA_VI)), {'text': dep, 'role': 'pa', 'source': src_pa}, manifest)
+        write(f'vi-lastcall-{theme}', pa_chain(tts(last, PA_VI)), {'text': last, 'role': 'pa', 'source': src_pa}, manifest)
+        write(f'vi-arrival-{theme}', pa_chain(tts(arr, PA_VI)), {'text': arr, 'role': 'pa', 'source': src_pa}, manifest)
+    closed = 'Hết giờ lên máy bay. Cửa máy bay đang đóng.'
+    write('vi-final', pa_chain(tts(closed, PA_VI)), {'text': closed, 'role': 'pa', 'source': src_pa}, manifest)
+    cab = 'Máy bay chuẩn bị cất cánh. Xin quý khách thắt dây an toàn.'
+    cabin_voice = pa_chain(tts(cab, PA_VI), with_chime=False)
+    sb = seatbelt()
+    cabin = np.zeros((int(0.9 * SR) + len(cabin_voice), 2))
+    cabin[:len(sb)] += sb * 0.7
+    cabin[int(0.9 * SR):] += cabin_voice
+    write('vi-cabin', norm_rms(cabin, -17, -1), {'text': cab, 'role': 'pa', 'source': src_pa}, manifest)
+    capt = 'Tổ tiếp viên, chuẩn bị cất cánh.'
+    tk = np.zeros((int(3.2 * SR), 2))
+    place(tk, radio_chain(tts(capt, CAPTAIN_VI)), 0.2)
+    write('vi-takeoff', norm_rms(trim(tk, 0.001), -15, -1), {'text': capt, 'role': 'pa', 'source': f'{CAPTAIN_VI[0]} neural voice, radio processed'}, manifest)
+    write('jet', jet(), {'role': 'effect', 'source': 'Original procedural sound design (airliner takeoff)'}, manifest)
+    write('vi-ambience', build_ambience(BABBLE_VI), {'role': 'bed', 'source': 'Procedural terminal ambience: distant Vietnamese chatter, footsteps, luggage, HVAC'}, manifest)
+
 # ----------------------------------------------------------------------------- voice chains
 
 def attendant_chain(x):
@@ -683,6 +808,7 @@ def main():
     print('Beds')
     write('music', build_music(), {'role': 'bed', 'source': 'Original procedural lounge bossa loop (104 BPM, F major)'}, manifest)
     write('ambience', build_ambience(), {'role': 'bed', 'source': 'Procedural terminal ambience: distant multilingual chatter, footsteps, luggage, HVAC'}, manifest)
+    build_vietnam(manifest)   # last, so the space-route clips above keep their exact random sequence
     (OUT / 'manifest.json').write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding='utf-8')
     keep = {m['file'] for m in manifest.values()} | {'manifest.json'}
     for f in OUT.iterdir():

@@ -813,5 +813,556 @@
     "source": "Procedural terminal ambience: distant multilingual chatter, footsteps, luggage, HVAC",
     "file": "ambience.wav",
     "duration": 48.0
+  },
+  "vi-passport": {
+    "text": "Cho xem hộ chiếu nhé!",
+    "role": "attendant",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), processed locally",
+    "file": "vi-passport.mp3",
+    "duration": 1.305692
+  },
+  "vi-passport-2": {
+    "text": "Vui lòng cho xem vé!",
+    "role": "attendant",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), processed locally",
+    "file": "vi-passport-2.mp3",
+    "duration": 1.404626
+  },
+  "vi-frequent": {
+    "text": "Khách quen đây rồi!",
+    "role": "attendant",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), processed locally",
+    "file": "vi-frequent.mp3",
+    "duration": 1.180204
+  },
+  "vi-boarding": {
+    "text": "Mời lên máy bay!",
+    "role": "attendant",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), processed locally",
+    "file": "vi-boarding.mp3",
+    "duration": 1.235193
+  },
+  "vi-boarding-2": {
+    "text": "Chúc chuyến bay vui vẻ!",
+    "role": "attendant",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), processed locally",
+    "file": "vi-boarding-2.mp3",
+    "duration": 1.404853
+  },
+  "vi-boarding-3": {
+    "text": "Đi chơi vui nha!",
+    "role": "attendant",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), processed locally",
+    "file": "vi-boarding-3.mp3",
+    "duration": 1.188118
+  },
+  "vi-welcome": {
+    "text": "Chào mừng bạn!",
+    "role": "attendant",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), processed locally",
+    "file": "vi-welcome.mp3",
+    "duration": 0.991429
+  },
+  "vi-follow": {
+    "text": "Cảm ơn bạn đã follow!",
+    "role": "attendant",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), processed locally",
+    "file": "vi-follow.mp3",
+    "duration": 1.548685
+  },
+  "vi-lounge": {
+    "text": "Mời bạn ly cà phê!",
+    "role": "attendant",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), processed locally",
+    "file": "vi-lounge.mp3",
+    "duration": 1.331927
+  },
+  "vi-thanks": {
+    "text": "Cảm ơn bạn nhiều!",
+    "role": "attendant",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), processed locally",
+    "file": "vi-thanks.mp3",
+    "duration": 1.162336
+  },
+  "vi-premium": {
+    "text": "Vé phổ thông đặc biệt đã sẵn sàng!",
+    "role": "attendant",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), processed locally",
+    "file": "vi-premium.mp3",
+    "duration": 1.943515
+  },
+  "vi-business": {
+    "text": "Chào mừng hạng thương gia!",
+    "role": "attendant",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), processed locally",
+    "file": "vi-business.mp3",
+    "duration": 1.47356
+  },
+  "vi-first": {
+    "text": "Hạng nhất! Xin mời quý khách!",
+    "role": "attendant",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), processed locally",
+    "file": "vi-first.mp3",
+    "duration": 2.356508
+  },
+  "vi-surprise": {
+    "text": "Bất ngờ! Mở thêm tám mươi ghế!",
+    "role": "attendant",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), processed locally",
+    "file": "vi-surprise.mp3",
+    "duration": 2.731202
+  },
+  "vi-departure-hanoi": {
+    "text": "Xin quý khách chú ý. Chuyến bay SkyPort một không một đi Hà Nội đang mời hành khách lên máy bay tại cửa số 3. Quý khách vui lòng chuẩn bị sẵn thẻ lên máy bay.",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-departure-hanoi.mp3",
+    "duration": 13.83
+  },
+  "vi-lastcall-hanoi": {
+    "text": "Chuyến bay SkyPort một không một đi Hà Nội sắp đóng cửa. Hành khách chưa lên máy bay vui lòng đến ngay cửa số 3.",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-lastcall-hanoi.mp3",
+    "duration": 11.36839
+  },
+  "vi-arrival-hanoi": {
+    "text": "Chào mừng quý khách đến với Hà Nội!",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-arrival-hanoi.mp3",
+    "duration": 6.590363
+  },
+  "vi-departure-saigon": {
+    "text": "Xin quý khách chú ý. Chuyến bay SkyPort một không hai đi Thành phố Hồ Chí Minh đang mời hành khách lên máy bay tại cửa số 12. Quý khách vui lòng chuẩn bị sẵn thẻ lên máy bay.",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-departure-saigon.mp3",
+    "duration": 14.68068
+  },
+  "vi-lastcall-saigon": {
+    "text": "Chuyến bay SkyPort một không hai đi Thành phố Hồ Chí Minh sắp đóng cửa. Hành khách chưa lên máy bay vui lòng đến ngay cửa số 12.",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-lastcall-saigon.mp3",
+    "duration": 12.197188
+  },
+  "vi-arrival-saigon": {
+    "text": "Chào mừng quý khách đến với Thành phố Hồ Chí Minh!",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-arrival-saigon.mp3",
+    "duration": 7.111429
+  },
+  "vi-departure-danang": {
+    "text": "Xin quý khách chú ý. Chuyến bay SkyPort một không năm đi Đà Nẵng đang mời hành khách lên máy bay tại cửa số 7. Quý khách vui lòng chuẩn bị sẵn thẻ lên máy bay.",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-departure-danang.mp3",
+    "duration": 13.843651
+  },
+  "vi-lastcall-danang": {
+    "text": "Chuyến bay SkyPort một không năm đi Đà Nẵng sắp đóng cửa. Hành khách chưa lên máy bay vui lòng đến ngay cửa số 7.",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-lastcall-danang.mp3",
+    "duration": 11.420839
+  },
+  "vi-arrival-danang": {
+    "text": "Chào mừng quý khách đến với Đà Nẵng!",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-arrival-danang.mp3",
+    "duration": 6.387528
+  },
+  "vi-departure-hue": {
+    "text": "Xin quý khách chú ý. Chuyến bay SkyPort một không chín đi Huế đang mời hành khách lên máy bay tại cửa số 5. Quý khách vui lòng chuẩn bị sẵn thẻ lên máy bay.",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-departure-hue.mp3",
+    "duration": 13.654444
+  },
+  "vi-lastcall-hue": {
+    "text": "Chuyến bay SkyPort một không chín đi Huế sắp đóng cửa. Hành khách chưa lên máy bay vui lòng đến ngay cửa số 5.",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-lastcall-hue.mp3",
+    "duration": 11.277347
+  },
+  "vi-arrival-hue": {
+    "text": "Chào mừng quý khách đến với Huế!",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-arrival-hue.mp3",
+    "duration": 6.309342
+  },
+  "vi-departure-halong": {
+    "text": "Xin quý khách chú ý. Chuyến bay SkyPort một một một đi Hạ Long đang mời hành khách lên máy bay tại cửa số 9. Quý khách vui lòng chuẩn bị sẵn thẻ lên máy bay.",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-departure-halong.mp3",
+    "duration": 13.830023
+  },
+  "vi-lastcall-halong": {
+    "text": "Chuyến bay SkyPort một một một đi Hạ Long sắp đóng cửa. Hành khách chưa lên máy bay vui lòng đến ngay cửa số 9.",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-lastcall-halong.mp3",
+    "duration": 11.474127
+  },
+  "vi-arrival-halong": {
+    "text": "Chào mừng quý khách đến với Hạ Long!",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-arrival-halong.mp3",
+    "duration": 6.589229
+  },
+  "vi-departure-nhatrang": {
+    "text": "Xin quý khách chú ý. Chuyến bay SkyPort một một năm đi Nha Trang đang mời hành khách lên máy bay tại cửa số 4. Quý khách vui lòng chuẩn bị sẵn thẻ lên máy bay.",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-departure-nhatrang.mp3",
+    "duration": 13.803039
+  },
+  "vi-lastcall-nhatrang": {
+    "text": "Chuyến bay SkyPort một một năm đi Nha Trang sắp đóng cửa. Hành khách chưa lên máy bay vui lòng đến ngay cửa số 4.",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-lastcall-nhatrang.mp3",
+    "duration": 11.400544
+  },
+  "vi-arrival-nhatrang": {
+    "text": "Chào mừng quý khách đến với Nha Trang!",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-arrival-nhatrang.mp3",
+    "duration": 6.427868
+  },
+  "vi-departure-dalat": {
+    "text": "Xin quý khách chú ý. Chuyến bay SkyPort một một chín đi Đà Lạt đang mời hành khách lên máy bay tại cửa số 2. Quý khách vui lòng chuẩn bị sẵn thẻ lên máy bay.",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-departure-dalat.mp3",
+    "duration": 13.898231
+  },
+  "vi-lastcall-dalat": {
+    "text": "Chuyến bay SkyPort một một chín đi Đà Lạt sắp đóng cửa. Hành khách chưa lên máy bay vui lòng đến ngay cửa số 2.",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-lastcall-dalat.mp3",
+    "duration": 11.352902
+  },
+  "vi-arrival-dalat": {
+    "text": "Chào mừng quý khách đến với Đà Lạt!",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-arrival-dalat.mp3",
+    "duration": 6.428639
+  },
+  "vi-departure-phuquoc": {
+    "text": "Xin quý khách chú ý. Chuyến bay SkyPort một hai một đi Phú Quốc đang mời hành khách lên máy bay tại cửa số 15. Quý khách vui lòng chuẩn bị sẵn thẻ lên máy bay.",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-departure-phuquoc.mp3",
+    "duration": 14.080476
+  },
+  "vi-lastcall-phuquoc": {
+    "text": "Chuyến bay SkyPort một hai một đi Phú Quốc sắp đóng cửa. Hành khách chưa lên máy bay vui lòng đến ngay cửa số 15.",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-lastcall-phuquoc.mp3",
+    "duration": 11.874898
+  },
+  "vi-arrival-phuquoc": {
+    "text": "Chào mừng quý khách đến với Phú Quốc!",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-arrival-phuquoc.mp3",
+    "duration": 6.48424
+  },
+  "vi-departure-hoian": {
+    "text": "Xin quý khách chú ý. Chuyến bay SkyPort một hai năm đi Hội An đang mời hành khách lên máy bay tại cửa số 6. Quý khách vui lòng chuẩn bị sẵn thẻ lên máy bay.",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-departure-hoian.mp3",
+    "duration": 13.848503
+  },
+  "vi-lastcall-hoian": {
+    "text": "Chuyến bay SkyPort một hai năm đi Hội An sắp đóng cửa. Hành khách chưa lên máy bay vui lòng đến ngay cửa số 6.",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-lastcall-hoian.mp3",
+    "duration": 11.530181
+  },
+  "vi-arrival-hoian": {
+    "text": "Chào mừng quý khách đến với Hội An!",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-arrival-hoian.mp3",
+    "duration": 6.536417
+  },
+  "vi-departure-sapa": {
+    "text": "Xin quý khách chú ý. Chuyến bay SkyPort một ba một đi Sa Pa đang mời hành khách lên máy bay tại cửa số 1. Quý khách vui lòng chuẩn bị sẵn thẻ lên máy bay.",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-departure-sapa.mp3",
+    "duration": 13.788662
+  },
+  "vi-lastcall-sapa": {
+    "text": "Chuyến bay SkyPort một ba một đi Sa Pa sắp đóng cửa. Hành khách chưa lên máy bay vui lòng đến ngay cửa số 1.",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-lastcall-sapa.mp3",
+    "duration": 11.558934
+  },
+  "vi-arrival-sapa": {
+    "text": "Chào mừng quý khách đến với Sa Pa!",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-arrival-sapa.mp3",
+    "duration": 6.441837
+  },
+  "vi-departure-ninhbinh": {
+    "text": "Xin quý khách chú ý. Chuyến bay SkyPort một ba ba đi Ninh Bình đang mời hành khách lên máy bay tại cửa số 8. Quý khách vui lòng chuẩn bị sẵn thẻ lên máy bay.",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-departure-ninhbinh.mp3",
+    "duration": 13.829161
+  },
+  "vi-lastcall-ninhbinh": {
+    "text": "Chuyến bay SkyPort một ba ba đi Ninh Bình sắp đóng cửa. Hành khách chưa lên máy bay vui lòng đến ngay cửa số 8.",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-lastcall-ninhbinh.mp3",
+    "duration": 11.31161
+  },
+  "vi-arrival-ninhbinh": {
+    "text": "Chào mừng quý khách đến với Ninh Bình!",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-arrival-ninhbinh.mp3",
+    "duration": 6.453492
+  },
+  "vi-departure-vungtau": {
+    "text": "Xin quý khách chú ý. Chuyến bay SkyPort một ba bảy đi Vũng Tàu đang mời hành khách lên máy bay tại cửa số 14. Quý khách vui lòng chuẩn bị sẵn thẻ lên máy bay.",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-departure-vungtau.mp3",
+    "duration": 14.107574
+  },
+  "vi-lastcall-vungtau": {
+    "text": "Chuyến bay SkyPort một ba bảy đi Vũng Tàu sắp đóng cửa. Hành khách chưa lên máy bay vui lòng đến ngay cửa số 14.",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-lastcall-vungtau.mp3",
+    "duration": 11.718209
+  },
+  "vi-arrival-vungtau": {
+    "text": "Chào mừng quý khách đến với Vũng Tàu!",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-arrival-vungtau.mp3",
+    "duration": 6.526825
+  },
+  "vi-departure-muine": {
+    "text": "Xin quý khách chú ý. Chuyến bay SkyPort một bốn một đi Mũi Né, Phan Thiết đang mời hành khách lên máy bay tại cửa số 11. Quý khách vui lòng chuẩn bị sẵn thẻ lên máy bay.",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-departure-muine.mp3",
+    "duration": 14.80068
+  },
+  "vi-lastcall-muine": {
+    "text": "Chuyến bay SkyPort một bốn một đi Mũi Né, Phan Thiết sắp đóng cửa. Hành khách chưa lên máy bay vui lòng đến ngay cửa số 11.",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-lastcall-muine.mp3",
+    "duration": 12.281633
+  },
+  "vi-arrival-muine": {
+    "text": "Chào mừng quý khách đến với Mũi Né, Phan Thiết!",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-arrival-muine.mp3",
+    "duration": 7.255306
+  },
+  "vi-departure-cantho": {
+    "text": "Xin quý khách chú ý. Chuyến bay SkyPort một bốn năm đi Cần Thơ đang mời hành khách lên máy bay tại cửa số 10. Quý khách vui lòng chuẩn bị sẵn thẻ lên máy bay.",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-departure-cantho.mp3",
+    "duration": 13.882744
+  },
+  "vi-lastcall-cantho": {
+    "text": "Chuyến bay SkyPort một bốn năm đi Cần Thơ sắp đóng cửa. Hành khách chưa lên máy bay vui lòng đến ngay cửa số 10.",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-lastcall-cantho.mp3",
+    "duration": 11.624739
+  },
+  "vi-arrival-cantho": {
+    "text": "Chào mừng quý khách đến với Cần Thơ!",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-arrival-cantho.mp3",
+    "duration": 6.335669
+  },
+  "vi-departure-catba": {
+    "text": "Xin quý khách chú ý. Chuyến bay SkyPort một bốn chín đi Cát Bà, Hải Phòng đang mời hành khách lên máy bay tại cửa số 16. Quý khách vui lòng chuẩn bị sẵn thẻ lên máy bay.",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-departure-catba.mp3",
+    "duration": 14.879546
+  },
+  "vi-lastcall-catba": {
+    "text": "Chuyến bay SkyPort một bốn chín đi Cát Bà, Hải Phòng sắp đóng cửa. Hành khách chưa lên máy bay vui lòng đến ngay cửa số 16.",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-lastcall-catba.mp3",
+    "duration": 12.500249
+  },
+  "vi-arrival-catba": {
+    "text": "Chào mừng quý khách đến với Cát Bà, Hải Phòng!",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-arrival-catba.mp3",
+    "duration": 7.209524
+  },
+  "vi-departure-quynhon": {
+    "text": "Xin quý khách chú ý. Chuyến bay SkyPort một năm một đi Quy Nhơn đang mời hành khách lên máy bay tại cửa số 13. Quý khách vui lòng chuẩn bị sẵn thẻ lên máy bay.",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-departure-quynhon.mp3",
+    "duration": 13.957324
+  },
+  "vi-lastcall-quynhon": {
+    "text": "Chuyến bay SkyPort một năm một đi Quy Nhơn sắp đóng cửa. Hành khách chưa lên máy bay vui lòng đến ngay cửa số 13.",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-lastcall-quynhon.mp3",
+    "duration": 11.536168
+  },
+  "vi-arrival-quynhon": {
+    "text": "Chào mừng quý khách đến với Quy Nhơn!",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-arrival-quynhon.mp3",
+    "duration": 6.646667
+  },
+  "vi-departure-hagiang": {
+    "text": "Xin quý khách chú ý. Chuyến bay SkyPort một năm năm đi Hà Giang đang mời hành khách lên máy bay tại cửa số 17. Quý khách vui lòng chuẩn bị sẵn thẻ lên máy bay.",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-departure-hagiang.mp3",
+    "duration": 14.055601
+  },
+  "vi-lastcall-hagiang": {
+    "text": "Chuyến bay SkyPort một năm năm đi Hà Giang sắp đóng cửa. Hành khách chưa lên máy bay vui lòng đến ngay cửa số 17.",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-lastcall-hagiang.mp3",
+    "duration": 11.786417
+  },
+  "vi-arrival-hagiang": {
+    "text": "Chào mừng quý khách đến với Hà Giang!",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-arrival-hagiang.mp3",
+    "duration": 6.384739
+  },
+  "vi-departure-buonmathuot": {
+    "text": "Xin quý khách chú ý. Chuyến bay SkyPort một năm chín đi Buôn Ma Thuột đang mời hành khách lên máy bay tại cửa số 18. Quý khách vui lòng chuẩn bị sẵn thẻ lên máy bay.",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-departure-buonmathuot.mp3",
+    "duration": 14.202857
+  },
+  "vi-lastcall-buonmathuot": {
+    "text": "Chuyến bay SkyPort một năm chín đi Buôn Ma Thuột sắp đóng cửa. Hành khách chưa lên máy bay vui lòng đến ngay cửa số 18.",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-lastcall-buonmathuot.mp3",
+    "duration": 11.777143
+  },
+  "vi-arrival-buonmathuot": {
+    "text": "Chào mừng quý khách đến với Buôn Ma Thuột!",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-arrival-buonmathuot.mp3",
+    "duration": 6.75873
+  },
+  "vi-departure-phongnha": {
+    "text": "Xin quý khách chú ý. Chuyến bay SkyPort một sáu ba đi Đồng Hới, Phong Nha đang mời hành khách lên máy bay tại cửa số 19. Quý khách vui lòng chuẩn bị sẵn thẻ lên máy bay.",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-departure-phongnha.mp3",
+    "duration": 14.767574
+  },
+  "vi-lastcall-phongnha": {
+    "text": "Chuyến bay SkyPort một sáu ba đi Đồng Hới, Phong Nha sắp đóng cửa. Hành khách chưa lên máy bay vui lòng đến ngay cửa số 19.",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-lastcall-phongnha.mp3",
+    "duration": 12.533923
+  },
+  "vi-arrival-phongnha": {
+    "text": "Chào mừng quý khách đến với Đồng Hới, Phong Nha!",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-arrival-phongnha.mp3",
+    "duration": 7.213356
+  },
+  "vi-departure-caobang": {
+    "text": "Xin quý khách chú ý. Chuyến bay SkyPort một sáu bảy đi Cao Bằng đang mời hành khách lên máy bay tại cửa số 20. Quý khách vui lòng chuẩn bị sẵn thẻ lên máy bay.",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-departure-caobang.mp3",
+    "duration": 14.09576
+  },
+  "vi-lastcall-caobang": {
+    "text": "Chuyến bay SkyPort một sáu bảy đi Cao Bằng sắp đóng cửa. Hành khách chưa lên máy bay vui lòng đến ngay cửa số 20.",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-lastcall-caobang.mp3",
+    "duration": 11.744218
+  },
+  "vi-arrival-caobang": {
+    "text": "Chào mừng quý khách đến với Cao Bằng!",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-arrival-caobang.mp3",
+    "duration": 6.386032
+  },
+  "vi-final": {
+    "text": "Hết giờ lên máy bay. Cửa máy bay đang đóng.",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-final.mp3",
+    "duration": 8.005601
+  },
+  "vi-cabin": {
+    "text": "Máy bay chuẩn bị cất cánh. Xin quý khách thắt dây an toàn.",
+    "role": "pa",
+    "source": "vi-VN-HoaiMyNeural neural voice (edge-tts), PA chime + ceiling speaker + hall reverb",
+    "file": "vi-cabin.mp3",
+    "duration": 7.999297
+  },
+  "vi-takeoff": {
+    "text": "Tổ tiếp viên, chuẩn bị cất cánh.",
+    "role": "pa",
+    "source": "vi-VN-NamMinhNeural neural voice, radio processed",
+    "file": "vi-takeoff.mp3",
+    "duration": 2.175283
+  },
+  "jet": {
+    "role": "effect",
+    "source": "Original procedural sound design (airliner takeoff)",
+    "file": "jet.wav",
+    "duration": 9.0
+  },
+  "vi-ambience": {
+    "role": "bed",
+    "source": "Procedural terminal ambience: distant Vietnamese chatter, footsteps, luggage, HVAC",
+    "file": "vi-ambience.wav",
+    "duration": 48.0
   }
 }

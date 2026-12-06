@@ -1,5 +1,46 @@
 # SkyPort LIVE — du lịch vũ trụ tương tác
 
+## Cập nhật 1.5.0 — hành trình mới: Bay khắp Việt Nam (20 thành phố)
+
+**Cách bật:** trên bảng điều khiển, mục **HÀNH TRÌNH / ROUTE**, bấm **Việt Nam** (bấm **✦ Vũ trụ** để quay lại). Chỉ đổi được trong lúc đang đón khách; hành trình mới mở chuyến đầu tiên (Hà Nội) ngay. Hàng chờ, check-in và hạng vé đã tặng quà được giữ; ai đã ngồi trên chuyến cũ quay lại hàng. Server nhớ lựa chọn này qua lần khởi động sau (`data/settings.json`).
+
+**Khi chọn Việt Nam, mọi thứ người xem thấy/nghe đều là tiếng Việt:**
+- Sân khấu: câu chữ, hướng dẫn, bong bóng lời tiếp viên, dòng chữ chạy bằng tiếng Việt; quà tính bằng **xu**.
+- Làn ưu tiên (khách tặng quà) ghi **BUSINESS** (trên sàn, ở quầy và dòng BUSINESS BOARDING trên bảng).
+- **Thuật ngữ hàng không giữ tiếng Anh** như bảng bay/thẻ lên máy bay thật: DEPARTURES, BOARDING, LAST CALL, FINAL BOARDING, FLIGHT, GATE, BOARDED, ECONOMY / PREMIUM / BUSINESS / FIRST CLASS, VIP LOUNGE, BOARDING PASS, PASSENGER, DESTINATION, SEAT, FASTEN SEATBELTS, PREPARE FOR TAKEOFF, CLEARED FOR TAKEOFF, TAKEOFF!, SPEED/ALTITUDE, ARRIVED, PASSPORT. Muốn đổi lại chữ nào: sửa `STR.vi` trong `dist/i18n.mjs`, tải lại trang.
+- Bảng điều khiển, nhật ký chuyến bay, sổ hộ chiếu, thông báo lỗi/kết nối của server cũng chuyển sang tiếng Việt.
+- Bình luận lệnh: `CÀ PHÊ` (hoặc `ca phe`, `cafe`) để ra nghỉ, `HỘ CHIẾU` để xem tem. Bình luận bất kỳ câu khác = check-in / quay lại hàng (như cũ).
+- Khách demo có tên Việt (Minh Anh, Bảo Ngọc, Tuấn…); người chưa có tên hiện "Hành khách".
+
+**20 điểm đến (theo thứ tự bay, rồi lặp lại):** Hà Nội → TP. Hồ Chí Minh → Đà Nẵng → Huế → Hạ Long → Nha Trang → Đà Lạt → Phú Quốc → Hội An → Sa Pa → Ninh Bình → Vũng Tàu → Mũi Né – Phan Thiết → Cần Thơ → Cát Bà – Hải Phòng → Quy Nhơn → Hà Giang → Buôn Ma Thuột → Đồng Hới – Phong Nha → Cao Bằng. Mỗi điểm có tỉnh/thành hiện nay, điểm nổi bật, mã hộ chiếu riêng (HANO, SGON, DNAN, HUEC, HLOG, NHTR, DLAT, PQUO, HOAN, SAPA, NBIN, VTAU, MUNE, CTHO, CATB, QNHO, HGIA, BMTH, PHNA, CBAN — không trùng mã vũ trụ, nên sổ hộ chiếu dùng chung được), cửa và số hiệu chuyến. Dữ liệu ở `dist/destinations.mjs` (`vietnamDestinations`).
+
+**Hình ảnh mới (`dist/vietnam.mjs`):** mỗi thành phố một bức tranh phong cảnh vẽ bằng code, ghép từ các lớp: phố cổ + hồ Gươm + tháp Rùa, nhà cao tầng ven sông, cầu Rồng, Ngọ Môn + chùa tháp, vịnh đá vôi + du thuyền, tháp Chăm, đồi thông + biệt thự, cáp treo, phố đèn lồng, ruộng bậc thang + Fansipan, thuyền nan người đội nón lá, hải đăng, đồi cát + diều lướt ván, chợ nổi, làng chài + kayak, đèo + hoa tam giác mạch, thác nước, vườn cà phê + nhà dài, hang động… Tranh này xuất hiện ở cửa kính sân đỗ, huy hiệu tròn trên vé/hologram/phòng chờ VIP, và thẻ ĐÃ ĐẾN NƠI.
+- Sảnh: cửa kính nhìn ra sân đỗ có máy bay SkyPort (thay tên lửa), ống lồng nối cửa máy bay (người vừa lên đi trong ống lồng, ống lồng rút ra khi đóng cửa), xe kéo hành lý chạy qua.
+- Hành khách là khách du lịch mặc thường phục kéo vali (avatar TikTok ở đầu); Thương gia vest xanh, Hạng nhất áo dài vàng khăn đỏ.
+- Khoang: trời xanh và mây ngoài cửa sổ, THẮT DÂY AN TOÀN, CHUẨN BỊ CẤT CÁNH.
+- Cất cánh 9 giây: máy bay lăn bánh trên đường băng, ngóc đầu lúc 4,6s ("CẤT CÁNH!"), xuyên mây; bảng TỐC ĐỘ km/h và ĐỘ CAO m.
+- Hạ cánh: máy bay hạ độ cao, thẻ ĐÃ ĐẾN NƠI có tên thành phố, "Thuộc <tỉnh>", "Nổi bật: …", dấu HỘ CHIẾU, HÀNH KHÁCH NỔI BẬT.
+- Chữ tiêu đề dùng Be Vietnam Pro Black (font Lilita One không có dấu tiếng Việt). Bảng chữ lật tự chia ô hẹp hơn cho tên dài (BUÔN MA THUỘT).
+
+**Gọi tên khách vé ưu tiên:** khi khách Premium/Business/First class (đã tặng quà) lên quầy làm vé, tiếp viên chào bằng tên: bong bóng "Chào mừng Bảo Ngọc!" và giọng đọc "Chào mừng Bảo Ngọc, khách hạng thương gia!" (bản vũ trụ: "Welcome aboard, Bảo Ngọc! Business class."). Khách Economy vẫn nghe "Cho xem hộ chiếu nhé!" như cũ.
+- Tên mỗi người khác nhau nên không thu sẵn được: câu có tên được đọc bằng **giọng tiếng Việt cài trong trình duyệt/Windows** (máy này có "Microsoft An - Vietnamese"; Chrome có thể có thêm "Google Tiếng Việt"). Tên không gửi cho dịch vụ nào của game; emoji/ký hiệu bị bỏ khi đọc, tên dài cắt còn 24 ký tự. Tên chỉ toàn emoji → "Chào mừng khách hạng thương gia!".
+- Không có giọng tiếng Việt trong trình duyệt → tự phát câu chào hạng vé thu sẵn (không có tên).
+- Mỗi khách ưu tiên đều được chào, kể cả khi nhiều người liên tiếp (lời chào tên không bị bộ chống nói dồn chặn sau câu "Mời lên máy bay!" của khách trước).
+- Chọn giọng ở ô **Giọng đọc tên khách ưu tiên** (mục Phát sóng & âm thanh, ngay dưới công tắc đọc tên); bấm **▶ Nghe thử chào tên** để nghe "Chào mừng Bảo Ngọc, khách hạng thương gia!". Ô này chỉ liệt kê giọng của ngôn ngữ hành trình, ghi rõ "trên máy" hay "online", và nhớ lựa chọn riêng cho mỗi ngôn ngữ. Mặc định "Tự động" dùng giọng trên máy (Microsoft An). Edge còn có "Microsoft Hoài My Online (Natural)" giống giọng thu sẵn hơn, nhưng là giọng online: tên khách được gửi cho Microsoft để đọc.
+- Tắt/bật ở bảng điều khiển: **Đọc tên khách vé ưu tiên khi chào**. Giọng trình duyệt khác giọng thu sẵn (HoaiMy), nên câu có tên nghe khác giọng các câu còn lại.
+
+**Âm thanh tiếng Việt (dựng bằng `python tools/build-audio.py`, các file `dist/audio/vi-*`):**
+- Tiếp viên `vi-VN-HoaiMyNeural`: "Cho xem hộ chiếu nhé!", "Mời lên máy bay!", "Chúc chuyến bay vui vẻ!", "Khách quen đây rồi!", lời cảm ơn quà theo hạng, "Bất ngờ! Mở thêm tám mươi ghế!"…
+- Loa sân bay (HoaiMy, có chuông + vang sảnh): mời lên máy bay / gọi lần cuối cho từng chuyến ("Chuyến bay SkyPort một không một đi Hà Nội…, cửa số 3"), chào mừng khi đến ("Chào mừng quý khách đến với Hạ Long!" — ngắn để đọc trọn trong 6,5s của pha hạ cánh; điểm nổi bật hiện trên thẻ), đóng cửa, thắt dây an toàn.
+- Cơ trưởng `vi-VN-NamMinhNeural` qua bộ đàm: "Tổ tiếp viên, chuẩn bị cất cánh." + tiếng động cơ phản lực cất cánh 9 giây tự tổng hợp (khớp hình).
+- Tiếng sảnh riêng cho hành trình Việt Nam: người nói chuyện tiếng Việt ở xa, bước chân, vali. Nhạc nền giữ nguyên.
+- Chế độ "Giọng tiếng Việt của trình duyệt" dùng giọng vi-VN có sẵn trên máy (nếu Windows có cài).
+- Script dựng âm thanh giờ ưu tiên IPv4 khi gọi dịch vụ giọng (mạng hiện tại từ chối IPv6). Clip tiếng Anh được dựng lại y hệt (phần Việt Nam dựng sau cùng để không đổi chuỗi ngẫu nhiên).
+
+**Sau khi cập nhật:** dừng đúng cửa sổ SkyPort đang chạy rồi mở lại `MO-GAME.cmd` / `MO-GAME-CO-KEY.cmd` (engine + server đổi), tải lại trang (Ctrl+F5).
+
+**Kiểm chứng 1.5.0:** test mới `tests/vietnam.test.mjs` (dữ liệu 20 điểm, chuyến bay trọn vòng, đổi hành trình, lệnh tiếng Việt, mọi clip tiếng Việt tồn tại và vừa thời lượng pha, đủ chuỗi tiếng Việt, lời bong bóng khớp lời thu). Đã chụp và xem: 20 phong cảnh, sảnh/vé, khoang, cất cánh, hạ cánh. **Chưa** nghe bằng tai (giọng đọc, cách đọc "SkyPort", mix tiếng động cơ) và chưa thử trên LIVE thật.
+
 ## Cập nhật 1.4.1 — hành khách đi bộ (sảnh + khoang), comment gì cũng vào hàng, final call đọc trọn
 
 - **Cảnh khoang tên lửa**: hành khách (avatar + tên) lần lượt bước vào từ cửa cuối thân tàu, đi dọc lối giữa rồi rẽ vào đúng ghế — First class vào trước, rồi Business, Premium, Economy. Tất cả ngồi xong trong ~6s, trước dòng PREPARE FOR LAUNCH. Chỉ sửa `dist/scenes.mjs` → tải lại trang.

@@ -1,7 +1,8 @@
 // Drawing kit: primitives, planets, rocket, astronaut passengers and the crew officer.
 export const P={navy:'#0b1533',panel:'#121f45',panel2:'#1b2b5e',cyan:'#5fe3ff',gold:'#ffc93c',pink:'#ff7eb6',purple:'#8d6bff',teal:'#1fb8a7',cream:'#fff7e2',ink:'#1b2340',red:'#ff5267',white:'#ffffff',green:'#5ef0a0'};
-import {destinations} from './destinations.mjs';
-export const LOOKS=Object.fromEntries(destinations.map(d=>[d.theme,d.look]));
+import {destinations,vietnamDestinations} from './destinations.mjs';
+import {emblem} from './vietnam.mjs';
+export const LOOKS=Object.fromEntries([...destinations,...vietnamDestinations].map(d=>[d.theme,d.look]));
 export const theme=s=>s?.destination?.look||LOOKS[s?.destination?.theme]||LOOKS.moon;
 // Small deterministic RNG so every planet always looks the same.
 export function seeded(key){let h=2166136261;for(const ch of String(key))h=Math.imul(h^ch.charCodeAt(0),16777619);return ()=>{h=Math.imul(h^(h>>>15),2246822507);h=Math.imul(h^(h>>>13),3266489909);h^=h>>>16;return (h>>>0)/4294967296}}
@@ -25,7 +26,7 @@ export class Kit{
  ellipse(x,y,rx,ry,fill,rot=0){const c=this.c;c.beginPath();c.ellipse(x,y,rx,ry,rot,0,Math.PI*2);c.fillStyle=fill;c.fill()}
  lin(x,y,xx,yy,stops){const g=this.c.createLinearGradient(x,y,xx,yy);stops.forEach((s,i)=>g.addColorStop(Array.isArray(s)?s[0]:i/(stops.length-1),Array.isArray(s)?s[1]:s));return g}
  rad(x,y,r0,r1,stops){const g=this.c.createRadialGradient(x,y,r0,x,y,r1);stops.forEach((s,i)=>g.addColorStop(Array.isArray(s)?s[0]:i/(stops.length-1),Array.isArray(s)?s[1]:s));return g}
- font(size,family='Be Vietnam Pro',weight=700){return `${weight} ${size}px "${family}",sans-serif`}
+ font(size,family='Be Vietnam Pro',weight=700){if(this.vi&&family==='Lilita One'){family='Be Vietnam Pro';weight=900}return `${weight} ${size}px "${family}",sans-serif`}
  text(t,x,y,size=20,color=P.ink,align='left',family='Be Vietnam Pro',weight=700,max=0,spacing=0){
   const c=this.c;t=String(t);c.textAlign=align;c.textBaseline='middle';c.fillStyle=color;let s=size;c.font=this.font(s,family,weight);
   if('letterSpacing'in c)c.letterSpacing=spacing+'px';
@@ -72,6 +73,7 @@ export class Kit{
   const dark=tier===2?'#151f42':tier===3?'#c48a12':'#b9c1d6';
   this.ellipse(0,40,25,6,'#1b234022');
   c.translate(0,bob);
+  if(this.vi)this.travelerBody(p,tier,st,t);else{
   // backpack
   this.rect(-25,-13,50,34,dark,10);
   // legs + boots
@@ -83,6 +85,7 @@ export class Kit{
   // arms
   const arm=walk?st*8:0;this.line(-20,-8,-27,12+arm,suit,10);this.line(20,-8,27,12-arm,suit,10);this.circle(-27,15+arm,5.5,acc);this.circle(27,15-arm,5.5,acc);
   if(tier===3){c.save();c.globalAlpha=.9;this.poly([[-20,-14],[20,-14],[26,30],[-26,30]],'#d9364f');c.restore();this.rect(-21,-16,42,30,suit,14);this.rect(-9,-6,18,13,'#25304f',3)}
+  }
   this.helmet(p,0,-40,26,tier);
   // Lined up but not checked in for this flight yet: prompt to comment or tap a heart.
   if(p.ready===false&&p.status==='waiting'){const pulse=this.reduced?1:.75+.25*Math.sin(t/300+(p.order||0));c.save();c.globalAlpha=pulse;this.rect(-24,-98,48,22,'#ffffff',11);this.poly([[-5,-77],[5,-77],[0,-70]],'#ffffff');this.text('💬 ♥',0,-86,13,'#d9435a','center','Be Vietnam Pro',800,44);c.restore()}
@@ -90,6 +93,21 @@ export class Kit{
   if(name){c.save();c.translate(x,y);c.scale(k,k);const label=String(p.name||'');this.c.font=this.font(12);const w=Math.min(110,Math.max(44,this.c.measureText(label).width+18));
    this.rect(-w/2,47,w,19,tier===3?'#ffd75e':tier===2?'#22305f':'#ffffffee',9.5);this.text(label,0,57,12,tier===2?'#fff2c4':'#26304d','center','Be Vietnam Pro',800,w-10);
    if(p.trips){this.circle(w/2-2,49,9,'#5f8bff');this.text(p.trips,w/2-2,49.5,10,'#fff','center')}c.restore()}
+ }
+
+ // Vietnam route: a traveller in everyday clothes pulling a suitcase (avatar head drawn by helmet()).
+ // Economy: bright shirt + jeans · Premium: lilac · Business: navy blazer · First class: gold áo dài with red scarf.
+ travelerBody(p,tier,st,t){
+  const shirts=['#ff7a59','#2fb7a6','#5f8bff','#ff6fa8','#8fd14a','#ffb020'];const shirt=tier===0?shirts[(p.order||1)%shirts.length]:['','#c9a6ff','#22305f','#ffd75e'][tier];const pants=tier===3?'#fff4d8':tier===2?'#1a2448':'#3a5a8a';const bag=['#e85a4a','#9b5cff','#22305f','#d49a14'][tier];
+  // suitcase on the right
+  this.line(27,-8,30,10,'#5a6070',3);this.rect(26,8,22,28,bag,5);this.rect(26,18,22,3,'#ffffff55');this.circle(30,38,3,'#1b2340');this.circle(44,38,3,'#1b2340');
+  // legs + shoes
+  this.rect(-14,12+st*3,11,22,pants,5);this.rect(3,12-st*3,11,22,pants,5);this.rect(-16,31+st*3,14,7,'#f4f6fb',3.5);this.rect(2,31-st*3,14,7,'#f4f6fb',3.5);
+  // torso
+  if(tier===3){this.poly([[-17,-16],[17,-16],[22,34],[-22,34]],shirt);this.line(0,-14,0,30,'#e8b830',2);this.poly([[-17,-16],[-6,-16],[14,14],[6,18]],'#d9364f')}
+  else{this.rect(-19,-16,38,34,shirt,12);if(tier===2){this.poly([[-9,-16],[9,-16],[0,4]],'#ffffff');this.line(0,-12,0,2,'#d9364f',3)}else this.rect(-19,10,38,5,'#ffffff55',2)}
+  // backpack strap + arms (right hand on the suitcase handle)
+  this.line(-12,-14,-6,14,'#1b234055',3);const arm=st*8;this.line(-18,-8,-25,12+arm,shirt,9);this.circle(-25,15+arm,5,'#ffd9b8');this.line(18,-8,27,-8,shirt,9);this.circle(28,-8,5,'#ffd9b8');
  }
 
  // Crew officer behind the desk. pose: 0 idle, 1 stamp down, 2 wave
@@ -123,6 +141,7 @@ export class Kit{
  // look: a destination look object (or a theme id). rot slowly drifts surface features.
  planet(look,x,y,r,rot=0){
   if(typeof look==='string')look=LOOKS[look]||LOOKS.moon;
+  if(look.kind==='city')return emblem(this,look,x,y,r,rot);
   const c=this.c,L=look,rnd=seeded(L.id),sq=L.squash||1,tilt=L.ringTilt??-.32;
   this.glow(x,y,r*1.5*Math.max(1,sq*.8),L.glow,.35);
   if(L.tail){c.save();c.globalAlpha=.75;c.fillStyle=this.lin(x,y,x+r*3.2,y-r*.6,[L.tail,L.tail+'00']);c.beginPath();c.moveTo(x,y-r*.8);c.quadraticCurveTo(x+r*2,y-r*1.1,x+r*3.4,y-r*.9);c.quadraticCurveTo(x+r*2,y+r*.2,x,y+r*.8);c.fill();c.restore()}
